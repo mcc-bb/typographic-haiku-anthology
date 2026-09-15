@@ -72,6 +72,44 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /haikus/{id}:
+    delete:
+      operationId: deleteHaiku
+      tags: [haikus]
+      summary: Delete a haiku owned by this browser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HaikuDeletion"
+      responses:
+        "204":
+          description: Haiku deleted
+        "400":
+          description: Invalid deletion request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: This browser does not own the haiku
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Haiku not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
   /haikus/stats:
     get:
       operationId: getHaikuStats
@@ -135,9 +173,23 @@ components:
             type: string
             minLength: 1
             maxLength: 200
+        ownerToken:
+          type: string
+          minLength: 32
+          maxLength: 200
       required:
         - title
         - lines
+        - ownerToken
+    HaikuDeletion:
+      type: object
+      properties:
+        ownerToken:
+          type: string
+          minLength: 32
+          maxLength: 200
+      required:
+        - ownerToken
     HaikuStats:
       type: object
       properties:

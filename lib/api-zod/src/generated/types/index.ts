@@ -8,6 +8,7 @@
 
 export * from './errorResponse';
 export * from './haiku';
+export * from './haikuDeletion';
 export * from './haikuInput';
 export * from './haikuStats';
 export * from './healthStatus';

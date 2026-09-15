@@ -24,4 +24,9 @@ export interface HaikuInput {
      * @items.maxLength 200
      */
   lines: string[];
+  /**
+     * @minLength 32
+     * @maxLength 200
+     */
+  ownerToken: string;
 }

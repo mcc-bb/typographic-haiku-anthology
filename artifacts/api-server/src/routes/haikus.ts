@@ -1,8 +1,11 @@
 import { Router, type IRouter } from "express";
-import { count, desc, max } from "drizzle-orm";
+import { createHash } from "node:crypto";
+import { count, desc, eq, max } from "drizzle-orm";
 import {
   CreateHaikuBody,
   CreateHaikuResponse,
+  DeleteHaikuBody,
+  DeleteHaikuParams,
   GetHaikuStatsResponse,
   ListHaikusQueryParams,
   ListHaikusResponse,
@@ -10,6 +13,10 @@ import {
 import { db, haikusTable, type Haiku } from "@workspace/db";
 
 const router: IRouter = Router();
+
+function hashOwnerToken(token: string) {
+  return createHash("sha256").update(token).digest("hex");
+}
 
 function toApiHaiku(haiku: Haiku) {
   return {
@@ -45,7 +52,7 @@ router.post("/haikus", async (req, res) => {
     return;
   }
 
-  const { title, authorName, lines } = parsedBody.data;
+  const { title, authorName, lines, ownerToken } = parsedBody.data;
   const [created] = await db
     .insert(haikusTable)
     .values({
@@ -54,10 +61,39 @@ router.post("/haikus", async (req, res) => {
       lineOne: lines[0].trim(),
       lineTwo: lines[1].trim(),
       lineThree: lines[2].trim(),
+      ownerTokenHash: hashOwnerToken(ownerToken),
     })
     .returning();
 
   res.status(201).json(CreateHaikuResponse.parse(toApiHaiku(created)));
+});
+
+router.delete("/haikus/:id", async (req, res): Promise<void> => {
+  const parsedParams = DeleteHaikuParams.safeParse(req.params);
+  const parsedBody = DeleteHaikuBody.safeParse(req.body);
+  if (!parsedParams.success || !parsedBody.success) {
+    res.status(400).json({ error: "Invalid deletion request." });
+    return;
+  }
+
+  const [haiku] = await db
+    .select({ id: haikusTable.id, ownerTokenHash: haikusTable.ownerTokenHash })
+    .from(haikusTable)
+    .where(eq(haikusTable.id, parsedParams.data.id))
+    .limit(1);
+
+  if (!haiku) {
+    res.status(404).json({ error: "This poem is no longer in the archive." });
+    return;
+  }
+
+  if (!haiku.ownerTokenHash || haiku.ownerTokenHash !== hashOwnerToken(parsedBody.data.ownerToken)) {
+    res.status(403).json({ error: "Only the browser that submitted this poem can delete it." });
+    return;
+  }
+
+  await db.delete(haikusTable).where(eq(haikusTable.id, haiku.id));
+  res.status(204).send();
 });
 
 router.get("/haikus/stats", async (_req, res) => {

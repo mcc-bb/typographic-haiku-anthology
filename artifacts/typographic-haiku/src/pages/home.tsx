@@ -9,6 +9,7 @@ import {
   Send,
   Share2,
   Sparkles,
+  Trash2,
 } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
 import {
@@ -16,12 +17,36 @@ import {
   getListHaikusQueryKey,
   type Haiku,
   useCreateHaiku,
+  useDeleteHaiku,
   useGetHaikuStats,
   useListHaikus,
 } from '@workspace/api-client-react';
 
 const PORTRAIT_CHARS = '@#$%&*+=-:.;,~^/\\|[]{}<>_!?()0123456789';
 const POEM_SYMBOLS = ['@', '#', '%', '&', '*', '+', '=', ':', ';', '~', '^', '/', '\\', '|', '[', ']', '{', '}', '<', '>', '_', '!', '?', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+const OWNER_TOKEN_KEY = 'typographic-haiku.owner-token.v1';
+const OWNED_HAIKU_IDS_KEY = 'typographic-haiku.owned-haiku-ids.v1';
+
+function getBrowserOwnerToken() {
+  const existing = window.localStorage.getItem(OWNER_TOKEN_KEY);
+  if (existing) return existing;
+  const token = `${window.crypto.randomUUID()}${window.crypto.randomUUID()}`;
+  window.localStorage.setItem(OWNER_TOKEN_KEY, token);
+  return token;
+}
+
+function readOwnedHaikuIds() {
+  try {
+    const parsed = JSON.parse(window.localStorage.getItem(OWNED_HAIKU_IDS_KEY) || '[]');
+    return Array.isArray(parsed) ? parsed.filter((id): id is number => Number.isInteger(id)) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveOwnedHaikuIds(ids: number[]) {
+  window.localStorage.setItem(OWNED_HAIKU_IDS_KEY, JSON.stringify(ids));
+}
 
 type Motif =
   | 'rain'
@@ -142,17 +167,17 @@ const MOTIF_PATTERNS: Record<Motif, string[]> = {
     '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
   ],
   flower: [
-    '             _/\\_                 _/\\_',
-    '           .\'    \'.             .\'    \'.',
-    '          /  .--.  \\           /  .--.  \\',
-    '         ;  (  ()  ) ;         ;  (  ()  ) ;',
-    "          \\  '--'  /           \\  '--'  /",
-    '           \'.  __  .\'             \'.  __  .\'',
-    '             `-||-\'                 `-||-\'',
-    '               ||                     ||',
-    '          _.___||___.             _.___||___.',
-    '         /     ||    \\           /     ||    \\',
-    '________/______||_____\\_________/______||_____\\',
+    '              .-._.-.                 ',
+    '          .-.(   |   ).-.             ',
+    '         (    \\  |  /    )            ',
+    '          `-.  \\ | /  .-\'             ',
+    '        .-----( @ )-----.             ',
+    '          .-\' / | \\ `-.               ',
+    '         (   /  |  \\   )              ',
+    '          `-\'   |   `-\'               ',
+    '                ||                    ',
+    '           \\    ||    /               ',
+    '____________\\___||___/_______________',
   ],
   tree: [
     '               .-^^-.                 ',
@@ -746,9 +771,24 @@ function SystemNotebook() {
   );
 }
 
-function HaikuCard({ haiku, index }: { haiku: Haiku; index: number }) {
+function HaikuCard({
+  haiku,
+  index,
+  canDelete,
+  isDeleting,
+  deleteError,
+  onDelete,
+}: {
+  haiku: Haiku;
+  index: number;
+  canDelete: boolean;
+  isDeleting: boolean;
+  deleteError: boolean;
+  onDelete: (id: number) => void;
+}) {
   const [lineFocus, setLineFocus] = useState(-1);
   const [copied, setCopied] = useState(false);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
   const shareHaiku = async () => {
     const text = `${haiku.lines.join('\n')}\n— ${haiku.authorName || 'anonymous'}`;
     if (navigator.share) {
@@ -771,17 +811,48 @@ function HaikuCard({ haiku, index }: { haiku: Haiku; index: number }) {
           <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
             {String(index + 1).padStart(3, '0')} / field note
           </span>
-          <button
-            type="button"
-            onClick={shareHaiku}
-            className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground"
-            data-testid={`button-share-haiku-${haiku.id}`}
-            aria-label={`Share ${haiku.title}`}
-          >
-            {copied ? <Check size={13} /> : <Share2 size={13} />}
-            <span className="hidden sm:inline">{copied ? 'copied' : 'share'}</span>
-          </button>
+          <div className="flex items-center gap-3">
+            {canDelete && (
+              confirmingDelete ? (
+                <div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.12em]" data-testid={`confirm-delete-haiku-${haiku.id}`}>
+                  <span className="text-muted-foreground">delete?</span>
+                  <button
+                    type="button"
+                    disabled={isDeleting}
+                    onClick={() => onDelete(haiku.id)}
+                    className="text-destructive underline underline-offset-4 disabled:opacity-50"
+                    data-testid={`button-confirm-delete-haiku-${haiku.id}`}
+                  >
+                    {isDeleting ? 'removing' : 'yes'}
+                  </button>
+                  <button type="button" onClick={() => setConfirmingDelete(false)} className="text-muted-foreground underline underline-offset-4 hover:text-foreground">no</button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setConfirmingDelete(true)}
+                  className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-destructive"
+                  data-testid={`button-delete-haiku-${haiku.id}`}
+                  aria-label={`Delete ${haiku.title}`}
+                >
+                  <Trash2 size={13} />
+                  <span className="hidden sm:inline">delete</span>
+                </button>
+              )
+            )}
+            <button
+              type="button"
+              onClick={shareHaiku}
+              className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground"
+              data-testid={`button-share-haiku-${haiku.id}`}
+              aria-label={`Share ${haiku.title}`}
+            >
+              {copied ? <Check size={13} /> : <Share2 size={13} />}
+              <span className="hidden sm:inline">{copied ? 'copied' : 'share'}</span>
+            </button>
+          </div>
         </div>
+        {deleteError && <p className="-mt-6 mb-6 font-mono text-[10px] text-destructive" data-testid={`status-delete-error-${haiku.id}`}>This browser could not remove the poem.</p>}
         <h3 className="font-serif text-xl leading-tight text-foreground">{haiku.title}</h3>
         <div className="mt-7 space-y-2 font-serif text-[15px] leading-relaxed sm:text-base">
           {haiku.lines.slice(0, 3).map((line, lineIndex) => (
@@ -850,7 +921,7 @@ function SubmitForm({ onSuccess }: { onSuccess: (haiku: Haiku) => void }) {
     }
     setValidation('');
     createHaiku.mutate(
-      { data: { title: title.trim(), authorName: authorName.trim() || null, lines: cleanLines } },
+      { data: { title: title.trim(), authorName: authorName.trim() || null, lines: cleanLines, ownerToken: getBrowserOwnerToken() } },
       {
         onSuccess: (haiku) => {
           setTitle('');
@@ -936,6 +1007,10 @@ function SubmitForm({ onSuccess }: { onSuccess: (haiku: Haiku) => void }) {
 export default function Home() {
   const queryClient = useQueryClient();
   const [submittedHaiku, setSubmittedHaiku] = useState<Haiku | null>(null);
+  const [ownedHaikuIds, setOwnedHaikuIds] = useState<number[]>(readOwnedHaikuIds);
+  const [deletingId, setDeletingId] = useState<number | null>(null);
+  const [deleteErrorId, setDeleteErrorId] = useState<number | null>(null);
+  const deleteHaiku = useDeleteHaiku();
   const { data: haikus, isLoading, isError, refetch } = useListHaikus({ limit: 100 });
   const { data: stats, isLoading: statsLoading } = useGetHaikuStats();
   const orderedHaikus = useMemo(() => [...(haikus || [])].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()), [haikus]);
@@ -943,9 +1018,40 @@ export default function Home() {
 
   const handleSubmitSuccess = (haiku: Haiku) => {
     setSubmittedHaiku(haiku);
+    setOwnedHaikuIds((current) => {
+      const next = current.includes(haiku.id) ? current : [...current, haiku.id];
+      saveOwnedHaikuIds(next);
+      return next;
+    });
     queryClient.invalidateQueries({ queryKey: getListHaikusQueryKey() });
     queryClient.invalidateQueries({ queryKey: getGetHaikuStatsQueryKey() });
     window.setTimeout(() => document.getElementById('anthology')?.scrollIntoView({ behavior: 'smooth' }), 250);
+  };
+
+  const handleDelete = (id: number) => {
+    setDeletingId(id);
+    setDeleteErrorId(null);
+    deleteHaiku.mutate(
+      { id, data: { ownerToken: getBrowserOwnerToken() } },
+      {
+        onSuccess: () => {
+          setOwnedHaikuIds((current) => {
+            const next = current.filter((ownedId) => ownedId !== id);
+            saveOwnedHaikuIds(next);
+            return next;
+          });
+          setSubmittedHaiku((current) => current?.id === id ? null : current);
+          queryClient.setQueryData<Haiku[]>(getListHaikusQueryKey({ limit: 100 }), (current) => current?.filter((haiku) => haiku.id !== id));
+          queryClient.invalidateQueries({ queryKey: getListHaikusQueryKey() });
+          queryClient.invalidateQueries({ queryKey: getGetHaikuStatsQueryKey() });
+          setDeletingId(null);
+        },
+        onError: () => {
+          setDeleteErrorId(id);
+          setDeletingId(null);
+        },
+      },
+    );
   };
 
   return (
@@ -1036,7 +1142,17 @@ export default function Home() {
             </div>
           ) : (
             <div className="grid gap-4 md:grid-cols-2">
-              {orderedHaikus.map((haiku, index) => <HaikuCard haiku={haiku} index={index} key={haiku.id} />)}
+              {orderedHaikus.map((haiku, index) => (
+                <HaikuCard
+                  haiku={haiku}
+                  index={index}
+                  canDelete={ownedHaikuIds.includes(haiku.id)}
+                  isDeleting={deletingId === haiku.id}
+                  deleteError={deleteErrorId === haiku.id}
+                  onDelete={handleDelete}
+                  key={haiku.id}
+                />
+              ))}
             </div>
           )}
           <div className="mt-12 grid gap-5 border-t border-border pt-5 font-mono text-[10px] uppercase tracking-[0.13em] text-muted-foreground sm:grid-cols-3">

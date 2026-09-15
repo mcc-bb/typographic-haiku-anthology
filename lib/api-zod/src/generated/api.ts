@@ -56,12 +56,16 @@ export const createHaikuBodyLinesItemMax = 200;
 export const createHaikuBodyLinesMin = 3;
 export const createHaikuBodyLinesMax = 3;
 
+export const createHaikuBodyOwnerTokenMin = 32;
+export const createHaikuBodyOwnerTokenMax = 200;
+
 
 
 export const CreateHaikuBody = zod.object({
   "title": zod.string().min(1).max(createHaikuBodyTitleMax),
   "authorName": zod.string().max(createHaikuBodyAuthorNameMax).nullish(),
-  "lines": zod.array(zod.string().min(1).max(createHaikuBodyLinesItemMax)).min(createHaikuBodyLinesMin).max(createHaikuBodyLinesMax)
+  "lines": zod.array(zod.string().min(1).max(createHaikuBodyLinesItemMax)).min(createHaikuBodyLinesMin).max(createHaikuBodyLinesMax),
+  "ownerToken": zod.string().min(createHaikuBodyOwnerTokenMin).max(createHaikuBodyOwnerTokenMax)
 })
 
 export const createHaikuResponseLinesMin = 3;
@@ -76,6 +80,25 @@ export const CreateHaikuResponse = zod.object({
   "lines": zod.array(zod.string()).min(createHaikuResponseLinesMin).max(createHaikuResponseLinesMax),
   "createdAt": zod.coerce.date()
 })
+
+
+/**
+ * @summary Delete a haiku owned by this browser
+ */
+export const DeleteHaikuParams = zod.object({
+  "id": zod.coerce.number().int()
+})
+
+export const deleteHaikuBodyOwnerTokenMin = 32;
+export const deleteHaikuBodyOwnerTokenMax = 200;
+
+
+
+export const DeleteHaikuBody = zod.object({
+  "ownerToken": zod.string().min(deleteHaikuBodyOwnerTokenMin).max(deleteHaikuBodyOwnerTokenMax)
+})
+
+export const DeleteHaikuResponse = zod.void()
 
 
 /**

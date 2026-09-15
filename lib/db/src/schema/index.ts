@@ -8,6 +8,7 @@ export const haikusTable = pgTable("haikus", {
   lineOne: text("line_one").notNull(),
   lineTwo: text("line_two").notNull(),
   lineThree: text("line_three").notNull(),
+  ownerTokenHash: varchar("owner_token_hash", { length: 64 }),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
 

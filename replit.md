@@ -44,6 +44,7 @@ A participatory visual poetry room where people publish three-line poems and exp
 - Read the published anthology and hover poem lines to make their symbol portrait shift.
 - Submit a title, exactly three lines, and an optional byline.
 - Share a poem using the browser share sheet or clipboard fallback.
+- Delete newly submitted poems from the same browser; ownership is verified server-side with a private browser token stored only as a hash in PostgreSQL.
 - View the archive count and latest arrival.
 - Read an integrated system-notes section centered on five clearly labeled core variables: motif, emotion, opacity, drift, and rhythm.
 - Scale and hover/focus are documented separately as transformation and interaction, not counted among the five core variables.

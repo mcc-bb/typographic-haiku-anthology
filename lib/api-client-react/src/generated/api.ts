@@ -22,6 +22,7 @@ import type {
 import type {
   ErrorResponse,
   Haiku,
+  HaikuDeletion,
   HaikuInput,
   HaikuStats,
   HealthStatus,
@@ -303,6 +304,95 @@ export const useCreateHaiku = <TError = ErrorType<ErrorResponse>,
         TContext
       > => {
       return useMutation(getCreateHaikuMutationOptions(options));
+    }
+
+export const getDeleteHaikuUrl = (id: number,) => {
+
+
+
+
+  return `/api/haikus/${id}`
+}
+
+/**
+ * @summary Delete a haiku owned by this browser
+ */
+export const deleteHaiku = async (id: number,
+    haikuDeletion: HaikuDeletion, options?: Parameters<typeof customFetch>[1]): Promise<void> => {
+
+    const getHeaders = (h?: NonNullable<RequestInit['headers']>): Record<string, string | readonly string[]> => {
+    if (!h) return {};
+    if (h instanceof Headers) return Object.fromEntries(h.entries());
+    if (Symbol.iterator in h) {
+      return Object.fromEntries(
+        Array.from(h as Iterable<Iterable<string>>, (entry) => Array.from(entry) as [string, string]),
+      );
+    }
+    const headers: Record<string, string | readonly string[]> = {};
+    for (const [name, value] of Object.entries<string | readonly string[] | undefined>(h)) {
+      if (value !== undefined) headers[name] = value;
+    }
+    return headers;
+  };
+return customFetch<void>(getDeleteHaikuUrl(id),
+  {
+    ...options,
+    method: 'DELETE',
+    headers: { 'Content-Type': 'application/json', ...getHeaders(options?.headers) },
+    body: JSON.stringify(haikuDeletion)
+  }
+);}
+
+
+
+
+
+export const getDeleteHaikuMutationKey = () => ['deleteHaiku'] as const;
+
+export const getDeleteHaikuMutationOptions = <TError = ErrorType<ErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteHaiku>>, TError,DeleteHaikuMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteHaiku>>, TError,DeleteHaikuMutationVariables, TContext> => {
+
+const mutationKey = getDeleteHaikuMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteHaiku>>, DeleteHaikuMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  deleteHaiku(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteHaikuMutationResult = NonNullable<Awaited<ReturnType<typeof deleteHaiku>>>
+    export type DeleteHaikuMutationBody = BodyType<HaikuDeletion>
+    export type DeleteHaikuMutationError = ErrorType<ErrorResponse>
+    export type DeleteHaikuMutationVariables = {id: number;data: BodyType<HaikuDeletion>}
+
+    /**
+ * @summary Delete a haiku owned by this browser
+ */
+export const useDeleteHaiku = <TError = ErrorType<ErrorResponse>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteHaiku>>, TError,DeleteHaikuMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deleteHaiku>>,
+        TError,
+        DeleteHaikuMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeleteHaikuMutationOptions(options));
     }
 
 export const getGetHaikuStatsUrl = () => {
