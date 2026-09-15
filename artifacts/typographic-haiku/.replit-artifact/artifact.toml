@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Typographic Haiku Anthology"
+description = "A participatory visual poetry anthology where people submit haikus with a title and optional name, then explore each poem as a fluid, deterministic portrait made from keyboard symbols."
+version = "1.0.0"
+id = "artifacts/typographic-haiku"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25279
+
+[services.development]
+run = "pnpm --filter @workspace/typographic-haiku run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/typographic-haiku", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/typographic-haiku/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25279"
+BASE_PATH = "/"

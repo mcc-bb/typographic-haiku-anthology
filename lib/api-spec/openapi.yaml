@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: haikus
+    description: Published haiku anthology operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,64 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /haikus:
+    get:
+      operationId: listHaikus
+      tags: [haikus]
+      summary: List published haikus
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+      responses:
+        "200":
+          description: Published haikus
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Haiku"
+    post:
+      operationId: createHaiku
+      tags: [haikus]
+      summary: Publish a haiku
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HaikuInput"
+      responses:
+        "201":
+          description: Published haiku
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Haiku"
+        "400":
+          description: Invalid haiku
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /haikus/stats:
+    get:
+      operationId: getHaikuStats
+      tags: [haikus]
+      summary: Get anthology summary
+      responses:
+        "200":
+          description: Anthology summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HaikuStats"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +93,67 @@ components:
           type: string
       required:
         - status
+    Haiku:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        authorName:
+          type: ["string", "null"]
+        lines:
+          type: array
+          minItems: 3
+          maxItems: 3
+          items:
+            type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - title
+        - authorName
+        - lines
+        - createdAt
+    HaikuInput:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 120
+        authorName:
+          type: ["string", "null"]
+          maxLength: 80
+        lines:
+          type: array
+          minItems: 3
+          maxItems: 3
+          items:
+            type: string
+            minLength: 1
+            maxLength: 200
+      required:
+        - title
+        - lines
+    HaikuStats:
+      type: object
+      properties:
+        count:
+          type: integer
+        latestCreatedAt:
+          type: ["string", "null"]
+          format: date-time
+      required:
+        - count
+        - latestCreatedAt
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
 

@@ -1,0 +1,17 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "o6RClFu8roG1D2CMmwwtP"
+uri = "file://.local/conversation-workspace/files/attached_assets/haiku-cipher-editorial-index.html"
+type = "text"
+title = "Haiku Cipher — Minimal Typographic Edition"
+description = "Monochrome editorial index with Gloock typography, semantic character substitutions, and a staggered hover wave."
+logical_id = "b8444b6e-b756-489a-b338-5cf8c534db57"
+content_hash = "sha256:c711b99147dffb87aedad5855383f3d2a7ead1b01464116649d36065eb8ab050"
+size = 14388
+mtime_ms = 1789433959074
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/conversation:f492055b-f63f-43c0-904a-f83cf9e3e3ad/b8444b6e-b756-489a-b338-5cf8c534db57/dd530c68-c47a-4acf-827c-b7309f137a1a"
+storage_version_token = "1789433967816308"
+content_type = "text/html"
+source_uri = "file://attached_assets/haiku-cipher-editorial-index.html"

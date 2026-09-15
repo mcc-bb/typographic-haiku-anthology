@@ -1,0 +1,406 @@
+import { type CSSProperties, type FormEvent, useMemo, useState } from 'react';
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Check,
+  CornerDownLeft,
+  LoaderCircle,
+  RefreshCw,
+  Send,
+  Share2,
+  Sparkles,
+} from 'lucide-react';
+import { useQueryClient } from '@tanstack/react-query';
+import {
+  getGetHaikuStatsQueryKey,
+  getListHaikusQueryKey,
+  type Haiku,
+  useCreateHaiku,
+  useGetHaikuStats,
+  useListHaikus,
+} from '@workspace/api-client-react';
+
+const PORTRAIT_CHARS = '@#$%&*+=-:.;,~^/\\|[]{}<>_!?()0123456789';
+const POEM_SYMBOLS = ['@', '#', '%', '&', '*', '+', '=', ':', ';', '~', '^', '/', '\\', '|', '[', ']', '{', '}', '<', '>', '_', '!', '?', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+
+function portraitFor(haiku: Pick<Haiku, 'title' | 'lines'>, lineFocus = -1) {
+  const source = `${haiku.title} ${haiku.lines.join(' ')}`;
+  const rows = 11;
+  const columns = 38;
+  return Array.from({ length: rows }, (_, row) =>
+    Array.from({ length: columns }, (_, column) => {
+      const sourceIndex = (row * columns + column + Math.max(lineFocus, 0) * 7) % source.length;
+      const code = source.charCodeAt(sourceIndex) || 42;
+      const density = (code + row * 11 + column * 3) % PORTRAIT_CHARS.length;
+      return PORTRAIT_CHARS[density];
+    }).join(''),
+  );
+}
+
+function SymbolicLine({ line, active }: { line: string; active: boolean }) {
+  return (
+    <>
+      {Array.from(line).map((character, index) => {
+        if (character === ' ') return <span key={`${index}-space`}> </span>;
+        const symbolIndex = (character.charCodeAt(0) + line.length * 3 + index * 11) % POEM_SYMBOLS.length;
+        return (
+          <span
+            className={`haiku-glyph ${active ? 'is-active' : ''}`}
+            style={{ '--glyph-index': index } as CSSProperties}
+            key={`${index}-${character}`}
+          >
+            {active ? POEM_SYMBOLS[symbolIndex] : character}
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
+function formatDate(date: string | null | undefined) {
+  if (!date) return 'not yet';
+  const parsed = new Date(date);
+  if (Number.isNaN(parsed.getTime())) return 'recently';
+  return new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric' }).format(parsed);
+}
+
+function SymbolPortrait({ haiku, lineFocus = -1, compact = false }: { haiku: Pick<Haiku, 'title' | 'lines'>; lineFocus?: number; compact?: boolean }) {
+  const rows = useMemo(() => portraitFor(haiku, lineFocus), [haiku, lineFocus]);
+  return (
+    <div className={`font-mono leading-[1.1] tracking-[-0.14em] text-foreground/45 ${compact ? 'text-[8px]' : 'text-[10px]'}`} aria-label="Generated symbol portrait">
+      {rows.map((row, rowIndex) => (
+        <div key={`${row}-${rowIndex}`} className={rowIndex % 2 === 0 ? 'translate-x-1' : ''}>
+          {Array.from(row).map((character, characterIndex) => (
+            <span className="portrait-char" key={`${characterIndex}-${character}`}>{character}</span>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function HaikuCard({ haiku, index }: { haiku: Haiku; index: number }) {
+  const [lineFocus, setLineFocus] = useState(-1);
+  const [copied, setCopied] = useState(false);
+  const shareHaiku = async () => {
+    const text = `${haiku.lines.join('\n')}\n— ${haiku.authorName || 'anonymous'}`;
+    if (navigator.share) {
+      await navigator.share({ title: haiku.title, text }).catch(() => undefined);
+    } else {
+      await navigator.clipboard?.writeText(text);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    }
+  };
+
+  return (
+    <article
+      className="group relative grid min-h-[310px] overflow-hidden border border-border/80 bg-card/55 p-5 transition-transform duration-500 hover:-translate-y-1 hover:border-foreground/45 hover:shadow-[0_18px_42px_rgba(38,38,33,.09)] sm:p-7"
+      data-testid={`card-haiku-${haiku.id}`}
+      onMouseLeave={() => setLineFocus(-1)}
+    >
+      <div className="relative z-10 flex flex-col">
+        <div className="mb-10 flex items-start justify-between gap-4">
+          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+            {String(index + 1).padStart(3, '0')} / field note
+          </span>
+          <button
+            type="button"
+            onClick={shareHaiku}
+            className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground"
+            data-testid={`button-share-haiku-${haiku.id}`}
+            aria-label={`Share ${haiku.title}`}
+          >
+            {copied ? <Check size={13} /> : <Share2 size={13} />}
+            <span className="hidden sm:inline">{copied ? 'copied' : 'share'}</span>
+          </button>
+        </div>
+        <h3 className="font-serif text-xl leading-tight text-foreground">{haiku.title}</h3>
+        <div className="mt-7 space-y-2 font-serif text-[15px] leading-relaxed sm:text-base">
+          {haiku.lines.slice(0, 3).map((line, lineIndex) => (
+            <p
+              key={`${haiku.id}-${lineIndex}`}
+              className={`w-fit cursor-crosshair transition-colors duration-300 ${lineFocus === lineIndex ? 'text-foreground' : 'text-foreground/75'}`}
+              onMouseEnter={() => setLineFocus(lineIndex)}
+              onFocus={() => setLineFocus(lineIndex)}
+              tabIndex={0}
+              data-testid={`text-haiku-line-${haiku.id}-${lineIndex}`}
+            >
+              <SymbolicLine line={line} active={lineFocus === lineIndex} />
+            </p>
+          ))}
+        </div>
+        <div className="mt-auto flex items-end justify-between gap-3 pt-8">
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+            {haiku.authorName || 'anonymous'} · {formatDate(haiku.createdAt)}
+          </span>
+          <ArrowUpRight size={15} className="text-muted-foreground transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
+        </div>
+      </div>
+      <div className="pointer-events-none absolute -right-3 top-20 opacity-0 transition-opacity duration-500 group-hover:opacity-100 sm:right-5" aria-hidden="true">
+        <SymbolPortrait haiku={haiku} lineFocus={lineFocus} compact />
+      </div>
+      <div className="pointer-events-none absolute -bottom-12 -left-10 h-40 w-40 rounded-full bg-accent/10 blur-3xl opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+    </article>
+  );
+}
+
+function LoadingCards() {
+  return (
+    <div className="grid gap-4 md:grid-cols-2" aria-label="Loading anthology">
+      {[0, 1, 2, 3].map((item) => (
+        <div key={item} className="min-h-[310px] animate-pulse border border-border/70 bg-card/40 p-7" data-testid={`skeleton-haiku-${item}`}>
+          <div className="h-2 w-20 bg-muted-foreground/15" />
+          <div className="mt-16 h-5 w-2/3 bg-muted-foreground/15" />
+          <div className="mt-8 space-y-3">
+            <div className="h-3 w-4/5 bg-muted-foreground/15" />
+            <div className="h-3 w-3/5 bg-muted-foreground/15" />
+            <div className="h-3 w-2/3 bg-muted-foreground/15" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function SubmitForm({ onSuccess }: { onSuccess: (haiku: Haiku) => void }) {
+  const [title, setTitle] = useState('');
+  const [authorName, setAuthorName] = useState('');
+  const [lines, setLines] = useState(['', '', '']);
+  const [validation, setValidation] = useState('');
+  const createHaiku = useCreateHaiku();
+
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const cleanLines = lines.map((line) => line.trim());
+    if (!title.trim() || cleanLines.some((line) => !line)) {
+      setValidation('A title and three lines are required.');
+      return;
+    }
+    if (title.trim().length > 120 || cleanLines.some((line) => line.length > 200) || authorName.trim().length > 80) {
+      setValidation('One of the fields is longer than the room allows.');
+      return;
+    }
+    setValidation('');
+    createHaiku.mutate(
+      { data: { title: title.trim(), authorName: authorName.trim() || null, lines: cleanLines } },
+      {
+        onSuccess: (haiku) => {
+          setTitle('');
+          setAuthorName('');
+          setLines(['', '', '']);
+          onSuccess(haiku);
+        },
+      },
+    );
+  };
+
+  return (
+    <form className="relative border border-border bg-card/50 p-5 sm:p-8" onSubmit={submit} data-testid="form-submit-haiku">
+      <div className="mb-8 flex items-center justify-between border-b border-border/70 pb-4">
+        <div>
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">transmission / new</p>
+          <h2 className="mt-3 font-serif text-2xl">Leave three lines here.</h2>
+        </div>
+        <CornerDownLeft size={22} className="text-muted-foreground" />
+      </div>
+      <div className="grid gap-7">
+        <label className="grid gap-2">
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">01 / title</span>
+          <input
+            value={title}
+            onChange={(event) => setTitle(event.target.value)}
+            maxLength={120}
+            placeholder="A small name for the weather"
+            className="border-b border-border bg-transparent px-0 py-3 font-serif text-lg outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-foreground"
+            data-testid="input-haiku-title"
+          />
+        </label>
+        <div className="grid gap-5">
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">02 / the poem</span>
+          {lines.map((line, index) => (
+            <label className="group flex items-center gap-3 border-b border-border bg-transparent" key={index}>
+              <span className="font-mono text-[10px] text-muted-foreground/60">{String(index + 1).padStart(2, '0')}</span>
+              <input
+                value={line}
+                onChange={(event) => setLines((current) => current.map((item, itemIndex) => itemIndex === index ? event.target.value : item))}
+                maxLength={200}
+                placeholder={['first line, unhurried', 'second line, noticing', 'third line, leave a door'][index]}
+                className="min-w-0 flex-1 bg-transparent py-3 font-serif text-base outline-none placeholder:text-muted-foreground/55"
+                data-testid={`input-haiku-line-${index}`}
+              />
+              <span className="font-mono text-[9px] text-muted-foreground/55">{line.length}/200</span>
+            </label>
+          ))}
+        </div>
+        <label className="grid gap-2">
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">03 / byline <span className="normal-case tracking-normal">(optional)</span></span>
+          <input
+            value={authorName}
+            onChange={(event) => setAuthorName(event.target.value)}
+            maxLength={80}
+            placeholder="leave blank for anonymous"
+            className="border-b border-border bg-transparent px-0 py-3 font-mono text-sm outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-foreground"
+            data-testid="input-haiku-author"
+          />
+        </label>
+      </div>
+      {(validation || createHaiku.isError) && (
+        <p className="mt-5 font-mono text-xs text-destructive" data-testid="status-submit-error">
+          {validation || 'The room could not receive this poem. Please try again.'}
+        </p>
+      )}
+      <div className="mt-8 flex flex-col items-start justify-between gap-5 border-t border-border/70 pt-5 sm:flex-row sm:items-center">
+        <p className="max-w-xs font-mono text-[10px] leading-relaxed text-muted-foreground">Published poems are public. There is no edit trail; only the moment of arrival.</p>
+        <button
+          type="submit"
+          disabled={createHaiku.isPending}
+          className="inline-flex items-center gap-3 border border-foreground bg-foreground px-5 py-3 font-mono text-[10px] uppercase tracking-[0.15em] text-background transition-all hover:-translate-y-0.5 hover:bg-foreground/90 disabled:cursor-wait disabled:opacity-60"
+          data-testid="button-publish-haiku"
+        >
+          {createHaiku.isPending ? <LoaderCircle size={14} className="animate-spin" /> : <Send size={14} />}
+          {createHaiku.isPending ? 'sending' : 'publish poem'}
+        </button>
+      </div>
+    </form>
+  );
+}
+
+export default function Home() {
+  const queryClient = useQueryClient();
+  const [submittedHaiku, setSubmittedHaiku] = useState<Haiku | null>(null);
+  const { data: haikus, isLoading, isError, refetch } = useListHaikus({ limit: 100 });
+  const { data: stats, isLoading: statsLoading } = useGetHaikuStats();
+  const orderedHaikus = useMemo(() => [...(haikus || [])].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()), [haikus]);
+  const featured = submittedHaiku || orderedHaikus[0];
+
+  const handleSubmitSuccess = (haiku: Haiku) => {
+    setSubmittedHaiku(haiku);
+    queryClient.invalidateQueries({ queryKey: getListHaikusQueryKey() });
+    queryClient.invalidateQueries({ queryKey: getGetHaikuStatsQueryKey() });
+    window.setTimeout(() => document.getElementById('anthology')?.scrollIntoView({ behavior: 'smooth' }), 250);
+  };
+
+  return (
+    <main className="paper-noise min-h-[100dvh] overflow-hidden">
+      <header className="mx-auto flex w-full max-w-[1400px] items-center justify-between px-5 py-5 sm:px-8 lg:px-12" data-testid="header-site">
+        <a href="#top" className="group flex items-center gap-3" data-testid="link-home">
+          <span className="flex h-7 w-7 items-center justify-center border border-foreground font-mono text-[10px]">HC</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground transition-colors group-hover:text-foreground">001 — creative cryptography</span>
+        </a>
+        <a href="#submit" className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground" data-testid="link-submit-top">
+          add yours <ArrowDown size={13} />
+        </a>
+      </header>
+
+      <section id="top" className="mx-auto max-w-[1400px] px-5 pb-20 pt-14 sm:px-8 sm:pb-28 sm:pt-20 lg:px-12 lg:pt-28">
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,1.12fr)_minmax(380px,.88fr)] lg:items-end lg:gap-20">
+          <div className="reveal-up">
+            <p className="mb-8 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent animate-blink" /> public room / open archive
+            </p>
+            <h1 className="max-w-4xl font-serif text-[clamp(3.4rem,8.4vw,8.6rem)] leading-[.91] tracking-[-0.06em]">
+              Small poems.<br />
+              <span className="italic text-foreground/55">Strange portraits.</span>
+            </h1>
+            <div className="mt-10 grid max-w-xl gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
+              <p className="font-serif text-lg leading-relaxed text-foreground/75">A living anthology of three-line signals. Type a haiku; we translate its weather into a portrait made of keyboard marks.</p>
+              <span className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">read / hover / submit<br />the room is yours</span>
+            </div>
+          </div>
+          <div className="relative min-h-[280px] overflow-hidden border-y border-border py-7 reveal-up [animation-delay:120ms] sm:min-h-[330px] lg:mb-1">
+            <div className="absolute inset-0 haiku-grid-bg opacity-60" />
+            <div className="animate-drift absolute left-[-4%] top-[12%] font-mono text-[11px] tracking-[.35em] text-muted-foreground/60">./ /:: +-- &lt;&gt; [] {`{}`} _ _</div>
+            <div className="animate-drift-delay absolute bottom-[9%] right-[-5%] font-mono text-[11px] tracking-[.35em] text-muted-foreground/50">::.. // &lt;&lt; =*= #-- \\\\</div>
+            {featured ? (
+              <div className="relative z-10 flex h-full flex-col justify-between px-2">
+                <div className="flex items-start justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                  <span>current signal</span>
+                  <span>{statsLoading ? '---' : `${stats?.count ?? orderedHaikus.length} poems`}</span>
+                </div>
+                <div className="grid grid-cols-[1fr_auto] items-end gap-4">
+                  <div>
+                    <p className="mb-5 font-serif text-2xl italic">{featured.title}</p>
+                    <div className="space-y-1 font-serif text-sm text-foreground/70">
+                      {featured.lines.slice(0, 3).map((line) => <p key={line}>{line}</p>)}
+                    </div>
+                    <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.13em] text-muted-foreground">— {featured.authorName || 'anonymous'}</p>
+                  </div>
+                  <div className="hidden sm:block"><SymbolPortrait haiku={featured} /></div>
+                </div>
+              </div>
+            ) : (
+              <div className="relative z-10 flex h-full flex-col justify-end">
+                <p className="font-serif text-2xl italic">The first signal is waiting.</p>
+                <p className="mt-4 max-w-xs font-mono text-[10px] leading-relaxed text-muted-foreground">Your words will be the first marks in this room.</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section id="anthology" className="border-y border-border/80 bg-card/25">
+        <div className="mx-auto max-w-[1400px] px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
+          <div className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.19em] text-muted-foreground">the anthology / all signals</p>
+              <h2 className="mt-4 font-serif text-4xl tracking-[-0.04em] sm:text-5xl">Read the room.</h2>
+            </div>
+            <p className="max-w-xs font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-muted-foreground sm:text-right">Hover a line<br />to change the signal</p>
+          </div>
+          {isLoading ? <LoadingCards /> : isError ? (
+            <div className="border border-destructive/40 bg-destructive/5 p-8" data-testid="status-anthology-error">
+              <p className="font-serif text-xl">The archive is out of range.</p>
+              <p className="mt-2 font-mono text-xs text-muted-foreground">The room could not be reached just now.</p>
+              <button type="button" onClick={() => refetch()} className="mt-6 inline-flex items-center gap-2 border border-foreground px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] hover:bg-foreground hover:text-background" data-testid="button-retry-anthology">
+                <RefreshCw size={13} /> retry connection
+              </button>
+            </div>
+          ) : orderedHaikus.length === 0 ? (
+            <div className="haiku-grid-bg border border-dashed border-border p-10 sm:p-16" data-testid="status-anthology-empty">
+              <p className="font-mono text-[10px] uppercase tracking-[0.17em] text-muted-foreground">signal count / 000</p>
+              <p className="mt-8 max-w-md font-serif text-3xl leading-tight">No poems have arrived yet. The blank field is part of the composition.</p>
+              <a href="#submit" className="mt-8 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] underline decoration-border underline-offset-4 hover:decoration-foreground" data-testid="link-submit-empty">place the first signal <ArrowDown size={13} /></a>
+            </div>
+          ) : (
+            <div className="grid gap-4 md:grid-cols-2">
+              {orderedHaikus.map((haiku, index) => <HaikuCard haiku={haiku} index={index} key={haiku.id} />)}
+            </div>
+          )}
+          <div className="mt-12 grid gap-5 border-t border-border pt-5 font-mono text-[10px] uppercase tracking-[0.13em] text-muted-foreground sm:grid-cols-3">
+            <p data-testid="text-stats-count">archive / {statsLoading ? '---' : String(stats?.count ?? orderedHaikus.length).padStart(3, '0')} poems</p>
+            <p>latest arrival / {statsLoading ? '---' : formatDate(stats?.latestCreatedAt)}</p>
+            <p className="sm:text-right">format / 3 lines, no noise</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="submit" className="mx-auto grid max-w-[1400px] gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[.7fr_1.3fr] lg:gap-24 lg:px-12">
+        <div className="lg:pt-8">
+          <p className="font-mono text-[10px] uppercase tracking-[0.19em] text-muted-foreground">your turn / transmission</p>
+          <h2 className="mt-5 max-w-md font-serif text-5xl leading-[.98] tracking-[-0.05em] sm:text-6xl">Make a mark that can be read twice.</h2>
+          <p className="mt-7 max-w-sm font-serif leading-relaxed text-foreground/65">First as language. Then as a little machine-made weather system. Use the line breaks you mean.</p>
+          <div className="mt-12 hidden items-center gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground lg:flex">
+            <Sparkles size={14} /> the portrait appears in the margin
+          </div>
+        </div>
+        <div>
+          {submittedHaiku ? (
+            <div className="border border-foreground bg-card p-7 sm:p-10" data-testid="status-submit-success">
+              <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em]"><Check size={14} /> received / thank you</div>
+              <h3 className="mt-10 font-serif text-3xl italic">{submittedHaiku.title}</h3>
+              <div className="mt-7 space-y-1 font-serif text-lg text-foreground/75">{submittedHaiku.lines.map((line) => <p key={line}>{line}</p>)}</div>
+              <div className="mt-10 border-t border-border pt-5 font-mono text-[10px] leading-relaxed text-muted-foreground">Your poem is in the archive. Send the room to someone who notices things.</div>
+              <button type="button" onClick={() => setSubmittedHaiku(null)} className="mt-7 font-mono text-[10px] uppercase tracking-[0.14em] underline underline-offset-4" data-testid="button-submit-another">write another</button>
+            </div>
+          ) : <SubmitForm onSuccess={handleSubmitSuccess} />}
+        </div>
+      </section>
+
+      <footer className="mx-auto flex max-w-[1400px] flex-col gap-4 border-t border-border px-5 py-7 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12" data-testid="footer-site">
+        <span>HC / 001 — creative cryptography</span>
+        <span className="flex items-center gap-3"><span className="h-1 w-1 rounded-full bg-accent" /> open to all careful typists</span>
+      </footer>
+    </main>
+  );
+}

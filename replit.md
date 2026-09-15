@@ -1,6 +1,6 @@
-# [Project name]
+# Typographic Haiku Anthology
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A participatory visual poetry room where people publish three-line poems and explore deterministic keyboard-symbol portraits generated from their language.
 
 ## Run & Operate
 
@@ -22,15 +22,24 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/typographic-haiku` — React/Vite web app and editorial experience
+- `artifacts/api-server/src/routes/haikus.ts` — list, publish, and anthology stats endpoints
+- `lib/api-spec/openapi.yaml` — source of truth for the haiku API
+- `lib/db/src/schema/index.ts` — PostgreSQL schema for published haikus
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Haiku portraits are generated in the browser from the title and three lines, so no image files or generation service are needed.
+- The API stores the three poem lines separately to preserve the author’s line breaks as first-class content.
+- Anonymous submissions are represented by a nullable `authorName`; no account is required to publish.
+- The frontend consumes generated API hooks from the shared OpenAPI contract rather than hand-written request types.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Read the published anthology and hover poem lines to make their symbol portrait shift.
+- Submit a title, exactly three lines, and an optional byline.
+- Share a poem using the browser share sheet or clipboard fallback.
+- View the archive count and latest arrival.
 
 ## User preferences
 
