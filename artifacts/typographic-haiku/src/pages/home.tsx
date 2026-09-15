@@ -526,17 +526,33 @@ function portraitFor(haiku: Pick<Haiku, 'title' | 'lines'>, lineFocus = -1) {
       const shift = rowIndex % 2 === 0 ? variables.drift + (variables.focus % 2) : variables.drift;
       return shiftRow(row, shift);
     });
-  } else if (source.trim().length > 0) {
+  } else {
+    const signalSource = source.trim() || 'untitled signal';
+    const seed = hashText(signalSource);
+    const centerColumn = Math.floor(columns / 2) + variables.drift + (lineFocus < 0 ? 0 : lineFocus - 1);
+    const centerRow = Math.floor(rows / 2);
+    const radius = 3.2 + (seed % 4) * 0.45;
+
     return Array.from({ length: rows }, (_, row) =>
       Array.from({ length: columns }, (_, column) => {
-        const sourceIndex = (row * columns + column + Math.max(lineFocus, 0) * 7) % source.length;
-        const code = source.charCodeAt(sourceIndex) || 42;
-        const density = (code + row * 11 + column * 3) % PORTRAIT_CHARS.length;
-        return PORTRAIT_CHARS[density];
+        const x = (column - centerColumn) / 2.15;
+        const y = row - centerRow;
+        const distance = Math.sqrt(x * x + y * y);
+        const onRing = Math.abs(distance - radius) < 0.42;
+        const onInnerRing = Math.abs(distance - radius * 0.48) < 0.3;
+        const onAxis = (row === centerRow && Math.abs(column - centerColumn) < radius * 2.4)
+          || (column === centerColumn && Math.abs(row - centerRow) < radius);
+        const isSignalPoint = (seed + row * 37 + column * 17) % 41 === 0;
+
+        if (onRing || onInnerRing || onAxis || isSignalPoint) {
+          const sourceIndex = (row * columns + column + Math.max(lineFocus, 0) * 7) % signalSource.length;
+          const code = signalSource.charCodeAt(sourceIndex) || 42;
+          return PORTRAIT_CHARS[(code + row * 11 + column * 3) % PORTRAIT_CHARS.length];
+        }
+
+        return ' ';
       }).join(''),
     );
-  } else {
-    return Array.from({ length: rows }, () => ' '.repeat(columns));
   }
 }
 
@@ -682,7 +698,7 @@ function SystemNotebook() {
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">plain-language rules</p>
             <ol className="mt-6 space-y-5 font-mono text-[10px] leading-relaxed text-foreground/70">
-              <li><span className="text-foreground">if / else if</span> — if the poem contains rain words, draw falling bars and a waterline; else if it contains flower words, draw petals, centers, stems, and leaves; otherwise choose another subject or the abstract fallback.</li>
+              <li><span className="text-foreground">if / else if</span> — if the poem contains rain words, draw falling bars and a waterline; else if it contains flower words, draw petals, centers, stems, and leaves; otherwise construct a seeded abstract signal from the poem itself. Every submission produces an image.</li>
               <li><span className="text-foreground">seeded randomness</span> — emotional language first constrains the opacity, drift, and rhythm ranges; the poem seed then selects repeatable values inside those limits. The same poem produces the same result after reload.</li>
               <li><span className="text-foreground">transformations</span> — each portrait is grouped into rows; rows shift horizontally, the selected line changes the frame, and each hovered letter translates, rotates, and waves on its own delay.</li>
               <li><span className="text-foreground">what changes</span> — the subject, emotional register, size, visibility, position, spacing, and active line can vary. <span className="text-foreground">what stays</span> — three lines, one 38-column field, keyboard marks, and one literal read.</li>

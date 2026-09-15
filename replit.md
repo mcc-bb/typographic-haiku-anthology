@@ -34,6 +34,7 @@ A participatory visual poetry room where people publish three-line poems and exp
 - Emotional meaning stays abstract: portraits add a `felt as` register and alter visibility and movement rather than drawing literal faces.
 - Literal motifs are selected with whole-word conditionals, with title imagery taking priority over supporting words in the lines.
 - The literal vocabulary currently contains 23 motifs and is listed visibly in the website's System Notes section.
+- Every valid poem produces a portrait: unmatched language uses a deterministic abstract signal generated from the poem text rather than returning an empty frame.
 - The API stores the three poem lines separately to preserve the author’s line breaks as first-class content.
 - Anonymous submissions are represented by a nullable `authorName`; no account is required to publish.
 - The frontend consumes generated API hooks from the shared OpenAPI contract rather than hand-written request types.
