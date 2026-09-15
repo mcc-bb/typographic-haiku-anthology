@@ -79,17 +79,17 @@ const MOTIF_PATTERNS: Record<Motif, string[]> = {
     '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
   ],
   flower: [
-    '      .-.             .-.             ',
-    '     ( * )           ( * )            ',
-    '      `-\'             `-\'             ',
-    '       |               |              ',
-    '    .--|--.         .--|--.            ',
-    '       |               |              ',
-    '      / \\             / \\             ',
-    '     /   \\           /   \\            ',
-    '____/_____|_________/_____|___________',
-    '          \\         /                 ',
-    '           `-------\'                  ',
+    '             _/\\_                 _/\\_',
+    '           .\'    \'.             .\'    \'.',
+    '          /  .--.  \\           /  .--.  \\',
+    '         ;  (  ()  ) ;         ;  (  ()  ) ;',
+    "          \\  '--'  /           \\  '--'  /",
+    '           \'.  __  .\'             \'.  __  .\'',
+    '             `-||-\'                 `-||-\'',
+    '               ||                     ||',
+    '          _.___||___.             _.___||___.',
+    '         /     ||    \\           /     ||    \\',
+    '________/______||_____\\_________/______||_____\\',
   ],
   tree: [
     '               .-^^-.                 ',
@@ -538,7 +538,7 @@ export default function Home() {
               <p className="font-mono text-[10px] uppercase tracking-[0.19em] text-muted-foreground">the anthology / all signals</p>
               <h2 className="mt-4 font-serif text-4xl tracking-[-0.04em] sm:text-5xl">Read the room.</h2>
             </div>
-            <p className="max-w-xs font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-muted-foreground sm:text-right">Hover a line<br />to change the signal</p>
+            <p className="max-w-xs font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-muted-foreground sm:text-right">Hover a line<br />letters become symbols<br />the portrait shifts</p>
           </div>
           {isLoading ? <LoadingCards /> : isError ? (
             <div className="border border-destructive/40 bg-destructive/5 p-8" data-testid="status-anthology-error">
