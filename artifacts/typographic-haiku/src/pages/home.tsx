@@ -202,17 +202,53 @@ function motifFor(haiku: Pick<Haiku, 'title' | 'lines'>): Motif {
   return selected;
 }
 
+type SystemVariables = {
+  motif: Motif;
+  scale: number;
+  density: number;
+  drift: number;
+  rhythm: number;
+  focus: number;
+};
+
+function hashText(text: string) {
+  let hash = 2166136261;
+  for (const character of text) {
+    hash = Math.imul(hash ^ character.charCodeAt(0), 16777619);
+  }
+  return hash >>> 0;
+}
+
+function seededRandom(seed: number) {
+  let state = seed || 1;
+  return () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
+}
+
+function systemVariablesFor(haiku: Pick<Haiku, 'title' | 'lines'>, lineFocus = -1): SystemVariables {
+  const random = seededRandom(hashText(`${haiku.title} ${haiku.lines.join(' ')}`));
+  return {
+    motif: motifFor(haiku),
+    scale: 0.82 + random() * 0.34,
+    density: 0.72 + random() * 0.23,
+    drift: Math.floor(random() * 3) - 1,
+    rhythm: 0.8 + random() * 0.4,
+    focus: lineFocus < 0 ? 0 : lineFocus + 1,
+  };
+}
+
 function portraitFor(haiku: Pick<Haiku, 'title' | 'lines'>, lineFocus = -1) {
   const source = `${haiku.title} ${haiku.lines.join(' ')}`;
   const rows = 11;
   const columns = 38;
-  const motif = motifFor(haiku);
-  const pattern = MOTIF_PATTERNS[motif];
-  const focusShift = lineFocus < 0 ? 0 : (lineFocus + 1) % 2;
+  const variables = systemVariablesFor(haiku, lineFocus);
+  const pattern = MOTIF_PATTERNS[variables.motif];
 
   if (pattern.length > 0) {
     return pattern.map((row, rowIndex) => {
-      const shift = rowIndex % 2 === 0 ? focusShift : 0;
+      const shift = rowIndex % 2 === 0 ? Math.max(0, variables.drift + (variables.focus % 2)) : Math.max(0, variables.drift);
       return `${' '.repeat(shift)}${row}`.slice(0, columns).padEnd(columns, ' ');
     });
   }
@@ -256,10 +292,14 @@ function formatDate(date: string | null | undefined) {
 
 function SymbolPortrait({ haiku, lineFocus = -1, compact = false }: { haiku: Pick<Haiku, 'title' | 'lines'>; lineFocus?: number; compact?: boolean }) {
   const rows = useMemo(() => portraitFor(haiku, lineFocus), [haiku, lineFocus]);
-  const motif = motifFor(haiku);
+  const variables = useMemo(() => systemVariablesFor(haiku, lineFocus), [haiku, lineFocus]);
   return (
-    <div className={`font-mono leading-[1.1] tracking-[-0.14em] text-foreground/45 ${compact ? 'text-[8px]' : 'text-[10px]'}`} aria-label={`Literal ${motif} portrait made from keyboard symbols`}>
-      <div className="mb-2 text-[8px] uppercase tracking-[0.14em] text-muted-foreground/80">read as / {motif}</div>
+    <div
+      className={`font-mono leading-[1.1] text-foreground/45 ${compact ? 'text-[8px]' : 'text-[10px]'}`}
+      style={{ opacity: variables.density, letterSpacing: `${-0.14 * variables.rhythm}em` }}
+      aria-label={`Literal ${variables.motif} portrait made from keyboard symbols`}
+    >
+      <div className="mb-2 text-[8px] uppercase tracking-[0.14em] text-muted-foreground/80">read as / {variables.motif}</div>
       {rows.map((row, rowIndex) => (
         <div key={`${row}-${rowIndex}`} className={rowIndex % 2 === 0 ? 'translate-x-1' : ''}>
           {Array.from(row).map((character, characterIndex) => (
@@ -268,6 +308,101 @@ function SymbolPortrait({ haiku, lineFocus = -1, compact = false }: { haiku: Pic
         </div>
       ))}
     </div>
+  );
+}
+
+type StudyHaiku = Pick<Haiku, 'title' | 'lines'> & { scale: number };
+
+const SYSTEM_STUDIES: StudyHaiku[] = [
+  { title: 'Rain Index', lines: ['water on the window', 'each drop keeps its small distance', 'the street becomes a line'], scale: 0.78 },
+  { title: 'Moon Inventory', lines: ['the moon over roofs', 'one bright shape repeats in glass', 'night counts what remains'], scale: 0.86 },
+  { title: 'Ember Notes', lines: ['a fire after rain', 'small heat under the black wood', 'ash learns how to rise'], scale: 0.94 },
+  { title: 'Garden Signal', lines: ['three flowers open', 'their stems hold the quiet morning', 'roots make a dark map'], scale: 1.04 },
+  { title: 'Wind Study', lines: ['wind crosses the field', 'grass leans into invisible code', 'then returns upright'], scale: 1.14 },
+];
+
+function SystemStudyCard({ study, index }: { study: StudyHaiku; index: number }) {
+  const variables = useMemo(() => systemVariablesFor(study), [study]);
+  return (
+    <article className="border border-border bg-background/35 p-4 sm:p-5" data-testid={`system-outcome-${index + 1}`}>
+      <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
+        <span>outcome / {String(index + 1).padStart(2, '0')}</span>
+        <span>scale / {study.scale.toFixed(2)}x</span>
+      </div>
+      <h3 className="mt-6 font-serif text-lg">{study.title}</h3>
+      <div className="mt-4 space-y-1 font-serif text-xs leading-relaxed text-foreground/65">
+        {study.lines.map((line) => <p key={line}>{line}</p>)}
+      </div>
+      <div className="mt-6 h-[150px] overflow-hidden border-y border-border/70 py-3">
+        <div style={{ transform: `scale(${study.scale})`, transformOrigin: 'top left' }}>
+          <SymbolPortrait haiku={study} compact />
+        </div>
+      </div>
+      <p className="mt-4 font-mono text-[9px] uppercase leading-relaxed tracking-[0.1em] text-muted-foreground">
+        motif / {variables.motif}<br />
+        density / {variables.density.toFixed(2)} · drift / {variables.drift >= 0 ? '+' : ''}{variables.drift}
+      </p>
+    </article>
+  );
+}
+
+function SystemNotebook() {
+  const variables = [
+    ['01 / subject', 'motif', 'Keywords choose a literal subject: rain, flower, wind, moon, and so on.'],
+    ['02 / scale', 'size', 'The same frame can be printed or displayed at different sizes without changing its grammar.'],
+    ['03 / density', 'opacity', 'A seeded value controls how concentrated the keyboard field feels.'],
+    ['04 / drift', 'position', 'Rows shift by a small amount, giving each outcome a different spatial balance.'],
+    ['05 / rhythm', 'spacing', 'Letter spacing changes the pressure and pace of the symbol field.'],
+    ['06 / focus', 'hover', 'The line under the cursor becomes the active variable and shifts the portrait.'],
+  ];
+
+  return (
+    <section id="system" className="border-y border-border/80 bg-card/25">
+      <div className="mx-auto max-w-[1400px] px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
+        <div className="grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-24">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.19em] text-muted-foreground">the system / assignment notes</p>
+            <h2 className="mt-5 max-w-md font-serif text-4xl leading-[.98] tracking-[-0.04em] sm:text-5xl">Rules behind the room.</h2>
+            <p className="mt-7 max-w-sm font-serif leading-relaxed text-foreground/65">
+              The website is one coding system: a poem enters as language and leaves as a constrained keyboard drawing. The sentence can change; the three-line frame and ASCII vocabulary stay recognizable.
+            </p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {variables.map(([number, label, description]) => (
+              <div className="border border-border/70 bg-background/30 p-4" key={number}>
+                <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">{number}</p>
+                <h3 className="mt-4 font-serif text-lg">{label}</h3>
+                <p className="mt-3 font-mono text-[10px] leading-relaxed text-muted-foreground">{description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-16 grid gap-8 border-t border-border pt-8 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">plain-language rules</p>
+            <ol className="mt-6 space-y-5 font-mono text-[10px] leading-relaxed text-foreground/70">
+              <li><span className="text-foreground">if / else if</span> — if the poem contains rain words, draw falling bars and a waterline; else if it contains flower words, draw petals, centers, stems, and leaves; otherwise choose another subject or the abstract fallback.</li>
+              <li><span className="text-foreground">seeded randomness</span> — the poem’s text seeds a repeatable random stream. Scale, density, drift, and rhythm can vary, but the same poem produces the same result after reload.</li>
+              <li><span className="text-foreground">transformations</span> — each portrait is grouped into rows; rows shift horizontally, the selected line changes the frame, and each hovered letter translates, rotates, and waves on its own delay.</li>
+              <li><span className="text-foreground">what changes</span> — the subject, size, density, position, spacing, and active line can vary. <span className="text-foreground">what stays</span> — three lines, one 38-column field, keyboard marks, and one literal read.</li>
+            </ol>
+          </div>
+          <div>
+            <div className="flex items-end justify-between gap-4">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">five outcomes / same system</p>
+                <p className="mt-3 max-w-md font-serif text-xl">Different messages, related language.</p>
+              </div>
+              <span className="hidden font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground sm:block">print / compare / pin up</span>
+            </div>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {SYSTEM_STUDIES.map((study, index) => <SystemStudyCard key={study.title} study={study} index={index} />)}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
