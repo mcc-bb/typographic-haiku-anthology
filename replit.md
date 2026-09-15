@@ -45,7 +45,8 @@ A participatory visual poetry room where people publish three-line poems and exp
 - Submit a title, exactly three lines, and an optional byline.
 - Share a poem using the browser share sheet or clipboard fallback.
 - View the archive count and latest arrival.
-- Read an integrated system-notes section documenting the project’s variables, conditionals, controlled randomness, transformations, constraints, and five scaled outcomes.
+- Read an integrated system-notes section centered on five clearly labeled core variables: motif, emotion, opacity, drift, and rhythm.
+- Scale and hover/focus are documented separately as transformation and interaction, not counted among the five core variables.
 
 ## User preferences
 

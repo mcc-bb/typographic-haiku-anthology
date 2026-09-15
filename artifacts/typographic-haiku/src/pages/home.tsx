@@ -635,9 +635,11 @@ function SystemStudyCard({ study, index }: { study: StudyHaiku; index: number })
         </div>
       </div>
       <p className="mt-4 font-mono text-[9px] uppercase leading-relaxed tracking-[0.1em] text-muted-foreground">
-        motif / {variables.motif}<br />
-        felt / {variables.emotion} · opacity / {variables.opacity.toFixed(2)}<br />
-        drift / {variables.drift >= 0 ? '+' : ''}{variables.drift}
+        v1 motif / {variables.motif}<br />
+        v2 emotion / {variables.emotion}<br />
+        v3 opacity / {variables.opacity.toFixed(2)}<br />
+        v4 drift / {variables.drift >= 0 ? '+' : ''}{variables.drift}<br />
+        v5 rhythm / {variables.rhythm.toFixed(2)}
       </p>
     </article>
   );
@@ -645,13 +647,11 @@ function SystemStudyCard({ study, index }: { study: StudyHaiku; index: number })
 
 function SystemNotebook() {
   const variables = [
-    ['01 / subject', 'motif', 'Whole-word cues choose one of 23 literal subjects; title words receive the strongest weight.'],
-    ['02 / scale', 'size', 'The same frame can be printed or displayed at different sizes without changing its grammar.'],
-    ['03 / feeling', 'emotion', 'Emotional words choose an abstract register: joy, sadness, anger, fear, calm, loneliness, excitement, or neutral.'],
-    ['04 / opacity', 'visibility', 'Emotion chooses a visibility range, then the poem seed selects a stable value inside it. Sadness fades; joy strengthens; calm stays restrained.'],
-    ['05 / drift', 'row offset', 'A seeded -1, 0, or +1 moves alternating ASCII rows left, keeps them centered, or moves them right. Hover adds one temporary step.'],
-    ['06 / rhythm', 'spacing', 'Emotion constrains the spacing range; the seed decides the exact pressure and pace of the symbol field.'],
-    ['07 / focus', 'hover', 'The line under the cursor becomes the active variable and shifts the portrait.'],
+    ['variable 01', 'motif', 'WHAT IS DRAWN', 'A whole-word subject cue selects one of 23 literal drawings. Example: “rain” selects falling bars and a waterline.'],
+    ['variable 02', 'emotion', 'HOW IT FEELS', 'Emotional language selects joy, sadness, anger, fear, calm, loneliness, excitement, or neutral.'],
+    ['variable 03', 'opacity', 'HOW VISIBLE IT IS', 'Emotion sets a visibility range; the poem seed chooses the exact value. Lower numbers fade and higher numbers darken.'],
+    ['variable 04', 'drift', 'WHERE ROWS MOVE', 'A value of -1, 0, or +1 moves alternating rows left, keeps them centered, or moves them right.'],
+    ['variable 05', 'rhythm', 'HOW SYMBOLS SPREAD', 'A decimal value changes letter spacing. Lower and higher values make the field feel more open or compressed.'],
   ];
 
   return (
@@ -659,35 +659,57 @@ function SystemNotebook() {
       <div className="mx-auto max-w-[1400px] px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
         <div className="grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-24">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.19em] text-muted-foreground">the system / assignment notes</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.19em] text-muted-foreground">the system / five core variables</p>
             <h2 className="mt-5 max-w-md font-serif text-4xl leading-[.98] tracking-[-0.04em] sm:text-5xl">Rules behind the room.</h2>
             <p className="mt-7 max-w-sm font-serif leading-relaxed text-foreground/65">
-              The website is one coding system: a poem enters as language and leaves as a constrained keyboard drawing. The sentence can change; the three-line frame and ASCII vocabulary stay recognizable.
+              The website uses five core variables. Every generated portrait reports their values in the same order: motif, emotion, opacity, drift, and rhythm.
             </p>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {variables.map(([number, label, description]) => (
-              <div className="border border-border/70 bg-background/30 p-4" key={number}>
-                <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">{number}</p>
-                <h3 className="mt-4 font-serif text-lg">{label}</h3>
-                <p className="mt-3 font-mono text-[10px] leading-relaxed text-muted-foreground">{description}</p>
+          <div>
+            <div className="mb-5 flex items-center justify-between border-b border-border pb-3 font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">
+              <span>required minimum / 05</span>
+              <span>defined here / 05</span>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {variables.map(([number, label, role, description], index) => (
+                <div className={`border border-border/70 bg-background/30 p-5 ${index === variables.length - 1 ? 'sm:col-span-2' : ''}`} key={number}>
+                  <div className="flex items-start justify-between gap-4">
+                    <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">{number}</p>
+                    <span className="font-mono text-[8px] uppercase tracking-[0.13em] text-foreground/55">{role}</span>
+                  </div>
+                  <h3 className="mt-6 font-serif text-2xl">{label}</h3>
+                  <p className="mt-3 max-w-xl font-mono text-[10px] leading-relaxed text-muted-foreground">{description}</p>
+                </div>
+              ))}
+              <div className="border border-border/70 bg-background/30 p-4 sm:col-span-2">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                  <div>
+                    <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">literal vocabulary / {MOTIF_KEYWORDS.length} reads</p>
+                    <h3 className="mt-4 font-serif text-lg">available motifs</h3>
+                  </div>
+                  <div className="flex max-w-2xl flex-wrap gap-x-4 gap-y-2 font-mono text-[9px] uppercase tracking-[0.11em] text-muted-foreground sm:justify-end">
+                    {MOTIF_KEYWORDS.map(({ motif }) => <span key={motif}>/ {motif}</span>)}
+                  </div>
+                </div>
+                <div className="mt-5 flex flex-col gap-3 border-t border-border/70 pt-4 sm:flex-row sm:items-start sm:justify-between">
+                  <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">abstract feeling / {EMOTION_KEYWORDS.length + 1} registers</p>
+                  <div className="flex max-w-2xl flex-wrap gap-x-4 gap-y-2 font-mono text-[9px] uppercase tracking-[0.11em] text-muted-foreground sm:justify-end">
+                    {EMOTION_KEYWORDS.map(({ emotion }) => <span key={emotion}>/ {emotion}</span>)}
+                    <span>/ neutral</span>
+                  </div>
+                </div>
               </div>
-            ))}
-            <div className="border border-border/70 bg-background/30 p-4 sm:col-span-2">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            </div>
+            <div className="mt-3 border border-border/70 bg-card/45 p-5">
+              <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">separate from the five variables</p>
+              <div className="mt-5 grid gap-5 sm:grid-cols-2">
                 <div>
-                  <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">literal vocabulary / {MOTIF_KEYWORDS.length} reads</p>
-                  <h3 className="mt-4 font-serif text-lg">available motifs</h3>
+                  <h3 className="font-serif text-lg">scale / transformation</h3>
+                  <p className="mt-2 font-mono text-[10px] leading-relaxed text-muted-foreground">The five study outcomes deliberately step from 0.78× to 1.14×.</p>
                 </div>
-                <div className="flex max-w-2xl flex-wrap gap-x-4 gap-y-2 font-mono text-[9px] uppercase tracking-[0.11em] text-muted-foreground sm:justify-end">
-                  {MOTIF_KEYWORDS.map(({ motif }) => <span key={motif}>/ {motif}</span>)}
-                </div>
-              </div>
-              <div className="mt-5 flex flex-col gap-3 border-t border-border/70 pt-4 sm:flex-row sm:items-start sm:justify-between">
-                <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">abstract feeling / {EMOTION_KEYWORDS.length + 1} registers</p>
-                <div className="flex max-w-2xl flex-wrap gap-x-4 gap-y-2 font-mono text-[9px] uppercase tracking-[0.11em] text-muted-foreground sm:justify-end">
-                  {EMOTION_KEYWORDS.map(({ emotion }) => <span key={emotion}>/ {emotion}</span>)}
-                  <span>/ neutral</span>
+                <div>
+                  <h3 className="font-serif text-lg">focus / interaction</h3>
+                  <p className="mt-2 font-mono text-[10px] leading-relaxed text-muted-foreground">Hover chooses one poem line, converts its letters to symbols, and temporarily shifts the portrait.</p>
                 </div>
               </div>
             </div>
@@ -701,7 +723,8 @@ function SystemNotebook() {
               <li><span className="text-foreground">if / else if</span> — if the poem contains rain words, draw falling bars and a waterline; else if it contains flower words, draw petals, centers, stems, and leaves; otherwise construct a seeded abstract signal from the poem itself. Every submission produces an image.</li>
               <li><span className="text-foreground">seeded randomness</span> — emotional language first constrains the opacity, drift, and rhythm ranges; the poem seed then selects repeatable values inside those limits. The same poem produces the same result after reload.</li>
               <li><span className="text-foreground">transformations</span> — each portrait is grouped into rows; rows shift horizontally, the selected line changes the frame, and each hovered letter translates, rotates, and waves on its own delay.</li>
-              <li><span className="text-foreground">what changes</span> — the subject, emotional register, size, visibility, position, spacing, and active line can vary. <span className="text-foreground">what stays</span> — three lines, one 38-column field, keyboard marks, and one literal read.</li>
+              <li><span className="text-foreground">five core variables</span> — motif, emotion, opacity, drift, and rhythm are the values that define each portrait. Scale and hover are separate transformations, not extra items needed to reach the assignment minimum.</li>
+              <li><span className="text-foreground">what changes</span> — the subject, emotional register, visibility, horizontal position, and spacing can vary. <span className="text-foreground">what stays</span> — three lines, one 38-column field, keyboard marks, and one visual result.</li>
               <li><span className="text-foreground">reveals / hides</span> — the picture reveals the poem’s dominant image and emotional register. It hides the exact sentence inside a symbol transformation, while the readable poem remains beside it as the key.</li>
             </ol>
           </div>
