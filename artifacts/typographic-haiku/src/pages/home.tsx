@@ -1,4 +1,4 @@
-import { type CSSProperties, type FormEvent, useMemo, useState } from 'react';
+import { type CSSProperties, type FormEvent, useEffect, useMemo, useState } from 'react';
 import {
   ArrowDown,
   ArrowUpRight,
@@ -15,6 +15,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import {
   getGetHaikuStatsQueryKey,
   getListHaikusQueryKey,
+  listOwnedHaikuIds,
   type Haiku,
   useCreateHaiku,
   useDeleteHaiku,
@@ -1015,6 +1016,22 @@ export default function Home() {
   const { data: stats, isLoading: statsLoading } = useGetHaikuStats();
   const orderedHaikus = useMemo(() => [...(haikus || [])].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()), [haikus]);
   const featured = submittedHaiku || orderedHaikus[0];
+
+  useEffect(() => {
+    let active = true;
+
+    listOwnedHaikuIds({ ownerToken: getBrowserOwnerToken() })
+      .then((ids) => {
+        if (!active) return;
+        setOwnedHaikuIds(ids);
+        saveOwnedHaikuIds(ids);
+      })
+      .catch(() => undefined);
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleSubmitSuccess = (haiku: Haiku) => {
     setSubmittedHaiku(haiku);

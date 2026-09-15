@@ -55,6 +55,14 @@ export interface HaikuDeletion {
   ownerToken: string;
 }
 
+export interface HaikuOwnership {
+  /**
+     * @minLength 32
+     * @maxLength 200
+     */
+  ownerToken: string;
+}
+
 export interface HaikuStats {
   count: number;
   /** @nullable */

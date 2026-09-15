@@ -72,6 +72,32 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+  /haikus/owned:
+    post:
+      operationId: listOwnedHaikuIds
+      tags: [haikus]
+      summary: List haiku IDs owned by this browser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HaikuOwnership"
+      responses:
+        "200":
+          description: IDs of haikus owned by this browser
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: integer
+        "400":
+          description: Invalid ownership request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
   /haikus/{id}:
     delete:
       operationId: deleteHaiku
@@ -182,6 +208,15 @@ components:
         - lines
         - ownerToken
     HaikuDeletion:
+      type: object
+      properties:
+        ownerToken:
+          type: string
+          minLength: 32
+          maxLength: 200
+      required:
+        - ownerToken
+    HaikuOwnership:
       type: object
       properties:
         ownerToken:

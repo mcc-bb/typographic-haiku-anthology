@@ -10,6 +10,7 @@ export * from './errorResponse';
 export * from './haiku';
 export * from './haikuDeletion';
 export * from './haikuInput';
+export * from './haikuOwnership';
 export * from './haikuStats';
 export * from './healthStatus';
 export * from './listHaikusParams';

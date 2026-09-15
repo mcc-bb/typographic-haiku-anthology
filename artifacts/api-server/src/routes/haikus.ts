@@ -7,6 +7,8 @@ import {
   DeleteHaikuBody,
   DeleteHaikuParams,
   GetHaikuStatsResponse,
+  ListOwnedHaikuIdsBody,
+  ListOwnedHaikuIdsResponse,
   ListHaikusQueryParams,
   ListHaikusResponse,
 } from "@workspace/api-zod";
@@ -66,6 +68,21 @@ router.post("/haikus", async (req, res) => {
     .returning();
 
   res.status(201).json(CreateHaikuResponse.parse(toApiHaiku(created)));
+});
+
+router.post("/haikus/owned", async (req, res) => {
+  const parsedBody = ListOwnedHaikuIdsBody.safeParse(req.body);
+  if (!parsedBody.success) {
+    res.status(400).json({ error: "Invalid ownership request." });
+    return;
+  }
+
+  const rows = await db
+    .select({ id: haikusTable.id })
+    .from(haikusTable)
+    .where(eq(haikusTable.ownerTokenHash, hashOwnerToken(parsedBody.data.ownerToken)));
+
+  res.json(ListOwnedHaikuIdsResponse.parse(rows.map((row) => row.id)));
 });
 
 router.delete("/haikus/:id", async (req, res): Promise<void> => {

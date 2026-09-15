@@ -83,6 +83,22 @@ export const CreateHaikuResponse = zod.object({
 
 
 /**
+ * @summary List haiku IDs owned by this browser
+ */
+export const listOwnedHaikuIdsBodyOwnerTokenMin = 32;
+export const listOwnedHaikuIdsBodyOwnerTokenMax = 200;
+
+
+
+export const ListOwnedHaikuIdsBody = zod.object({
+  "ownerToken": zod.string().min(listOwnedHaikuIdsBodyOwnerTokenMin).max(listOwnedHaikuIdsBodyOwnerTokenMax)
+})
+
+export const ListOwnedHaikuIdsResponseItem = zod.number().int()
+export const ListOwnedHaikuIdsResponse = zod.array(ListOwnedHaikuIdsResponseItem)
+
+
+/**
  * @summary Delete a haiku owned by this browser
  */
 export const DeleteHaikuParams = zod.object({
