@@ -173,38 +173,46 @@ const MOTIF_PATTERNS: Record<Motif, string[]> = {
 };
 
 const MOTIF_KEYWORDS: Array<{ motif: Exclude<Motif, 'abstract'>; words: string[] }> = [
-  { motif: 'rain', words: ['rain', 'rainy', 'storm', 'drizzle', 'shower', 'wet', 'puddle', 'umbrella', 'cloud'] },
-  { motif: 'moon', words: ['moon', 'lunar', 'crescent', 'orbit', 'silver'] },
-  { motif: 'fire', words: ['fire', 'flame', 'burn', 'ember', 'ash', 'heat', 'smoke', 'candle'] },
-  { motif: 'water', words: ['water', 'ocean', 'sea', 'river', 'lake', 'wave', 'tide', 'splash', 'shore'] },
-  { motif: 'flower', words: ['flower', 'bloom', 'rose', 'garden', 'petal', 'seed', 'root', 'blossom'] },
-  { motif: 'tree', words: ['tree', 'forest', 'wood', 'branch', 'leaf', 'leaves', 'pine', 'oak'] },
-  { motif: 'wind', words: ['wind', 'breeze', 'air', 'gust', 'breath', 'drift', 'sway'] },
-  { motif: 'snow', words: ['snow', 'ice', 'frost', 'winter', 'cold', 'hail'] },
-  { motif: 'mountain', words: ['mountain', 'hill', 'peak', 'cliff', 'valley', 'stone', 'rock'] },
-  { motif: 'house', words: ['house', 'home', 'room', 'door', 'window', 'roof', 'street', 'city'] },
-  { motif: 'night', words: ['night', 'dark', 'star', 'stars', 'sky', 'dusk', 'midnight', 'shadow'] },
+  { motif: 'rain', words: ['rain', 'rainy', 'storm', 'storms', 'drizzle', 'shower', 'showers', 'wet', 'puddle', 'puddles', 'umbrella', 'umbrellas', 'cloud', 'clouds'] },
+  { motif: 'moon', words: ['moon', 'moons', 'lunar', 'crescent', 'crescents', 'orbit', 'silver'] },
+  { motif: 'fire', words: ['fire', 'fires', 'flame', 'flames', 'burn', 'burning', 'ember', 'embers', 'ash', 'heat', 'smoke', 'candle', 'candles'] },
+  { motif: 'water', words: ['water', 'ocean', 'oceans', 'sea', 'seas', 'river', 'rivers', 'lake', 'lakes', 'wave', 'waves', 'tide', 'tides', 'splash', 'shore', 'shores'] },
+  { motif: 'flower', words: ['flower', 'flowers', 'bloom', 'blooms', 'rose', 'roses', 'garden', 'gardens', 'petal', 'petals', 'seed', 'seeds', 'root', 'roots', 'blossom', 'blossoms'] },
+  { motif: 'tree', words: ['tree', 'trees', 'forest', 'forests', 'wood', 'woods', 'branch', 'branches', 'leaf', 'leaves', 'pine', 'pines', 'oak', 'oaks'] },
+  { motif: 'wind', words: ['wind', 'winds', 'breeze', 'breezes', 'air', 'gust', 'gusts', 'breath', 'drift', 'sway'] },
+  { motif: 'snow', words: ['snow', 'snowflake', 'snowflakes', 'ice', 'frost', 'winter', 'cold', 'hail'] },
+  { motif: 'mountain', words: ['mountain', 'mountains', 'hill', 'hills', 'peak', 'peaks', 'cliff', 'cliffs', 'valley', 'valleys', 'stone', 'stones', 'rock', 'rocks'] },
+  { motif: 'house', words: ['house', 'houses', 'home', 'homes', 'room', 'rooms', 'door', 'doors', 'window', 'windows', 'roof', 'roofs', 'street', 'streets', 'city', 'cities'] },
+  { motif: 'night', words: ['night', 'nights', 'dark', 'star', 'stars', 'sky', 'skies', 'dusk', 'midnight', 'shadow', 'shadows'] },
 ];
 
 function motifFor(haiku: Pick<Haiku, 'title' | 'lines'>): Motif {
-  const source = `${haiku.title} ${haiku.lines.join(' ')}`.toLowerCase();
+  const wordsIn = (text: string) => new Set(text.toLowerCase().match(/[a-z]+/g) ?? []);
+  const titleWords = wordsIn(haiku.title);
+  const lineWords = wordsIn(haiku.lines.join(' '));
+  const directTitleMotif = MOTIF_KEYWORDS.find(({ words }) => words.some((word) => titleWords.has(word)));
   let selected: Motif = 'abstract';
   let highestScore = 0;
 
   for (const { motif, words } of MOTIF_KEYWORDS) {
-    const score = words.reduce((total, word) => total + (source.includes(word) ? 1 : 0), 0);
+    const score = words.reduce((total, word) => total + (titleWords.has(word) ? 3 : 0) + (lineWords.has(word) ? 1 : 0), 0);
     if (score > highestScore) {
       selected = motif;
       highestScore = score;
     }
   }
 
-  return selected;
+  if (directTitleMotif) {
+    return directTitleMotif.motif;
+  } else if (highestScore > 0) {
+    return selected;
+  } else {
+    return 'abstract';
+  }
 }
 
 type SystemVariables = {
   motif: Motif;
-  scale: number;
   density: number;
   drift: number;
   rhythm: number;
@@ -231,7 +239,6 @@ function systemVariablesFor(haiku: Pick<Haiku, 'title' | 'lines'>, lineFocus = -
   const random = seededRandom(hashText(`${haiku.title} ${haiku.lines.join(' ')}`));
   return {
     motif: motifFor(haiku),
-    scale: 0.82 + random() * 0.34,
     density: 0.72 + random() * 0.23,
     drift: Math.floor(random() * 3) - 1,
     rhythm: 0.8 + random() * 0.4,
@@ -251,16 +258,18 @@ function portraitFor(haiku: Pick<Haiku, 'title' | 'lines'>, lineFocus = -1) {
       const shift = rowIndex % 2 === 0 ? Math.max(0, variables.drift + (variables.focus % 2)) : Math.max(0, variables.drift);
       return `${' '.repeat(shift)}${row}`.slice(0, columns).padEnd(columns, ' ');
     });
+  } else if (source.trim().length > 0) {
+    return Array.from({ length: rows }, (_, row) =>
+      Array.from({ length: columns }, (_, column) => {
+        const sourceIndex = (row * columns + column + Math.max(lineFocus, 0) * 7) % source.length;
+        const code = source.charCodeAt(sourceIndex) || 42;
+        const density = (code + row * 11 + column * 3) % PORTRAIT_CHARS.length;
+        return PORTRAIT_CHARS[density];
+      }).join(''),
+    );
+  } else {
+    return Array.from({ length: rows }, () => ' '.repeat(columns));
   }
-
-  return Array.from({ length: rows }, (_, row) =>
-    Array.from({ length: columns }, (_, column) => {
-      const sourceIndex = (row * columns + column + Math.max(lineFocus, 0) * 7) % source.length;
-      const code = source.charCodeAt(sourceIndex) || 42;
-      const density = (code + row * 11 + column * 3) % PORTRAIT_CHARS.length;
-      return PORTRAIT_CHARS[density];
-    }).join(''),
-  );
 }
 
 function SymbolicLine({ line, active }: { line: string; active: boolean }) {
@@ -383,9 +392,10 @@ function SystemNotebook() {
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">plain-language rules</p>
             <ol className="mt-6 space-y-5 font-mono text-[10px] leading-relaxed text-foreground/70">
               <li><span className="text-foreground">if / else if</span> — if the poem contains rain words, draw falling bars and a waterline; else if it contains flower words, draw petals, centers, stems, and leaves; otherwise choose another subject or the abstract fallback.</li>
-              <li><span className="text-foreground">seeded randomness</span> — the poem’s text seeds a repeatable random stream. Scale, density, drift, and rhythm can vary, but the same poem produces the same result after reload.</li>
+              <li><span className="text-foreground">seeded randomness</span> — the poem’s text seeds a repeatable random stream for density, drift, and rhythm, so the same poem produces the same result after reload. The five study scales are deliberately stepped rather than random.</li>
               <li><span className="text-foreground">transformations</span> — each portrait is grouped into rows; rows shift horizontally, the selected line changes the frame, and each hovered letter translates, rotates, and waves on its own delay.</li>
               <li><span className="text-foreground">what changes</span> — the subject, size, density, position, spacing, and active line can vary. <span className="text-foreground">what stays</span> — three lines, one 38-column field, keyboard marks, and one literal read.</li>
+              <li><span className="text-foreground">reveals / hides</span> — the picture reveals the poem’s dominant image and atmosphere. It hides the exact sentence inside a symbol transformation, while the readable poem remains beside it as the key.</li>
             </ol>
           </div>
           <div>
@@ -615,9 +625,14 @@ export default function Home() {
           <span className="flex h-7 w-7 items-center justify-center border border-foreground font-mono text-[10px]">HC</span>
           <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground transition-colors group-hover:text-foreground">001 — creative cryptography</span>
         </a>
-        <a href="#submit" className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground" data-testid="link-submit-top">
-          add yours <ArrowDown size={13} />
-        </a>
+        <nav className="flex items-center gap-5 sm:gap-7" aria-label="Page sections">
+          <a href="#system" className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground">
+            system notes
+          </a>
+          <a href="#submit" className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground" data-testid="link-submit-top">
+            add yours <ArrowDown size={13} />
+          </a>
+        </nav>
       </header>
 
       <section id="top" className="mx-auto max-w-[1400px] px-5 pb-20 pt-14 sm:px-8 sm:pb-28 sm:pt-20 lg:px-12 lg:pt-28">
@@ -701,6 +716,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <SystemNotebook />
 
       <section id="submit" className="mx-auto grid max-w-[1400px] gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[.7fr_1.3fr] lg:gap-24 lg:px-12">
         <div className="lg:pt-8">

@@ -1,0 +1,1 @@
+- [Assignment integration](assignment-integration.md) — Preserve the anthology as the core website; place assignment evidence inside it rather than making a separate p5 artifact.
