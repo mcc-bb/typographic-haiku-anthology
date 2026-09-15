@@ -23,10 +23,200 @@ import {
 const PORTRAIT_CHARS = '@#$%&*+=-:.;,~^/\\|[]{}<>_!?()0123456789';
 const POEM_SYMBOLS = ['@', '#', '%', '&', '*', '+', '=', ':', ';', '~', '^', '/', '\\', '|', '[', ']', '{', '}', '<', '>', '_', '!', '?', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 
+type Motif = 'rain' | 'moon' | 'fire' | 'water' | 'flower' | 'tree' | 'wind' | 'snow' | 'mountain' | 'house' | 'night' | 'abstract';
+
+const MOTIF_PATTERNS: Record<Motif, string[]> = {
+  rain: [
+    '      .      |       .      |      .  ',
+    '   .  |   .  |   .   |   .  |   .     ',
+    '      |      |       |      |         ',
+    '  .   |  .   |  .    |  .   |   .     ',
+    '      |      |       |      |         ',
+    ' .  . | .  . | .  .  | .  . | .  .    ',
+    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+    ' ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ',
+    '   \\   \\   \\   \\   \\   \\   \\   \\      ',
+    '______________________________________',
+    '        rain / rain / rain             ',
+  ],
+  moon: [
+    '                 ___                  ',
+    '             .-       -.              ',
+    '           .\'    .-.    `.            ',
+    '          /    .\'   `.    \\           ',
+    '         ;    /       \\    ;          ',
+    '         |    |   @   |    |          ',
+    '         ;    \\       /    ;          ',
+    '          \\    `.___.\'    /           ',
+    '           `.           .\'            ',
+    '             `-._____.-\'              ',
+    '                 .                    ',
+  ],
+  fire: [
+    '                /\\                    ',
+    '               /  \\                   ',
+    '              / /\\ \\                  ',
+    '             / /  \\ \\                 ',
+    '            /_/    \\_\\                ',
+    '              \\    /                  ',
+    '               \\  /                   ',
+    '                \\/                    ',
+    '             .  /\\  .                 ',
+    '          .  . /  \\ .  .              ',
+    '        ==================            ',
+  ],
+  water: [
+    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+    '  ~~~~~~~~       ~~~~~~~~       ~~~~  ',
+    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+    '     ~~~~~~~~       ~~~~~~~~          ',
+    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+    '  ~~~~       ~~~~~~~~       ~~~~~~~~  ',
+    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+    '      ~~~~~~~~       ~~~~~~~~         ',
+    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+    '  ~~~~~~~~       ~~~~~~~~       ~~~~  ',
+    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+  ],
+  flower: [
+    '      .-.             .-.             ',
+    '     ( * )           ( * )            ',
+    '      `-\'             `-\'             ',
+    '       |               |              ',
+    '    .--|--.         .--|--.            ',
+    '       |               |              ',
+    '      / \\             / \\             ',
+    '     /   \\           /   \\            ',
+    '____/_____|_________/_____|___________',
+    '          \\         /                 ',
+    '           `-------\'                  ',
+  ],
+  tree: [
+    '               .-^^-.                 ',
+    '            .-(  **  )-.              ',
+    '          .(   ******   ).            ',
+    '         (  ************  )           ',
+    '          `.(**********).\'            ',
+    '              ||||||                  ',
+    '              ||||||                  ',
+    '              ||||||                  ',
+    '              ||||||                  ',
+    '          ____||||||____              ',
+    '             /      \\                 ',
+  ],
+  wind: [
+    '       ~~~~~~~>        ~~~~~~~>       ',
+    '  ~~~~~~~~~~~~~~~>  ~~~~~~~~~~~~~>    ',
+    '         ~~~~~~~>        ~~~~~~~>     ',
+    '~~~~~~~>          ~~~~~~~>             ',
+    '       ~~~~~~~>          ~~~~~~~>     ',
+    '  ~~~~~~~~~~~~~~~>  ~~~~~~~~~~~~~>    ',
+    '         ~~~~~~~>        ~~~~~~~>     ',
+    '~~~~~~~>          ~~~~~~~>             ',
+    '       ~~~~~~~>        ~~~~~~~>       ',
+    '  ~~~~~~~~~~~~~~~>  ~~~~~~~~~~~~~>    ',
+    '         ~~~~~~~>        ~~~~~~~>     ',
+  ],
+  snow: [
+    '    *        .        *        .      ',
+    '       .        *        .        *   ',
+    '  *        .        *        .        ',
+    '       .        *        .        *   ',
+    '    *        .        *        .      ',
+    '--------------------------------------',
+    '       .        *        .        *   ',
+    '  *        .        *        .        ',
+    '       .        *        .        *   ',
+    '    *        .        *        .      ',
+    '______________________________________',
+  ],
+  mountain: [
+    '             /\\        /\\            ',
+    '            /  \\  /\\  /  \\           ',
+    '           /    \\/  \\/    \\          ',
+    '          /              __\\         ',
+    '         /      /\\      /  \\         ',
+    '        /      /  \\    /    \\        ',
+    '_______/______/____\\__/______\\_______',
+    '          .   .   .   .   .           ',
+    '       .       .       .       .      ',
+    '  .       .       .       .       .   ',
+    '______________________________________',
+  ],
+  house: [
+    '               /\\                     ',
+    '              /  \\                    ',
+    '             /____\\                   ',
+    '             | [] |      .            ',
+    '             |    |                   ',
+    '         ____|____|____               ',
+    '        |                |             ',
+    '        |       __       |             ',
+    '        |      |  |      |             ',
+    '________|______|__|______|____________',
+    '              ||||                    ',
+  ],
+  night: [
+    ' *       .       *       .       *    ',
+    '       .       .       .       .      ',
+    '   *       .       *       .       *  ',
+    '           .       .       .          ',
+    '      *        .        *             ',
+    '                 ___                  ',
+    '             .-       -.              ',
+    '           .\'           `.            ',
+    '          /               \\           ',
+    '_________/_________________\\__________',
+    '       .       .       .       .      ',
+  ],
+  abstract: [],
+};
+
+const MOTIF_KEYWORDS: Array<{ motif: Exclude<Motif, 'abstract'>; words: string[] }> = [
+  { motif: 'rain', words: ['rain', 'rainy', 'storm', 'drizzle', 'shower', 'wet', 'puddle', 'umbrella', 'cloud'] },
+  { motif: 'moon', words: ['moon', 'lunar', 'crescent', 'orbit', 'silver'] },
+  { motif: 'fire', words: ['fire', 'flame', 'burn', 'ember', 'ash', 'heat', 'smoke', 'candle'] },
+  { motif: 'water', words: ['water', 'ocean', 'sea', 'river', 'lake', 'wave', 'tide', 'splash', 'shore'] },
+  { motif: 'flower', words: ['flower', 'bloom', 'rose', 'garden', 'petal', 'seed', 'root', 'blossom'] },
+  { motif: 'tree', words: ['tree', 'forest', 'wood', 'branch', 'leaf', 'leaves', 'pine', 'oak'] },
+  { motif: 'wind', words: ['wind', 'breeze', 'air', 'gust', 'breath', 'drift', 'sway'] },
+  { motif: 'snow', words: ['snow', 'ice', 'frost', 'winter', 'cold', 'hail'] },
+  { motif: 'mountain', words: ['mountain', 'hill', 'peak', 'cliff', 'valley', 'stone', 'rock'] },
+  { motif: 'house', words: ['house', 'home', 'room', 'door', 'window', 'roof', 'street', 'city'] },
+  { motif: 'night', words: ['night', 'dark', 'star', 'stars', 'sky', 'dusk', 'midnight', 'shadow'] },
+];
+
+function motifFor(haiku: Pick<Haiku, 'title' | 'lines'>): Motif {
+  const source = `${haiku.title} ${haiku.lines.join(' ')}`.toLowerCase();
+  let selected: Motif = 'abstract';
+  let highestScore = 0;
+
+  for (const { motif, words } of MOTIF_KEYWORDS) {
+    const score = words.reduce((total, word) => total + (source.includes(word) ? 1 : 0), 0);
+    if (score > highestScore) {
+      selected = motif;
+      highestScore = score;
+    }
+  }
+
+  return selected;
+}
+
 function portraitFor(haiku: Pick<Haiku, 'title' | 'lines'>, lineFocus = -1) {
   const source = `${haiku.title} ${haiku.lines.join(' ')}`;
   const rows = 11;
   const columns = 38;
+  const motif = motifFor(haiku);
+  const pattern = MOTIF_PATTERNS[motif];
+  const focusShift = lineFocus < 0 ? 0 : (lineFocus + 1) % 2;
+
+  if (pattern.length > 0) {
+    return pattern.map((row, rowIndex) => {
+      const shift = rowIndex % 2 === 0 ? focusShift : 0;
+      return `${' '.repeat(shift)}${row}`.slice(0, columns).padEnd(columns, ' ');
+    });
+  }
+
   return Array.from({ length: rows }, (_, row) =>
     Array.from({ length: columns }, (_, column) => {
       const sourceIndex = (row * columns + column + Math.max(lineFocus, 0) * 7) % source.length;
@@ -66,8 +256,10 @@ function formatDate(date: string | null | undefined) {
 
 function SymbolPortrait({ haiku, lineFocus = -1, compact = false }: { haiku: Pick<Haiku, 'title' | 'lines'>; lineFocus?: number; compact?: boolean }) {
   const rows = useMemo(() => portraitFor(haiku, lineFocus), [haiku, lineFocus]);
+  const motif = motifFor(haiku);
   return (
-    <div className={`font-mono leading-[1.1] tracking-[-0.14em] text-foreground/45 ${compact ? 'text-[8px]' : 'text-[10px]'}`} aria-label="Generated symbol portrait">
+    <div className={`font-mono leading-[1.1] tracking-[-0.14em] text-foreground/45 ${compact ? 'text-[8px]' : 'text-[10px]'}`} aria-label={`Literal ${motif} portrait made from keyboard symbols`}>
+      <div className="mb-2 text-[8px] uppercase tracking-[0.14em] text-muted-foreground/80">read as / {motif}</div>
       {rows.map((row, rowIndex) => (
         <div key={`${row}-${rowIndex}`} className={rowIndex % 2 === 0 ? 'translate-x-1' : ''}>
           {Array.from(row).map((character, characterIndex) => (
