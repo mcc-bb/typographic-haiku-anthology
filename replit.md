@@ -30,8 +30,10 @@ A participatory visual poetry room where people publish three-line poems and exp
 ## Architecture decisions
 
 - Haiku portraits are generated in the browser from the title and three lines, so no image files or generation service are needed.
-- The poem text seeds repeatable variation in density, drift, and spacing; outcome scale is controlled separately so the same poem always regenerates the same composition.
+- Emotional vocabulary constrains opacity, drift, and spacing ranges; the poem text then seeds repeatable values within those limits.
+- Emotional meaning stays abstract: portraits add a `felt as` register and alter visibility and movement rather than drawing literal faces.
 - Literal motifs are selected with whole-word conditionals, with title imagery taking priority over supporting words in the lines.
+- The literal vocabulary currently contains 23 motifs and is listed visibly in the website's System Notes section.
 - The API stores the three poem lines separately to preserve the author’s line breaks as first-class content.
 - Anonymous submissions are represented by a nullable `authorName`; no account is required to publish.
 - The frontend consumes generated API hooks from the shared OpenAPI contract rather than hand-written request types.

@@ -23,7 +23,31 @@ import {
 const PORTRAIT_CHARS = '@#$%&*+=-:.;,~^/\\|[]{}<>_!?()0123456789';
 const POEM_SYMBOLS = ['@', '#', '%', '&', '*', '+', '=', ':', ';', '~', '^', '/', '\\', '|', '[', ']', '{', '}', '<', '>', '_', '!', '?', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 
-type Motif = 'rain' | 'moon' | 'fire' | 'water' | 'flower' | 'tree' | 'wind' | 'snow' | 'mountain' | 'house' | 'night' | 'abstract';
+type Motif =
+  | 'rain'
+  | 'moon'
+  | 'sun'
+  | 'cloud'
+  | 'lightning'
+  | 'fire'
+  | 'water'
+  | 'flower'
+  | 'tree'
+  | 'wind'
+  | 'snow'
+  | 'mountain'
+  | 'house'
+  | 'night'
+  | 'bird'
+  | 'cat'
+  | 'fish'
+  | 'butterfly'
+  | 'heart'
+  | 'eye'
+  | 'boat'
+  | 'clock'
+  | 'key'
+  | 'abstract';
 
 const MOTIF_PATTERNS: Record<Motif, string[]> = {
   rain: [
@@ -51,6 +75,45 @@ const MOTIF_PATTERNS: Record<Motif, string[]> = {
     '           `.           .\'            ',
     '             `-._____.-\'              ',
     '                 .                    ',
+  ],
+  sun: [
+    '                 \\ | /                ',
+    '              `.  ___  .\'             ',
+    '            --  /     \\  --           ',
+    '               |   @   |               ',
+    '            --  \\_____/  --           ',
+    '              .\'  |  `.               ',
+    '                 / \\                  ',
+    '                                      ',
+    '        .       .       .       .      ',
+    '______________________________________',
+    '          light / light / light        ',
+  ],
+  cloud: [
+    '                                      ',
+    '               .--.                   ',
+    '            .-(    ).                 ',
+    '           (___.__)__)                ',
+    '        .-(          _).              ',
+    '       (___.__________)__)            ',
+    '                                      ',
+    '          .       .       .           ',
+    '                                      ',
+    '______________________________________',
+    '           held above / held           ',
+  ],
+  lightning: [
+    '              .--------.              ',
+    '           .-(          )-.           ',
+    '          (________________)           ',
+    '                  /                   ',
+    '                 /                    ',
+    '                /_____                ',
+    '                     /                 ',
+    '                    /                  ',
+    '                   /                   ',
+    '                  /                    ',
+    '_________________/____________________',
   ],
   fire: [
     '                /\\                    ',
@@ -169,12 +232,131 @@ const MOTIF_PATTERNS: Record<Motif, string[]> = {
     '_________/_________________\\__________',
     '       .       .       .       .      ',
   ],
+  bird: [
+    '                                      ',
+    '          __             __           ',
+    '       __/  \\___________/  \\__        ',
+    '      /       _     _        \\        ',
+    '     /       (o)   (o)        \\       ',
+    '     \\           ^           /        ',
+    '      `-.___           ___.-\'         ',
+    '             \\_______/                ',
+    '                / \\                   ',
+    '          _____/   \\_____             ',
+    '______________________________________',
+  ],
+  cat: [
+    '                                      ',
+    '             /\\_______/\\              ',
+    '            /           \\             ',
+    '           |   o     o   |             ',
+    '           |      ^      |             ',
+    '           |    \\___/    |             ',
+    '            \\  --   --  /             ',
+    '             `-._____.-\'              ',
+    '               /     \\                ',
+    '          ____/       \\____           ',
+    '______________________________________',
+  ],
+  fish: [
+    '                                      ',
+    '             _.-~~~~-._      _        ',
+    '         _.-\'          `-._ / \\       ',
+    '       <\'     o            <   |       ',
+    '         `-._          _.-\' \\_/       ',
+    '             `-.___.-\'                ',
+    '          ~~~           ~~~~~         ',
+    '     ~~~~~       ~~~~          ~~~    ',
+    '          ~~~~          ~~~~~         ',
+    '______________________________________',
+    '           below / below               ',
+  ],
+  butterfly: [
+    '        .-.                 .-.        ',
+    '       /   \\               /   \\       ',
+    '      /     \\_____ _____ /     \\      ',
+    '     |            V            |      ',
+    '      \\          /|\\          /       ',
+    '       `-._     / | \\     _.-\'        ',
+    '           `---\'  |  `---\'            ',
+    '                 ||                   ',
+    '                 ||                   ',
+    '                /  \\                  ',
+    '______________________________________',
+  ],
+  heart: [
+    '                                      ',
+    '         .----.         .----.         ',
+    '       .\'      `.     .\'      `.       ',
+    '      /          \\___/          \\      ',
+    '     |                         |       ',
+    '      \\                       /        ',
+    '       `.                   .\'         ',
+    '         `.               .\'           ',
+    '           `.           .\'             ',
+    '             `-._____.-\'               ',
+    '                 `-\'                  ',
+  ],
+  eye: [
+    '                                      ',
+    '          ________________            ',
+    '       .-\'                `-.         ',
+    '     .\'       .------.       `.       ',
+    '    /        /   @@   \\        \\      ',
+    '    \\        \\   @@   /        /      ',
+    '     `.       `------\'       .\'       ',
+    '       `-.________________.-\'          ',
+    '                                      ',
+    '       seen / seeing / unseen          ',
+    '______________________________________',
+  ],
+  boat: [
+    '                  |                   ',
+    '                 /|                   ',
+    '                / |                   ',
+    '               /  |                   ',
+    '              /___|                   ',
+    '                  |                   ',
+    '           _______|______             ',
+    '            \\            /             ',
+    '~~~~~~~~~~~~~\\__________/~~~~~~~~~~~~~',
+    '   ~~~~~~~~       ~~~~~~~~       ~~~  ',
+    '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~',
+  ],
+  clock: [
+    '                                      ',
+    '              .--------.              ',
+    '           .-\'    12    `-.           ',
+    '          /   11      1    \\          ',
+    '         | 10      |      2 |         ',
+    '         | 9       @---   3 |         ',
+    '         | 8              4 |         ',
+    '          \\    7   6   5   /          ',
+    '           `-.          .-\'           ',
+    '              `--------\'              ',
+    '          tick / hold / return         ',
+  ],
+  key: [
+    '                                      ',
+    '         .--------.                   ',
+    '       .\'    @@    `.                 ',
+    '      /     @  @     \\                ',
+    '      \\      @@      /                ',
+    '       `-.________.-\'----.            ',
+    '                       __|            ',
+    '                      |__             ',
+    '                         |__          ',
+    '                            |         ',
+    '______________________________________',
+  ],
   abstract: [],
 };
 
 const MOTIF_KEYWORDS: Array<{ motif: Exclude<Motif, 'abstract'>; words: string[] }> = [
-  { motif: 'rain', words: ['rain', 'rainy', 'storm', 'storms', 'drizzle', 'shower', 'showers', 'wet', 'puddle', 'puddles', 'umbrella', 'umbrellas', 'cloud', 'clouds'] },
+  { motif: 'rain', words: ['rain', 'rainy', 'storm', 'storms', 'drizzle', 'shower', 'showers', 'wet', 'puddle', 'puddles', 'umbrella', 'umbrellas'] },
   { motif: 'moon', words: ['moon', 'moons', 'lunar', 'crescent', 'crescents', 'orbit', 'silver'] },
+  { motif: 'sun', words: ['sun', 'sunrise', 'sunset', 'sunlight', 'sunshine', 'daylight', 'bright', 'golden'] },
+  { motif: 'cloud', words: ['cloud', 'clouds', 'cloudy', 'overcast', 'mist', 'fog', 'haze'] },
   { motif: 'fire', words: ['fire', 'fires', 'flame', 'flames', 'burn', 'burning', 'ember', 'embers', 'ash', 'heat', 'smoke', 'candle', 'candles'] },
   { motif: 'water', words: ['water', 'ocean', 'oceans', 'sea', 'seas', 'river', 'rivers', 'lake', 'lakes', 'wave', 'waves', 'tide', 'tides', 'splash', 'shore', 'shores'] },
   { motif: 'flower', words: ['flower', 'flowers', 'bloom', 'blooms', 'rose', 'roses', 'garden', 'gardens', 'petal', 'petals', 'seed', 'seeds', 'root', 'roots', 'blossom', 'blossoms'] },
@@ -184,27 +366,73 @@ const MOTIF_KEYWORDS: Array<{ motif: Exclude<Motif, 'abstract'>; words: string[]
   { motif: 'mountain', words: ['mountain', 'mountains', 'hill', 'hills', 'peak', 'peaks', 'cliff', 'cliffs', 'valley', 'valleys', 'stone', 'stones', 'rock', 'rocks'] },
   { motif: 'house', words: ['house', 'houses', 'home', 'homes', 'room', 'rooms', 'door', 'doors', 'window', 'windows', 'roof', 'roofs', 'street', 'streets', 'city', 'cities'] },
   { motif: 'night', words: ['night', 'nights', 'dark', 'star', 'stars', 'sky', 'skies', 'dusk', 'midnight', 'shadow', 'shadows'] },
+  { motif: 'lightning', words: ['lightning', 'thunder', 'thunderbolt', 'electric', 'electricity', 'flash', 'flashes'] },
+  { motif: 'bird', words: ['bird', 'birds', 'wing', 'wings', 'feather', 'feathers', 'sparrow', 'crow', 'crows', 'flight', 'flying'] },
+  { motif: 'cat', words: ['cat', 'cats', 'kitten', 'kittens', 'feline', 'whisker', 'whiskers', 'purr'] },
+  { motif: 'fish', words: ['fish', 'fishes', 'swim', 'swimming', 'fin', 'fins', 'gill', 'gills', 'trout', 'salmon'] },
+  { motif: 'butterfly', words: ['butterfly', 'butterflies', 'moth', 'moths', 'cocoon', 'cocoons', 'flutter', 'metamorphosis'] },
+  { motif: 'heart', words: ['heart', 'hearts', 'love', 'loved', 'loving', 'pulse', 'heartbeat', 'beloved'] },
+  { motif: 'eye', words: ['eye', 'eyes', 'gaze', 'gazing', 'look', 'looking', 'see', 'seeing', 'sight', 'vision'] },
+  { motif: 'boat', words: ['boat', 'boats', 'ship', 'ships', 'sail', 'sailing', 'sailboat', 'vessel', 'harbor', 'harbour'] },
+  { motif: 'clock', words: ['clock', 'clocks', 'time', 'hour', 'hours', 'minute', 'minutes', 'second', 'seconds', 'tick', 'ticking'] },
+  { motif: 'key', words: ['key', 'keys', 'lock', 'locks', 'unlock', 'doorway', 'secret', 'secrets', 'password', 'code'] },
 ];
+
+type Emotion = 'joy' | 'sadness' | 'anger' | 'fear' | 'calm' | 'loneliness' | 'excitement' | 'neutral';
+
+const EMOTION_KEYWORDS: Array<{ emotion: Exclude<Emotion, 'neutral'>; words: string[] }> = [
+  { emotion: 'joy', words: ['joy', 'joyful', 'happy', 'happiness', 'smile', 'smiling', 'laugh', 'laughing', 'delight', 'delighted'] },
+  { emotion: 'sadness', words: ['sad', 'sadness', 'sorrow', 'cry', 'crying', 'cried', 'tear', 'tears', 'grief', 'grieving'] },
+  { emotion: 'anger', words: ['anger', 'angry', 'mad', 'rage', 'furious', 'fury', 'hate', 'hating'] },
+  { emotion: 'fear', words: ['fear', 'afraid', 'scared', 'frightened', 'terror', 'anxious', 'anxiety', 'panic'] },
+  { emotion: 'calm', words: ['calm', 'quiet', 'peace', 'peaceful', 'still', 'stillness', 'serene', 'soft', 'gentle'] },
+  { emotion: 'loneliness', words: ['lonely', 'alone', 'solitude', 'isolated', 'empty', 'absence', 'missing'] },
+  { emotion: 'excitement', words: ['excited', 'excitement', 'thrill', 'thrilled', 'wow', 'energy', 'celebrate', 'celebration'] },
+];
+
+function emotionFor(haiku: Pick<Haiku, 'title' | 'lines'>): Emotion {
+  const wordsIn = (text: string) => new Set(text.toLowerCase().match(/[a-z]+/g) ?? []);
+  const titleWords = wordsIn(haiku.title);
+  const lineWords = wordsIn(haiku.lines.join(' '));
+  let selected: Emotion = 'neutral';
+  let highestScore = 0;
+
+  for (const { emotion, words } of EMOTION_KEYWORDS) {
+    const score = words.reduce((total, word) => total + (titleWords.has(word) ? 3 : 0) + (lineWords.has(word) ? 1 : 0), 0);
+    if (score > highestScore) {
+      selected = emotion;
+      highestScore = score;
+    }
+  }
+
+  return selected;
+}
 
 function motifFor(haiku: Pick<Haiku, 'title' | 'lines'>): Motif {
   const wordsIn = (text: string) => new Set(text.toLowerCase().match(/[a-z]+/g) ?? []);
   const titleWords = wordsIn(haiku.title);
   const lineWords = wordsIn(haiku.lines.join(' '));
-  const directTitleMotif = MOTIF_KEYWORDS.find(({ words }) => words.some((word) => titleWords.has(word)));
+  const scoreWord = (word: string) => {
+    if (titleWords.has(word)) {
+      return 3;
+    } else if (lineWords.has(word)) {
+      return 1;
+    } else {
+      return 0;
+    }
+  };
   let selected: Motif = 'abstract';
   let highestScore = 0;
 
   for (const { motif, words } of MOTIF_KEYWORDS) {
-    const score = words.reduce((total, word) => total + (titleWords.has(word) ? 3 : 0) + (lineWords.has(word) ? 1 : 0), 0);
+    const score = words.reduce((total, word) => total + scoreWord(word), 0);
     if (score > highestScore) {
       selected = motif;
       highestScore = score;
     }
   }
 
-  if (directTitleMotif) {
-    return directTitleMotif.motif;
-  } else if (highestScore > 0) {
+  if (highestScore > 0) {
     return selected;
   } else {
     return 'abstract';
@@ -213,7 +441,8 @@ function motifFor(haiku: Pick<Haiku, 'title' | 'lines'>): Motif {
 
 type SystemVariables = {
   motif: Motif;
-  density: number;
+  emotion: Emotion;
+  opacity: number;
   drift: number;
   rhythm: number;
   focus: number;
@@ -237,11 +466,40 @@ function seededRandom(seed: number) {
 
 function systemVariablesFor(haiku: Pick<Haiku, 'title' | 'lines'>, lineFocus = -1): SystemVariables {
   const random = seededRandom(hashText(`${haiku.title} ${haiku.lines.join(' ')}`));
+  const emotion = emotionFor(haiku);
+  const opacitySeed = random();
+  let opacity: number;
+  let drift: number;
+  let rhythm: number;
+
+  if (emotion === 'sadness' || emotion === 'loneliness') {
+    opacity = 0.54 + opacitySeed * 0.14;
+    drift = Math.floor(random() * 2) - 1;
+    rhythm = 0.68 + random() * 0.16;
+  } else if (emotion === 'joy' || emotion === 'excitement') {
+    opacity = 0.9 + opacitySeed * 0.1;
+    drift = Math.floor(random() * 2);
+    rhythm = 1.08 + random() * 0.17;
+  } else if (emotion === 'anger' || emotion === 'fear') {
+    opacity = 0.92 + opacitySeed * 0.08;
+    drift = random() > 0.5 ? 1 : -1;
+    rhythm = emotion === 'anger' ? 1.22 + random() * 0.12 : 0.7 + random() * 0.16;
+  } else if (emotion === 'calm') {
+    opacity = 0.66 + opacitySeed * 0.12;
+    drift = 0;
+    rhythm = 0.94 + random() * 0.1;
+  } else {
+    opacity = 0.72 + opacitySeed * 0.23;
+    drift = Math.floor(random() * 3) - 1;
+    rhythm = 0.8 + random() * 0.4;
+  }
+
   return {
     motif: motifFor(haiku),
-    density: 0.72 + random() * 0.23,
-    drift: Math.floor(random() * 3) - 1,
-    rhythm: 0.8 + random() * 0.4,
+    emotion,
+    opacity,
+    drift,
+    rhythm,
     focus: lineFocus < 0 ? 0 : lineFocus + 1,
   };
 }
@@ -252,11 +510,21 @@ function portraitFor(haiku: Pick<Haiku, 'title' | 'lines'>, lineFocus = -1) {
   const columns = 38;
   const variables = systemVariablesFor(haiku, lineFocus);
   const pattern = MOTIF_PATTERNS[variables.motif];
+  const shiftRow = (row: string, amount: number) => {
+    const fitted = row.slice(0, columns).padEnd(columns, ' ');
+    if (amount > 0) {
+      return `${' '.repeat(amount)}${fitted}`.slice(0, columns);
+    } else if (amount < 0) {
+      return fitted.slice(Math.abs(amount)).padEnd(columns, ' ');
+    } else {
+      return fitted;
+    }
+  };
 
   if (pattern.length > 0) {
     return pattern.map((row, rowIndex) => {
-      const shift = rowIndex % 2 === 0 ? Math.max(0, variables.drift + (variables.focus % 2)) : Math.max(0, variables.drift);
-      return `${' '.repeat(shift)}${row}`.slice(0, columns).padEnd(columns, ' ');
+      const shift = rowIndex % 2 === 0 ? variables.drift + (variables.focus % 2) : variables.drift;
+      return shiftRow(row, shift);
     });
   } else if (source.trim().length > 0) {
     return Array.from({ length: rows }, (_, row) =>
@@ -305,10 +573,13 @@ function SymbolPortrait({ haiku, lineFocus = -1, compact = false }: { haiku: Pic
   return (
     <div
       className={`font-mono leading-[1.1] text-foreground/45 ${compact ? 'text-[8px]' : 'text-[10px]'}`}
-      style={{ opacity: variables.density, letterSpacing: `${-0.14 * variables.rhythm}em` }}
-      aria-label={`Literal ${variables.motif} portrait made from keyboard symbols`}
+      style={{ opacity: variables.opacity, letterSpacing: `${-0.14 * variables.rhythm}em` }}
+      aria-label={`${variables.motif} portrait with a ${variables.emotion} emotional register, made from keyboard symbols`}
     >
-      <div className="mb-2 text-[8px] uppercase tracking-[0.14em] text-muted-foreground/80">read as / {variables.motif}</div>
+      <div className="mb-2 flex gap-3 text-[8px] uppercase tracking-[0.14em] text-muted-foreground/80">
+        <span>read as / {variables.motif}</span>
+        <span>felt as / {variables.emotion}</span>
+      </div>
       {rows.map((row, rowIndex) => (
         <div key={`${row}-${rowIndex}`} className={rowIndex % 2 === 0 ? 'translate-x-1' : ''}>
           {Array.from(row).map((character, characterIndex) => (
@@ -340,7 +611,7 @@ function SystemStudyCard({ study, index }: { study: StudyHaiku; index: number })
       </div>
       <h3 className="mt-6 font-serif text-lg">{study.title}</h3>
       <div className="mt-4 space-y-1 font-serif text-xs leading-relaxed text-foreground/65">
-        {study.lines.map((line) => <p key={line}>{line}</p>)}
+        {study.lines.map((line, lineIndex) => <p key={`${lineIndex}-${line}`}>{line}</p>)}
       </div>
       <div className="mt-6 h-[150px] overflow-hidden border-y border-border/70 py-3">
         <div style={{ transform: `scale(${study.scale})`, transformOrigin: 'top left' }}>
@@ -349,7 +620,8 @@ function SystemStudyCard({ study, index }: { study: StudyHaiku; index: number })
       </div>
       <p className="mt-4 font-mono text-[9px] uppercase leading-relaxed tracking-[0.1em] text-muted-foreground">
         motif / {variables.motif}<br />
-        density / {variables.density.toFixed(2)} · drift / {variables.drift >= 0 ? '+' : ''}{variables.drift}
+        felt / {variables.emotion} · opacity / {variables.opacity.toFixed(2)}<br />
+        drift / {variables.drift >= 0 ? '+' : ''}{variables.drift}
       </p>
     </article>
   );
@@ -357,12 +629,13 @@ function SystemStudyCard({ study, index }: { study: StudyHaiku; index: number })
 
 function SystemNotebook() {
   const variables = [
-    ['01 / subject', 'motif', 'Keywords choose a literal subject: rain, flower, wind, moon, and so on.'],
+    ['01 / subject', 'motif', 'Whole-word cues choose one of 23 literal subjects; title words receive the strongest weight.'],
     ['02 / scale', 'size', 'The same frame can be printed or displayed at different sizes without changing its grammar.'],
-    ['03 / density', 'opacity', 'A seeded value controls how concentrated the keyboard field feels.'],
-    ['04 / drift', 'position', 'Rows shift by a small amount, giving each outcome a different spatial balance.'],
-    ['05 / rhythm', 'spacing', 'Letter spacing changes the pressure and pace of the symbol field.'],
-    ['06 / focus', 'hover', 'The line under the cursor becomes the active variable and shifts the portrait.'],
+    ['03 / feeling', 'emotion', 'Emotional words choose an abstract register: joy, sadness, anger, fear, calm, loneliness, excitement, or neutral.'],
+    ['04 / opacity', 'visibility', 'Emotion chooses a visibility range, then the poem seed selects a stable value inside it. Sadness fades; joy strengthens; calm stays restrained.'],
+    ['05 / drift', 'row offset', 'A seeded -1, 0, or +1 moves alternating ASCII rows left, keeps them centered, or moves them right. Hover adds one temporary step.'],
+    ['06 / rhythm', 'spacing', 'Emotion constrains the spacing range; the seed decides the exact pressure and pace of the symbol field.'],
+    ['07 / focus', 'hover', 'The line under the cursor becomes the active variable and shifts the portrait.'],
   ];
 
   return (
@@ -384,6 +657,24 @@ function SystemNotebook() {
                 <p className="mt-3 font-mono text-[10px] leading-relaxed text-muted-foreground">{description}</p>
               </div>
             ))}
+            <div className="border border-border/70 bg-background/30 p-4 sm:col-span-2">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">literal vocabulary / {MOTIF_KEYWORDS.length} reads</p>
+                  <h3 className="mt-4 font-serif text-lg">available motifs</h3>
+                </div>
+                <div className="flex max-w-2xl flex-wrap gap-x-4 gap-y-2 font-mono text-[9px] uppercase tracking-[0.11em] text-muted-foreground sm:justify-end">
+                  {MOTIF_KEYWORDS.map(({ motif }) => <span key={motif}>/ {motif}</span>)}
+                </div>
+              </div>
+              <div className="mt-5 flex flex-col gap-3 border-t border-border/70 pt-4 sm:flex-row sm:items-start sm:justify-between">
+                <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">abstract feeling / {EMOTION_KEYWORDS.length + 1} registers</p>
+                <div className="flex max-w-2xl flex-wrap gap-x-4 gap-y-2 font-mono text-[9px] uppercase tracking-[0.11em] text-muted-foreground sm:justify-end">
+                  {EMOTION_KEYWORDS.map(({ emotion }) => <span key={emotion}>/ {emotion}</span>)}
+                  <span>/ neutral</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -392,10 +683,10 @@ function SystemNotebook() {
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">plain-language rules</p>
             <ol className="mt-6 space-y-5 font-mono text-[10px] leading-relaxed text-foreground/70">
               <li><span className="text-foreground">if / else if</span> — if the poem contains rain words, draw falling bars and a waterline; else if it contains flower words, draw petals, centers, stems, and leaves; otherwise choose another subject or the abstract fallback.</li>
-              <li><span className="text-foreground">seeded randomness</span> — the poem’s text seeds a repeatable random stream for density, drift, and rhythm, so the same poem produces the same result after reload. The five study scales are deliberately stepped rather than random.</li>
+              <li><span className="text-foreground">seeded randomness</span> — emotional language first constrains the opacity, drift, and rhythm ranges; the poem seed then selects repeatable values inside those limits. The same poem produces the same result after reload.</li>
               <li><span className="text-foreground">transformations</span> — each portrait is grouped into rows; rows shift horizontally, the selected line changes the frame, and each hovered letter translates, rotates, and waves on its own delay.</li>
-              <li><span className="text-foreground">what changes</span> — the subject, size, density, position, spacing, and active line can vary. <span className="text-foreground">what stays</span> — three lines, one 38-column field, keyboard marks, and one literal read.</li>
-              <li><span className="text-foreground">reveals / hides</span> — the picture reveals the poem’s dominant image and atmosphere. It hides the exact sentence inside a symbol transformation, while the readable poem remains beside it as the key.</li>
+              <li><span className="text-foreground">what changes</span> — the subject, emotional register, size, visibility, position, spacing, and active line can vary. <span className="text-foreground">what stays</span> — three lines, one 38-column field, keyboard marks, and one literal read.</li>
+              <li><span className="text-foreground">reveals / hides</span> — the picture reveals the poem’s dominant image and emotional register. It hides the exact sentence inside a symbol transformation, while the readable poem remains beside it as the key.</li>
             </ol>
           </div>
           <div>
@@ -664,7 +955,7 @@ export default function Home() {
                   <div>
                     <p className="mb-5 font-serif text-2xl italic">{featured.title}</p>
                     <div className="space-y-1 font-serif text-sm text-foreground/70">
-                      {featured.lines.slice(0, 3).map((line) => <p key={line}>{line}</p>)}
+                      {featured.lines.slice(0, 3).map((line, lineIndex) => <p key={`${lineIndex}-${line}`}>{line}</p>)}
                     </div>
                     <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.13em] text-muted-foreground">— {featured.authorName || 'anonymous'}</p>
                   </div>
@@ -733,7 +1024,7 @@ export default function Home() {
             <div className="border border-foreground bg-card p-7 sm:p-10" data-testid="status-submit-success">
               <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em]"><Check size={14} /> received / thank you</div>
               <h3 className="mt-10 font-serif text-3xl italic">{submittedHaiku.title}</h3>
-              <div className="mt-7 space-y-1 font-serif text-lg text-foreground/75">{submittedHaiku.lines.map((line) => <p key={line}>{line}</p>)}</div>
+              <div className="mt-7 space-y-1 font-serif text-lg text-foreground/75">{submittedHaiku.lines.map((line, lineIndex) => <p key={`${lineIndex}-${line}`}>{line}</p>)}</div>
               <div className="mt-10 border-t border-border pt-5 font-mono text-[10px] leading-relaxed text-muted-foreground">Your poem is in the archive. Send the room to someone who notices things.</div>
               <button type="button" onClick={() => setSubmittedHaiku(null)} className="mt-7 font-mono text-[10px] uppercase tracking-[0.14em] underline underline-offset-4" data-testid="button-submit-another">write another</button>
             </div>
