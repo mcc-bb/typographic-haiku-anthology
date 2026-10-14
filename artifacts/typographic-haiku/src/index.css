@@ -168,28 +168,18 @@
   transition: transform .35s ease, opacity .35s ease;
 }
 
-.portrait-char:hover { transform: translateY(-2px) rotate(-5deg); opacity: .6; }
-
-.haiku-glyph {
-  display: inline-block;
-  min-width: .46em;
-  transition: transform .28s cubic-bezier(.2,.8,.2,1), opacity .28s ease;
+.haiku-card-portrait {
+  transition: transform .45s ease;
+  transform-origin: center;
 }
 
-.haiku-glyph.is-active {
-  font-family: var(--app-font-mono);
-  letter-spacing: -.11em;
-  opacity: .72;
-  animation: glyph-wave 1.4s ease-in-out infinite;
-  animation-delay: calc(var(--glyph-index) * -0.035s);
-}
-
-@keyframes glyph-wave {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  45% { transform: translateY(-4px) rotate(-7deg); }
-  72% { transform: translateY(2px) rotate(4deg); }
+.group:hover .haiku-card-portrait,
+.group:focus-within .haiku-card-portrait {
+  transform: translate(3px, -2px) rotate(1deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .group:hover .haiku-card-portrait,
+  .group:focus-within .haiku-card-portrait { transform: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }

@@ -1,4 +1,4 @@
-import { type CSSProperties, type FormEvent, useEffect, useMemo, useState } from 'react';
+import { type FormEvent, useEffect, useMemo, useState } from 'react';
 import {
   ArrowDown,
   Check,
@@ -23,7 +23,6 @@ import {
 } from '@workspace/api-client-react';
 
 const PORTRAIT_CHARS = '@#$%&*+=-:.;,~^/\\|[]{}<>_!?()0123456789';
-const POEM_SYMBOLS = ['@', '#', '%', '&', '*', '+', '=', ':', ';', '~', '^', '/', '\\', '|', '[', ']', '{', '}', '<', '>', '_', '!', '?', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 const OWNER_TOKEN_KEY = 'typographic-haiku.owner-token.v1';
 const OWNED_HAIKU_IDS_KEY = 'typographic-haiku.owned-haiku-ids.v1';
 
@@ -581,26 +580,6 @@ function portraitFor(haiku: Pick<Haiku, 'title' | 'lines'>, lineFocus = -1) {
   }
 }
 
-function SymbolicLine({ line, active }: { line: string; active: boolean }) {
-  return (
-    <>
-      {Array.from(line).map((character, index) => {
-        if (character === ' ') return <span key={`${index}-space`}> </span>;
-        const symbolIndex = (character.charCodeAt(0) + line.length * 3 + index * 11) % POEM_SYMBOLS.length;
-        return (
-          <span
-            className={`haiku-glyph ${active ? 'is-active' : ''}`}
-            style={{ '--glyph-index': index } as CSSProperties}
-            key={`${index}-${character}`}
-          >
-            {active ? POEM_SYMBOLS[symbolIndex] : character}
-          </span>
-        );
-      })}
-    </>
-  );
-}
-
 function formatDate(date: string | null | undefined) {
   if (!date) return 'not yet';
   const parsed = new Date(date);
@@ -721,7 +700,7 @@ function SystemNotebook() {
                 </div>
                 <div>
                   <h3 className="font-serif text-lg">focus / interaction</h3>
-                  <p className="mt-2 font-mono text-[10px] leading-relaxed text-muted-foreground">Hover chooses one poem line, converts its letters to symbols, and temporarily shifts the portrait.</p>
+                  <p className="mt-2 font-mono text-[10px] leading-relaxed text-muted-foreground">Portraits remain visible. Hovering a card or focusing its controls gently shifts the drawing while the poem stays readable.</p>
                 </div>
               </div>
             </div>
@@ -734,7 +713,7 @@ function SystemNotebook() {
             <ol className="mt-6 space-y-5 font-mono text-[10px] leading-relaxed text-foreground/70">
               <li><span className="text-foreground">if / else if</span> — if the poem contains rain words, draw falling bars and a waterline; else if it contains flower words, draw petals, centers, stems, and leaves; otherwise construct a seeded abstract signal from the poem itself. Every submission produces an image.</li>
               <li><span className="text-foreground">seeded randomness</span> — emotional language first constrains the opacity, drift, and rhythm ranges; the poem seed then selects repeatable values inside those limits. The same poem produces the same result after reload.</li>
-              <li><span className="text-foreground">transformations</span> — each portrait is grouped into rows; rows shift horizontally, the selected line changes the frame, and each hovered letter translates, rotates, and waves on its own delay.</li>
+              <li><span className="text-foreground">transformations</span> — each portrait is grouped into rows with seeded horizontal offsets; hovering its card gently translates and rotates the drawing without changing the poem.</li>
               <li><span className="text-foreground">five core variables</span> — motif, emotion, opacity, drift, and rhythm are the values that define each portrait. Scale and hover are separate transformations, not extra items needed to reach the assignment minimum.</li>
               <li><span className="text-foreground">what changes</span> — the subject, emotional register, visibility, horizontal position, and spacing can vary. <span className="text-foreground">what stays</span> — three lines, one 38-column field, keyboard marks, and one visual result.</li>
               <li><span className="text-foreground">reveals / hides</span> — the picture reveals the poem’s dominant image and emotional register. It hides the exact sentence inside a symbol transformation, while the readable poem remains beside it as the key.</li>
@@ -773,7 +752,6 @@ function HaikuCard({
   deleteError: boolean;
   onDelete: (id: number) => void;
 }) {
-  const [lineFocus, setLineFocus] = useState(-1);
   const [copied, setCopied] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const shareHaiku = async () => {
@@ -791,7 +769,6 @@ function HaikuCard({
     <article
       className="group relative grid min-h-[310px] overflow-hidden border border-border/80 bg-card/55 p-5 transition-transform duration-500 hover:-translate-y-1 hover:border-foreground/45 hover:shadow-[0_18px_42px_rgba(38,38,33,.09)] sm:p-7"
       data-testid={`card-haiku-${haiku.id}`}
-      onMouseLeave={() => setLineFocus(-1)}
     >
       <div className="relative z-10 flex flex-col">
         <div className="mb-10 flex items-start justify-between gap-4">
@@ -840,29 +817,30 @@ function HaikuCard({
           </div>
         </div>
         {deleteError && <p className="-mt-6 mb-6 font-mono text-[10px] text-destructive" data-testid={`status-delete-error-${haiku.id}`}>This browser could not remove the poem.</p>}
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-7">
+        <div className="min-w-0 flex-[1_1_240px]">
         <h3 className="font-serif text-xl leading-tight text-foreground">{haiku.title}</h3>
         <div className="mt-7 space-y-2 font-serif text-[15px] leading-relaxed sm:text-base">
           {haiku.lines.slice(0, 3).map((line, lineIndex) => (
             <p
               key={`${haiku.id}-${lineIndex}`}
-              className={`w-fit cursor-crosshair transition-colors duration-300 ${lineFocus === lineIndex ? 'text-foreground' : 'text-foreground/75'}`}
-              onMouseEnter={() => setLineFocus(lineIndex)}
-              onFocus={() => setLineFocus(lineIndex)}
-              tabIndex={0}
+              className="break-words text-foreground/75"
               data-testid={`text-haiku-line-${haiku.id}-${lineIndex}`}
             >
-              <SymbolicLine line={line} active={lineFocus === lineIndex} />
+              {line}
             </p>
           ))}
+        </div>
+        </div>
+        <div className="haiku-card-portrait pointer-events-none shrink-0 py-2" data-testid={`portrait-haiku-${haiku.id}`}>
+          <SymbolPortrait haiku={haiku} compact />
+        </div>
         </div>
         <div className="mt-auto flex items-end justify-between gap-3 pt-8">
           <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
             {haiku.authorName || 'anonymous'} · {formatDate(haiku.createdAt)}
           </span>
         </div>
-      </div>
-      <div className="pointer-events-none absolute -right-3 top-20 opacity-0 transition-opacity duration-500 group-hover:opacity-100 sm:right-5" aria-hidden="true">
-        <SymbolPortrait haiku={haiku} lineFocus={lineFocus} compact />
       </div>
       <div className="pointer-events-none absolute -bottom-12 -left-10 h-40 w-40 rounded-full bg-accent/10 blur-3xl opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
     </article>
@@ -1098,15 +1076,15 @@ export default function Home() {
                   <span>current signal</span>
                   <span>{statsLoading ? '---' : `${stats?.count ?? orderedHaikus.length} poems`}</span>
                 </div>
-                <div className="grid grid-cols-[1fr_auto] items-end gap-4">
-                  <div>
+                <div className="flex flex-wrap items-end gap-4">
+                  <div className="min-w-0 flex-[1_1_180px]">
                     <p className="mb-5 font-serif text-2xl italic">{featured.title}</p>
                     <div className="space-y-1 font-serif text-sm text-foreground/70">
                       {featured.lines.slice(0, 3).map((line, lineIndex) => <p key={`${lineIndex}-${line}`}>{line}</p>)}
                     </div>
                     <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.13em] text-muted-foreground">— {featured.authorName || 'anonymous'}</p>
                   </div>
-                  <div className="hidden sm:block"><SymbolPortrait haiku={featured} /></div>
+                  <div className="shrink-0"><SymbolPortrait haiku={featured} /></div>
                 </div>
               </div>
             ) : (
@@ -1126,7 +1104,6 @@ export default function Home() {
               <p className="font-mono text-[10px] uppercase tracking-[0.19em] text-muted-foreground">the anthology / all signals</p>
               <h2 className="mt-4 font-serif text-2xl tracking-[-0.03em] sm:text-3xl">Read the room.</h2>
             </div>
-            <p className="max-w-xs font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-muted-foreground sm:text-right">Hover a line<br />letters become symbols<br />the portrait shifts</p>
           </div>
           {isLoading ? <LoadingCards /> : isError ? (
             <div className="border border-destructive/40 bg-destructive/5 p-8" data-testid="status-anthology-error">

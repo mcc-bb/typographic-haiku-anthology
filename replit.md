@@ -41,7 +41,7 @@ A participatory visual poetry room where people publish three-line poems and exp
 
 ## Product
 
-- Read the published anthology and hover poem lines to make their symbol portrait shift.
+- Read the published anthology with always-visible symbol portraits; hover cards to gently move the drawings while poem text stays unchanged.
 - Submit a title, exactly three lines, and an optional byline.
 - Share a poem using the browser share sheet or clipboard fallback.
 - Delete newly submitted poems from the same browser; ownership is verified server-side with a private browser token stored only as a hash in PostgreSQL.
