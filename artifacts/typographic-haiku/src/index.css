@@ -168,18 +168,19 @@
   transition: transform .35s ease, opacity .35s ease;
 }
 
-.haiku-card-portrait {
+.symbol-portrait {
   transition: transform .45s ease;
   transform-origin: center;
 }
 
-.group:hover .haiku-card-portrait,
-.group:focus-within .haiku-card-portrait {
-  transform: translate(3px, -2px) rotate(1deg);
+.group:hover .symbol-portrait,
+.group:focus-within .symbol-portrait,
+.portrait-surface:hover .symbol-portrait,
+.symbol-portrait:hover {
+  transform: translate(5px, -3px) rotate(1deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .group:hover .haiku-card-portrait,
-  .group:focus-within .haiku-card-portrait { transform: none; }
+  .symbol-portrait { transform: none !important; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }

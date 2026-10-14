@@ -592,7 +592,7 @@ function SymbolPortrait({ haiku, lineFocus = -1, compact = false }: { haiku: Pic
   const variables = useMemo(() => systemVariablesFor(haiku, lineFocus), [haiku, lineFocus]);
   return (
     <div
-      className={`font-mono leading-[1.1] text-foreground/45 ${compact ? 'text-[8px]' : 'text-[10px]'}`}
+      className={`symbol-portrait font-mono leading-[1.1] text-foreground/45 ${compact ? 'text-[8px]' : 'text-[10px]'}`}
       style={{ opacity: variables.opacity, letterSpacing: `${-0.14 * variables.rhythm}em` }}
       aria-label={`${variables.motif} portrait with a ${variables.emotion} emotional register, made from keyboard symbols`}
     >
@@ -619,7 +619,7 @@ const SYSTEM_STUDIES: StudyHaiku[] = [
 
 function SystemStudyCard({ study, index }: { study: StudyHaiku; index: number }) {
   return (
-    <article className="border border-border bg-background/35 p-4 sm:p-5" data-testid={`system-outcome-${index + 1}`}>
+    <article className="portrait-surface border border-border bg-background/35 p-4 sm:p-5" data-testid={`system-outcome-${index + 1}`}>
       <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
         <span>outcome / {String(index + 1).padStart(2, '0')}</span>
       </div>
@@ -651,7 +651,7 @@ function SystemNotebook() {
         <div className="grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-24">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.19em] text-muted-foreground">the system / five core variables</p>
-            <h2 className="mt-5 max-w-md font-serif text-2xl leading-tight tracking-[-0.03em] sm:text-3xl">Rules behind the room.</h2>
+            <h2 className="mt-5 max-w-md font-serif text-xl leading-tight tracking-[-0.03em]">Rules behind the room.</h2>
             <p className="mt-7 max-w-sm font-serif leading-relaxed text-foreground/65">
               Five core variables shape each portrait: motif, emotion, opacity, drift, and rhythm.
             </p>
@@ -668,7 +668,7 @@ function SystemNotebook() {
                     <p className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted-foreground">{number}</p>
                     <span className="font-mono text-[8px] uppercase tracking-[0.13em] text-foreground/55">{role}</span>
                   </div>
-                  <h3 className="mt-6 font-serif text-2xl">{label}</h3>
+                  <h3 className="mt-6 font-serif text-lg">{label}</h3>
                   <p className="mt-3 max-w-xl font-mono text-[10px] leading-relaxed text-muted-foreground">{description}</p>
                 </div>
               ))}
@@ -902,7 +902,7 @@ function SubmitForm({ onSuccess }: { onSuccess: (haiku: Haiku) => void }) {
       <div className="mb-8 flex items-center justify-between border-b border-border/70 pb-4">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">transmission / new</p>
-          <h2 className="mt-3 font-serif text-2xl">Leave three lines here.</h2>
+          <h2 className="mt-3 font-serif text-xl">Leave three lines here.</h2>
         </div>
         <CornerDownLeft size={22} className="text-muted-foreground" />
       </div>
@@ -1057,7 +1057,7 @@ export default function Home() {
             <p className="mb-8 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent animate-blink" /> public room / open archive
             </p>
-            <h1 className="max-w-4xl font-serif text-[clamp(1.5rem,2.4vw,2.25rem)] leading-[1.15] tracking-[-0.03em]">
+            <h1 className="max-w-4xl font-serif text-[clamp(1.25rem,1.6vw,1.5rem)] leading-[1.2] tracking-[-0.03em]">
               Small poems.<br />
               <span className="italic text-foreground/55">Strange portraits.</span>
             </h1>
@@ -1066,7 +1066,7 @@ export default function Home() {
               <span className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">read / hover / submit<br />the room is yours</span>
             </div>
           </div>
-          <div className="relative min-h-[280px] overflow-hidden border-y border-border py-7 reveal-up [animation-delay:120ms] sm:min-h-[330px] lg:mb-1">
+          <div className="portrait-surface relative min-h-[280px] overflow-hidden border-y border-border py-7 reveal-up [animation-delay:120ms] sm:min-h-[330px] lg:mb-1">
             <div className="absolute inset-0 haiku-grid-bg opacity-60" />
             <div className="animate-drift absolute left-[-4%] top-[12%] font-mono text-[11px] tracking-[.35em] text-muted-foreground/60">./ /:: +-- &lt;&gt; [] {`{}`} _ _</div>
             <div className="animate-drift-delay absolute bottom-[9%] right-[-5%] font-mono text-[11px] tracking-[.35em] text-muted-foreground/50">::.. // &lt;&lt; =*= #-- \\\\</div>
@@ -1078,7 +1078,7 @@ export default function Home() {
                 </div>
                 <div className="flex flex-wrap items-end gap-4">
                   <div className="min-w-0 flex-[1_1_180px]">
-                    <p className="mb-5 font-serif text-2xl italic">{featured.title}</p>
+                    <p className="mb-5 font-serif text-xl italic">{featured.title}</p>
                     <div className="space-y-1 font-serif text-sm text-foreground/70">
                       {featured.lines.slice(0, 3).map((line, lineIndex) => <p key={`${lineIndex}-${line}`}>{line}</p>)}
                     </div>
@@ -1089,7 +1089,7 @@ export default function Home() {
               </div>
             ) : (
               <div className="relative z-10 flex h-full flex-col justify-end">
-                <p className="font-serif text-2xl italic">The first signal is waiting.</p>
+                <p className="font-serif text-xl italic">The first signal is waiting.</p>
                 <p className="mt-4 max-w-xs font-mono text-[10px] leading-relaxed text-muted-foreground">Your words will be the first marks in this room.</p>
               </div>
             )}
@@ -1102,7 +1102,7 @@ export default function Home() {
           <div className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.19em] text-muted-foreground">the anthology / all signals</p>
-              <h2 className="mt-4 font-serif text-2xl tracking-[-0.03em] sm:text-3xl">Read the room.</h2>
+              <h2 className="mt-4 font-serif text-xl tracking-[-0.03em]">Read the room.</h2>
             </div>
           </div>
           {isLoading ? <LoadingCards /> : isError ? (
@@ -1147,7 +1147,7 @@ export default function Home() {
       <section id="submit" className="mx-auto grid max-w-[1400px] gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[.7fr_1.3fr] lg:gap-24 lg:px-12">
         <div className="lg:pt-8">
           <p className="font-mono text-[10px] uppercase tracking-[0.19em] text-muted-foreground">your turn / transmission</p>
-          <h2 className="mt-5 max-w-md font-serif text-2xl leading-tight tracking-[-0.03em] sm:text-3xl">Make a mark that can be read twice.</h2>
+          <h2 className="mt-5 max-w-md font-serif text-xl leading-tight tracking-[-0.03em]">Make a mark that can be read twice.</h2>
           <p className="mt-7 max-w-sm font-serif leading-relaxed text-foreground/65">First as language. Then as a little machine-made weather system. Use the line breaks you mean.</p>
           <div className="mt-12 hidden items-center gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground lg:flex">
             <Sparkles size={14} /> the portrait appears in the margin
