@@ -1,7 +1,6 @@
 import { type CSSProperties, type FormEvent, useEffect, useMemo, useState } from 'react';
 import {
   ArrowDown,
-  ArrowUpRight,
   Check,
   CornerDownLeft,
   LoaderCircle,
@@ -673,7 +672,7 @@ function SystemNotebook() {
         <div className="grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-24">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.19em] text-muted-foreground">the system / five core variables</p>
-            <h2 className="mt-5 max-w-md font-serif text-4xl leading-[.98] tracking-[-0.04em] sm:text-5xl">Rules behind the room.</h2>
+            <h2 className="mt-5 max-w-md font-serif text-2xl leading-tight tracking-[-0.03em] sm:text-3xl">Rules behind the room.</h2>
             <p className="mt-7 max-w-sm font-serif leading-relaxed text-foreground/65">
               Five core variables shape each portrait: motif, emotion, opacity, drift, and rhythm.
             </p>
@@ -860,7 +859,6 @@ function HaikuCard({
           <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
             {haiku.authorName || 'anonymous'} · {formatDate(haiku.createdAt)}
           </span>
-          <ArrowUpRight size={15} className="text-muted-foreground transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
         </div>
       </div>
       <div className="pointer-events-none absolute -right-3 top-20 opacity-0 transition-opacity duration-500 group-hover:opacity-100 sm:right-5" aria-hidden="true">
@@ -1081,7 +1079,7 @@ export default function Home() {
             <p className="mb-8 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent animate-blink" /> public room / open archive
             </p>
-            <h1 className="max-w-4xl font-serif text-[clamp(2rem,4vw,4rem)] leading-[1.05] tracking-[-0.04em]">
+            <h1 className="max-w-4xl font-serif text-[clamp(1.5rem,2.4vw,2.25rem)] leading-[1.15] tracking-[-0.03em]">
               Small poems.<br />
               <span className="italic text-foreground/55">Strange portraits.</span>
             </h1>
@@ -1126,7 +1124,7 @@ export default function Home() {
           <div className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.19em] text-muted-foreground">the anthology / all signals</p>
-              <h2 className="mt-4 font-serif text-4xl tracking-[-0.04em] sm:text-5xl">Read the room.</h2>
+              <h2 className="mt-4 font-serif text-2xl tracking-[-0.03em] sm:text-3xl">Read the room.</h2>
             </div>
             <p className="max-w-xs font-mono text-[10px] uppercase leading-relaxed tracking-[0.12em] text-muted-foreground sm:text-right">Hover a line<br />letters become symbols<br />the portrait shifts</p>
           </div>
@@ -1141,7 +1139,7 @@ export default function Home() {
           ) : orderedHaikus.length === 0 ? (
             <div className="haiku-grid-bg border border-dashed border-border p-10 sm:p-16" data-testid="status-anthology-empty">
               <p className="font-mono text-[10px] uppercase tracking-[0.17em] text-muted-foreground">signal count / 000</p>
-              <p className="mt-8 max-w-md font-serif text-3xl leading-tight">No poems have arrived yet. The blank field is part of the composition.</p>
+              <p className="mt-8 max-w-md font-serif text-xl leading-tight">No poems have arrived yet. The blank field is part of the composition.</p>
               <a href="#submit" className="mt-8 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] underline decoration-border underline-offset-4 hover:decoration-foreground" data-testid="link-submit-empty">place the first signal <ArrowDown size={13} /></a>
             </div>
           ) : (
@@ -1172,7 +1170,7 @@ export default function Home() {
       <section id="submit" className="mx-auto grid max-w-[1400px] gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[.7fr_1.3fr] lg:gap-24 lg:px-12">
         <div className="lg:pt-8">
           <p className="font-mono text-[10px] uppercase tracking-[0.19em] text-muted-foreground">your turn / transmission</p>
-          <h2 className="mt-5 max-w-md font-serif text-5xl leading-[.98] tracking-[-0.05em] sm:text-6xl">Make a mark that can be read twice.</h2>
+          <h2 className="mt-5 max-w-md font-serif text-2xl leading-tight tracking-[-0.03em] sm:text-3xl">Make a mark that can be read twice.</h2>
           <p className="mt-7 max-w-sm font-serif leading-relaxed text-foreground/65">First as language. Then as a little machine-made weather system. Use the line breaks you mean.</p>
           <div className="mt-12 hidden items-center gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground lg:flex">
             <Sparkles size={14} /> the portrait appears in the margin
@@ -1182,7 +1180,7 @@ export default function Home() {
           {submittedHaiku ? (
             <div className="border border-foreground bg-card p-7 sm:p-10" data-testid="status-submit-success">
               <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.16em]"><Check size={14} /> received / thank you</div>
-              <h3 className="mt-10 font-serif text-3xl italic">{submittedHaiku.title}</h3>
+              <h3 className="mt-10 font-serif text-xl italic">{submittedHaiku.title}</h3>
               <div className="mt-7 space-y-1 font-serif text-lg text-foreground/75">{submittedHaiku.lines.map((line, lineIndex) => <p key={`${lineIndex}-${line}`}>{line}</p>)}</div>
               <div className="mt-10 border-t border-border pt-5 font-mono text-[10px] leading-relaxed text-muted-foreground">Your poem is in the archive. Send the room to someone who notices things.</div>
               <button type="button" onClick={() => setSubmittedHaiku(null)} className="mt-7 font-mono text-[10px] uppercase tracking-[0.14em] underline underline-offset-4" data-testid="button-submit-another">write another</button>
