@@ -1,3 +1,4 @@
+- [Poem presentation](poem-presentation.md) — Keep the headline modest and individual poems free of technical labels; explanations belong in System Notes.
 - [Assignment integration](assignment-integration.md) — Preserve the anthology as the core website; place assignment evidence inside it rather than making a separate p5 artifact.
 - [Abstract emotion variable](abstract-emotion-variable.md) — Treat emotion as an independent visual variable that modifies a motif; never replace motifs with literal faces.
 - [Guaranteed portrait output](guaranteed-portrait-output.md) — Every poem must produce a nonblank portrait; unmatched language becomes a seeded abstract signal.

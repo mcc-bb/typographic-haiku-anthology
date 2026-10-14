@@ -618,10 +618,6 @@ function SymbolPortrait({ haiku, lineFocus = -1, compact = false }: { haiku: Pic
       style={{ opacity: variables.opacity, letterSpacing: `${-0.14 * variables.rhythm}em` }}
       aria-label={`${variables.motif} portrait with a ${variables.emotion} emotional register, made from keyboard symbols`}
     >
-      <div className="mb-2 flex gap-3 text-[8px] uppercase tracking-[0.14em] text-muted-foreground/80">
-        <span>read as / {variables.motif}</span>
-        <span>felt as / {variables.emotion}</span>
-      </div>
       {rows.map((row, rowIndex) => (
         <div key={`${row}-${rowIndex}`} className={rowIndex % 2 === 0 ? 'translate-x-1' : ''}>
           {Array.from(row).map((character, characterIndex) => (
@@ -644,12 +640,10 @@ const SYSTEM_STUDIES: StudyHaiku[] = [
 ];
 
 function SystemStudyCard({ study, index }: { study: StudyHaiku; index: number }) {
-  const variables = useMemo(() => systemVariablesFor(study), [study]);
   return (
     <article className="border border-border bg-background/35 p-4 sm:p-5" data-testid={`system-outcome-${index + 1}`}>
       <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground">
         <span>outcome / {String(index + 1).padStart(2, '0')}</span>
-        <span>scale / {study.scale.toFixed(2)}x</span>
       </div>
       <h3 className="mt-6 font-serif text-lg">{study.title}</h3>
       <div className="mt-4 space-y-1 font-serif text-xs leading-relaxed text-foreground/65">
@@ -660,13 +654,6 @@ function SystemStudyCard({ study, index }: { study: StudyHaiku; index: number })
           <SymbolPortrait haiku={study} compact />
         </div>
       </div>
-      <p className="mt-4 font-mono text-[9px] uppercase leading-relaxed tracking-[0.1em] text-muted-foreground">
-        v1 motif / {variables.motif}<br />
-        v2 emotion / {variables.emotion}<br />
-        v3 opacity / {variables.opacity.toFixed(2)}<br />
-        v4 drift / {variables.drift >= 0 ? '+' : ''}{variables.drift}<br />
-        v5 rhythm / {variables.rhythm.toFixed(2)}
-      </p>
     </article>
   );
 }
@@ -688,7 +675,7 @@ function SystemNotebook() {
             <p className="font-mono text-[10px] uppercase tracking-[0.19em] text-muted-foreground">the system / five core variables</p>
             <h2 className="mt-5 max-w-md font-serif text-4xl leading-[.98] tracking-[-0.04em] sm:text-5xl">Rules behind the room.</h2>
             <p className="mt-7 max-w-sm font-serif leading-relaxed text-foreground/65">
-              The website uses five core variables. Every generated portrait reports their values in the same order: motif, emotion, opacity, drift, and rhythm.
+              Five core variables shape each portrait: motif, emotion, opacity, drift, and rhythm.
             </p>
           </div>
           <div>
@@ -1094,7 +1081,7 @@ export default function Home() {
             <p className="mb-8 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent animate-blink" /> public room / open archive
             </p>
-            <h1 className="max-w-4xl font-serif text-[clamp(3.4rem,8.4vw,8.6rem)] leading-[.91] tracking-[-0.06em]">
+            <h1 className="max-w-4xl font-serif text-[clamp(2rem,4vw,4rem)] leading-[1.05] tracking-[-0.04em]">
               Small poems.<br />
               <span className="italic text-foreground/55">Strange portraits.</span>
             </h1>
