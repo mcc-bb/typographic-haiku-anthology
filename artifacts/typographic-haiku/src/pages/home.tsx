@@ -1056,10 +1056,26 @@ export default function Home() {
             <p className="mb-8 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent animate-blink" /> public room / open archive
             </p>
-            <h1 className="max-w-4xl font-serif text-lg leading-[1.3] tracking-[-0.03em]">
-              Small poems.<br />
-              <span className="italic text-foreground/55">Strange portraits.</span>
-            </h1>
+            <div className="portrait-surface flex flex-wrap items-center gap-x-6 gap-y-4">
+              <h1 className="font-serif text-lg leading-[1.3] tracking-[-0.03em]">
+                Small poems.<br />
+                <span className="italic text-foreground/55">Strange portraits.</span>
+              </h1>
+              <pre
+                className="symbol-portrait m-0 shrink-0 select-none font-mono text-[8px] leading-[1.15] text-foreground/85"
+                role="img"
+                aria-label="an envelope sealed with a heart, drawn in keyboard symbols"
+              >{[
+                ' .-----------------------.',
+                ' |\\                     /|',
+                ' | \\      _   _        / |',
+                ' |  \\    ( \\ / )      /  |',
+                ' |   \\    \\   /      /   |',
+                ' |    \\    \\ /      /    |',
+                ' |     \'----v-----\'      |',
+                ' \'-----------------------\'',
+              ].join('\n')}</pre>
+            </div>
             <div className="mt-10 grid max-w-xl gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
               <p className="font-serif text-sm leading-relaxed text-foreground/75">A living anthology of three-line signals. Type a haiku; we translate its weather into a portrait made of keyboard marks.</p>
               <span className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">read / hover / submit<br />the room is yours</span>
