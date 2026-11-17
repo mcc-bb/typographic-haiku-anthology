@@ -1082,13 +1082,15 @@ export default function Home() {
               <span className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">read / hover / submit<br />the room is yours</span>
             </div>
           </div>
-          <div className="relative isolate h-[300px] sm:h-[350px]" aria-label="a tilted butterfly and heart surrounded by scattered snow in keyboard symbols">
+          <div className="relative isolate h-[300px] sm:h-[350px]" aria-label="a small tilted butterfly and heart surrounded by scattered ASCII snow and stars">
             {[
               [4, 13], [28, 4], [53, 15], [79, 7], [95, 28],
               [14, 39], [46, 34], [68, 25], [88, 48], [3, 62],
               [32, 57], [58, 51], [76, 69], [95, 78], [17, 81],
               [41, 76], [62, 88], [85, 94], [7, 95], [49, 96],
               [37, 22], [56, 67], [24, 94], [91, 15],
+              [10, 7], [39, 10], [65, 7], [82, 34],
+              [23, 49], [47, 61], [9, 73], [70, 95], [93, 60],
             ].map(([left, top], index) => (
               <span
                 key={`${left}-${top}`}
@@ -1097,10 +1099,19 @@ export default function Home() {
                 aria-hidden="true"
               >{index % 3 === 0 ? '*' : '.'}</span>
             ))}
+            {[[49, 17], [18, 66], [86, 35]].map(([left, top]) => (
+              <pre
+                key={`star-${left}`}
+                className="symbol-portrait absolute m-0 select-none font-mono text-[7px] leading-none text-foreground/70 sm:text-[8px]"
+                style={{ left: `${left}%`, top: `${top}%` }}
+                role="img"
+                aria-label="a tiny ASCII star"
+              >{['  |  ', '--+--', '  |  '].join('\n')}</pre>
+            ))}
             {(['butterfly', 'heart'] as const).map((motif) => (
               <div key={motif} className={`portrait-surface absolute p-2 ${motif === 'heart' ? 'right-0 top-[47%] rotate-[9deg] sm:right-[2%]' : 'left-0 top-[14%] -rotate-[8deg] sm:left-[3%]'}`}>
                 <pre
-                  className="symbol-portrait m-0 select-none whitespace-pre font-mono text-[6px] leading-[1.15] text-foreground/85 sm:text-[9px]"
+                  className="symbol-portrait m-0 select-none whitespace-pre font-mono text-[5px] leading-[1.15] text-foreground/85 sm:text-[7px]"
                   role="img"
                   aria-label={`${motif} drawn in keyboard symbols`}
                 >{MOTIF_PATTERNS[motif].join('\n')}</pre>

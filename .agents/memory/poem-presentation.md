@@ -7,6 +7,10 @@ Keep all oversized headings small, without reducing regular poem text, buttons, 
 
 Keep portraits visible at rest and use only slight portrait movement on hover. Never replace poem letters with symbols on hover.
 
+Keep the introductory ASCII decorations organic: slightly tilted motifs, loosely scattered snow, and a few small stars, not a rigid grid or dense pattern.
+
+**Why:** The user explicitly preferred the tilted, scattered composition and asked for a cute result that is "not too crazy."
+
 Keep the title's envelope small and simple, made from text characters with ordinary diagonal folds and a little red heart. Avoid stepped right-angle folds.
 
 **Why:** After trying a clean outline and stepped folds, the user explicitly requested a super simple small ASCII envelope or journal instead.
