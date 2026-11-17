@@ -1,5 +1,13 @@
 import { type FormEvent, useEffect, useMemo, useState } from 'react';
 import {
+  ADDITIONAL_PATTERNS,
+  ADDITIONAL_MOTIF_KEYWORDS,
+  ADDITIONAL_EMOTION_KEYWORDS,
+  ADDITIONAL_EMOTION_PROFILES,
+  type AdditionalMotif,
+  type AdditionalEmotion,
+} from '../lib/portrait-library';
+import {
   ArrowDown,
   Check,
   CornerDownLeft,
@@ -47,6 +55,7 @@ function saveOwnedHaikuIds(ids: number[]) {
 }
 
 type Motif =
+  | AdditionalMotif
   | 'rain'
   | 'moon'
   | 'sun'
@@ -73,6 +82,7 @@ type Motif =
   | 'abstract';
 
 const MOTIF_PATTERNS: Record<Motif, string[]> = {
+  ...ADDITIONAL_PATTERNS,
   rain: [
     '      .      |       .      |      .  ',
     '   .  |   .  |   .   |   .  |   .     ',
@@ -382,7 +392,7 @@ const MOTIF_KEYWORDS: Array<{ motif: Exclude<Motif, 'abstract'>; words: string[]
   { motif: 'cloud', words: ['cloud', 'clouds', 'cloudy', 'overcast', 'mist', 'fog', 'haze'] },
   { motif: 'fire', words: ['fire', 'fires', 'flame', 'flames', 'burn', 'burning', 'ember', 'embers', 'ash', 'heat', 'smoke', 'candle', 'candles'] },
   { motif: 'water', words: ['water', 'ocean', 'oceans', 'sea', 'seas', 'river', 'rivers', 'lake', 'lakes', 'wave', 'waves', 'tide', 'tides', 'splash', 'shore', 'shores'] },
-  { motif: 'flower', words: ['flower', 'flowers', 'bloom', 'blooms', 'rose', 'roses', 'garden', 'gardens', 'petal', 'petals', 'seed', 'seeds', 'root', 'roots', 'blossom', 'blossoms'] },
+  { motif: 'flower', words: ['flower', 'flowers', 'bloom', 'blooms', 'rose', 'roses', 'garden', 'gardens', 'petal', 'petals', 'seed', 'seeds', 'root', 'roots', 'blossom', 'blossoms', 'daisy', 'daisies', 'tulip', 'tulips', 'dandelion', 'dandelions', 'sunflower', 'sunflowers'] },
   { motif: 'tree', words: ['tree', 'trees', 'forest', 'forests', 'wood', 'woods', 'branch', 'branches', 'leaf', 'leaves', 'pine', 'pines', 'oak', 'oaks'] },
   { motif: 'wind', words: ['wind', 'winds', 'breeze', 'breezes', 'air', 'gust', 'gusts', 'breath', 'drift', 'sway'] },
   { motif: 'snow', words: ['snow', 'snowflake', 'snowflakes', 'ice', 'frost', 'winter', 'cold', 'hail'] },
@@ -398,10 +408,11 @@ const MOTIF_KEYWORDS: Array<{ motif: Exclude<Motif, 'abstract'>; words: string[]
   { motif: 'eye', words: ['eye', 'eyes', 'gaze', 'gazing', 'look', 'looking', 'see', 'seeing', 'sight', 'vision'] },
   { motif: 'boat', words: ['boat', 'boats', 'ship', 'ships', 'sail', 'sailing', 'sailboat', 'vessel', 'harbor', 'harbour'] },
   { motif: 'clock', words: ['clock', 'clocks', 'time', 'hour', 'hours', 'minute', 'minutes', 'second', 'seconds', 'tick', 'ticking'] },
-  { motif: 'key', words: ['key', 'keys', 'lock', 'locks', 'unlock', 'doorway', 'secret', 'secrets', 'password', 'code'] },
+  { motif: 'key', words: ['key', 'keys', 'lock', 'locks', 'unlock', 'doorway', 'secret', 'secrets', 'password'] },
+  ...ADDITIONAL_MOTIF_KEYWORDS,
 ];
 
-type Emotion = 'joy' | 'sadness' | 'anger' | 'fear' | 'calm' | 'loneliness' | 'excitement' | 'neutral';
+type Emotion = 'joy' | 'sadness' | 'anger' | 'fear' | 'calm' | 'loneliness' | 'excitement' | 'neutral' | AdditionalEmotion;
 
 const EMOTION_KEYWORDS: Array<{ emotion: Exclude<Emotion, 'neutral'>; words: string[] }> = [
   { emotion: 'joy', words: ['joy', 'joyful', 'happy', 'happiness', 'smile', 'smiling', 'laugh', 'laughing', 'delight', 'delighted'] },
@@ -411,6 +422,7 @@ const EMOTION_KEYWORDS: Array<{ emotion: Exclude<Emotion, 'neutral'>; words: str
   { emotion: 'calm', words: ['calm', 'quiet', 'peace', 'peaceful', 'still', 'stillness', 'serene', 'soft', 'gentle'] },
   { emotion: 'loneliness', words: ['lonely', 'alone', 'solitude', 'isolated', 'empty', 'absence', 'missing'] },
   { emotion: 'excitement', words: ['excited', 'excitement', 'thrill', 'thrilled', 'wow', 'energy', 'celebrate', 'celebration'] },
+  ...ADDITIONAL_EMOTION_KEYWORDS.map(({ emotion, words }) => ({ emotion, words: [...words] })),
 ];
 
 function emotionFor(haiku: Pick<Haiku, 'title' | 'lines'>): Emotion {
@@ -495,7 +507,12 @@ function systemVariablesFor(haiku: Pick<Haiku, 'title' | 'lines'>, lineFocus = -
   let drift: number;
   let rhythm: number;
 
-  if (emotion === 'sadness' || emotion === 'loneliness') {
+  if (emotion in ADDITIONAL_EMOTION_PROFILES) {
+    const profile = ADDITIONAL_EMOTION_PROFILES[emotion as AdditionalEmotion];
+    opacity = profile.opacity[0] + opacitySeed * (profile.opacity[1] - profile.opacity[0]);
+    drift = profile.drift[Math.floor(random() * profile.drift.length)];
+    rhythm = profile.rhythm[0] + random() * (profile.rhythm[1] - profile.rhythm[0]);
+  } else if (emotion === 'sadness' || emotion === 'loneliness') {
     opacity = 0.54 + opacitySeed * 0.14;
     drift = Math.floor(random() * 2) - 1;
     rhythm = 0.68 + random() * 0.16;
@@ -637,7 +654,7 @@ function SystemStudyCard({ study, index }: { study: StudyHaiku; index: number })
 
 function SystemNotebook() {
   const variables = [
-    ['variable 01', 'motif', 'WHAT IS DRAWN', 'A whole-word subject cue selects one of 23 literal drawings. Example: “rain” selects falling bars and a waterline.'],
+    ['variable 01', 'motif', 'WHAT IS DRAWN', `A whole-word subject cue selects one of ${MOTIF_KEYWORDS.length} literal drawings. Example: “rain” selects falling bars and a waterline.`],
     ['variable 02', 'emotion', 'HOW IT FEELS', 'Emotional language selects joy, sadness, anger, fear, calm, loneliness, excitement, or neutral.'],
     ['variable 03', 'opacity', 'HOW VISIBLE IT IS', 'Emotion sets a visibility range; the poem seed chooses the exact value. Lower numbers fade and higher numbers darken.'],
     ['variable 04', 'drift', 'WHERE ROWS MOVE', 'A value of -1, 0, or +1 moves alternating rows left, keeps them centered, or moves them right.'],
