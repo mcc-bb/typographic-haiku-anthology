@@ -1063,22 +1063,26 @@ export default function Home() {
                 Small poems.<br />
                 <span className="italic text-foreground/55">Strange portraits.</span>
               </h1>
-              <pre
-                className="symbol-portrait m-0 shrink-0 select-none font-mono text-[8px] leading-[1.15] text-foreground/85"
+              <div
+                className="symbol-portrait relative shrink-0 select-none text-foreground/85"
                 role="img"
-                aria-label="an envelope sealed with a heart, drawn in keyboard symbols"
-              >{[
-                ' .-----------------------.',
-                ' |\\                     /|',
-                ' |   \\               /   |',
-                ' |      \\         /      |',
-                ' |         \\   /         |',
-                ' |          \\ /          |',
-                ' |          _ _          |',
-                ' |         ( v )         |',
-                ' |           v           |',
-                ' \'-----------------------\'',
-              ].join('\n')}</pre>
+                aria-label="a classic envelope with a little red ASCII heart at the top center of its flap"
+              >
+                <pre className="m-0 font-mono text-[8px] leading-[1.15]" aria-hidden="true">{[
+                  '.-----------------------.',
+                  '|\\                     /|',
+                  '|   \\               /   |',
+                  '|      \\         /      |',
+                  '|       /`-. .-\'\\       |',
+                  '|    /      v      \\    |',
+                  '| /                   \\ |',
+                  '\'-----------------------\'',
+                ].join('\n')}</pre>
+                <pre
+                  className="absolute left-1/2 top-[15%] m-0 -translate-x-1/2 font-mono text-[6px] leading-none text-[#c53c43]"
+                  aria-hidden="true"
+                >{[' _ _ ', '(   )', ' \\ / ', '  v  '].join('\n')}</pre>
+              </div>
             </div>
             <div className="mt-10 grid max-w-xl gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
               <p className="font-serif text-sm leading-relaxed text-foreground/75">A living anthology of three-line signals. Type a haiku; we translate its weather into a portrait made of keyboard marks.</p>
