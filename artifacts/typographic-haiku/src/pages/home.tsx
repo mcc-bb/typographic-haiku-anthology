@@ -1036,8 +1036,9 @@ export default function Home() {
   return (
     <main className="paper-noise min-h-[100dvh] overflow-hidden lowercase">
       <header className="mx-auto flex w-full max-w-[1400px] items-center justify-between px-5 py-5 sm:px-8 lg:px-12" data-testid="header-site">
-        <a href="#top" className="group flex items-center gap-3" data-testid="link-home">
+        <a href="#top" className="group flex flex-col items-start gap-2" data-testid="link-home">
           <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground transition-colors group-hover:text-foreground">001 — creative cryptography</span>
+          <span className="font-mono text-[10px] tracking-[0.08em] text-muted-foreground">mccauley bair — technology a</span>
         </a>
         <nav className="flex items-center gap-5 sm:gap-7" aria-label="Page sections">
           <a href="#system" className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground">
