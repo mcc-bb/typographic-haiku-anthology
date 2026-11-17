@@ -7,7 +7,6 @@ import {
   RefreshCw,
   Send,
   Share2,
-  Sparkles,
   Trash2,
 } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
@@ -1166,9 +1165,6 @@ export default function Home() {
           <p className="font-mono text-[10px] uppercase tracking-[0.19em] text-muted-foreground">your turn / transmission</p>
           <h2 className="mt-5 max-w-md font-serif text-xl leading-tight tracking-[-0.03em]">Make a mark that can be read twice.</h2>
           <p className="mt-7 max-w-sm font-serif leading-relaxed text-foreground/65">First as language. Then as a portrait made of keyboard marks. Use the line breaks you mean.</p>
-          <div className="mt-12 hidden items-center gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground lg:flex">
-            <Sparkles size={14} /> the portrait appears in the margin
-          </div>
         </div>
         <div>
           {submittedHaiku ? (
