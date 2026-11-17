@@ -1052,11 +1052,11 @@ export default function Home() {
 
       <section id="top" className="mx-auto max-w-[1400px] px-5 pb-32 pt-14 sm:px-8 sm:pb-44 sm:pt-20 lg:px-12 lg:pt-28">
         <div>
-          <div className="reveal-up mx-auto max-w-xl text-center">
-            <p className="mb-8 flex items-center justify-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+          <div className="reveal-up mx-auto max-w-xl text-left">
+            <p className="mb-8 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent animate-blink" /> public room / open archive
             </p>
-            <div className="portrait-surface flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
+            <div className="portrait-surface flex flex-wrap items-center gap-x-6 gap-y-4">
               <h1 className="font-serif text-lg leading-[1.3] tracking-[-0.03em]">
                 Small poems.<br />
                 <span className="italic text-foreground/55">Strange portraits.</span>
@@ -1077,7 +1077,7 @@ export default function Home() {
                 <span className="absolute left-1/2 top-[10px] -translate-x-1/2 font-mono text-[8px] leading-none text-[#c53c43]" aria-hidden="true">{'<3'}</span>
               </div>
             </div>
-            <div className="mx-auto mt-10 grid max-w-md gap-6">
+            <div className="mt-10 grid max-w-md gap-6">
               <p className="font-serif text-sm leading-relaxed text-foreground/75">A living anthology of three-line signals. Type a haiku; we translate its weather into a portrait made of keyboard marks.</p>
               <span className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">read / hover / submit<br />the room is yours</span>
             </div>
