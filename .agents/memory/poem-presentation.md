@@ -11,9 +11,9 @@ The title's envelope decoration may use a clean grey line outline, with a small 
 
 **Why:** After disliking fully ASCII envelope attempts, the user explicitly chose a clean outline with an ASCII heart. This exception does not apply to poem portraits.
 
-Present the featured poem as an unboxed example beside the introduction, with the same typography as archive poems and a non-italic title.
+Present the featured poem as an unboxed example centered well below the introduction, with the same typography as archive poems and a non-italic title.
 
-**Why:** The user rejected italicized featured titles, then clarified that the box and placement made it feel like an archive entry rather than an example.
+**Why:** The user rejected italicized featured titles and boxed styling, then explicitly requested the example centered well below the title.
 
 Use lowercase for regular text throughout the page, preserving the existing small all-caps labels.
 

@@ -1053,7 +1053,7 @@ export default function Home() {
       </header>
 
       <section id="top" className="mx-auto max-w-[1400px] px-5 pb-20 pt-14 sm:px-8 sm:pb-28 sm:pt-20 lg:px-12 lg:pt-28">
-        <div className="grid gap-14 lg:grid-cols-[minmax(0,1.12fr)_minmax(380px,.88fr)] lg:items-end lg:gap-20">
+        <div className="grid gap-28 sm:gap-40 lg:gap-48">
           <div className="reveal-up lg:self-start">
             <p className="mb-8 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent animate-blink" /> public room / open archive
@@ -1068,10 +1068,10 @@ export default function Home() {
                 role="img"
                 aria-label="a classic envelope with a little red ASCII heart at the top center of its flap"
               >
-                <svg className="h-full w-full" viewBox="0 0 120 76" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" aria-hidden="true">
-                  <rect x="2" y="2" width="116" height="72" rx="2" />
-                  <path d="M3 73 43 38 M117 73 77 38" />
-                  <path d="m3 3 54 46a4.6 4.6 0 0 0 6 0l54-46" />
+                <svg className="h-full w-full" viewBox="0 0 120 76" fill="none" stroke="currentColor" strokeWidth="0.65" strokeLinejoin="miter" aria-hidden="true">
+                  <rect x="2" y="2" width="116" height="72" />
+                  <path d="M2 74v-7h8v-7h8v-7h8v-7h8v-7h8 M118 74v-7h-8v-7h-8v-7h-8v-7h-8v-7h-8" />
+                  <path d="M2 2h8v8h10v8h10v8h10v8h10v8h20v-8h10v-8h10v-8h10v-8h10V2h8" />
                 </svg>
                 <pre
                   className="absolute left-1/2 top-[12px] m-0 -translate-x-1/2 font-mono text-[6px] font-semibold leading-[1] text-[#c53c43]"
@@ -1084,7 +1084,7 @@ export default function Home() {
               <span className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">read / hover / submit<br />the room is yours</span>
             </div>
           </div>
-          <div className="reveal-up [animation-delay:120ms] lg:self-start lg:pt-12">
+          <div className="reveal-up mx-auto w-full max-w-[560px] [animation-delay:120ms]">
             {featured ? (
               <HaikuCard
                 haiku={featured}
