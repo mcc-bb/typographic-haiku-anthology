@@ -1052,7 +1052,7 @@ export default function Home() {
 
       <section id="top" className="mx-auto max-w-[1400px] px-5 pb-20 pt-14 sm:px-8 sm:pb-28 sm:pt-20 lg:px-12 lg:pt-28">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1.12fr)_minmax(380px,.88fr)] lg:items-end lg:gap-20">
-          <div className="reveal-up">
+          <div className="reveal-up lg:self-start">
             <p className="mb-8 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent animate-blink" /> public room / open archive
             </p>
