@@ -592,7 +592,7 @@ function SymbolPortrait({ haiku, lineFocus = -1, compact = false }: { haiku: Pic
   const variables = useMemo(() => systemVariablesFor(haiku, lineFocus), [haiku, lineFocus]);
   return (
     <div
-      className={`symbol-portrait normal-case font-mono leading-[1.1] text-foreground/85 ${compact ? 'text-[8px]' : 'text-[10px]'}`}
+      className={`symbol-portrait normal-case font-mono leading-[1.1] text-foreground ${compact ? 'text-[8px]' : 'text-[10px]'}`}
       style={{ opacity: variables.opacity, letterSpacing: `${-0.14 * variables.rhythm}em` }}
       aria-label={`${variables.motif} portrait with a ${variables.emotion} emotional register, made from keyboard symbols`}
     >
@@ -1062,7 +1062,7 @@ export default function Home() {
                 <span className="italic text-foreground/55">Strange portraits.</span>
               </h1>
               <div
-                className="symbol-portrait relative shrink-0 select-none text-foreground/85"
+                className="symbol-portrait relative shrink-0 select-none text-foreground"
                 role="img"
                 aria-label="a classic envelope with a little red ASCII heart at the top center of its flap"
               >
@@ -1094,7 +1094,7 @@ export default function Home() {
             ].map(([left, top], index) => (
               <span
                 key={`${left}-${top}`}
-                className="pointer-events-none absolute -z-10 select-none font-mono text-foreground/65"
+                className="pointer-events-none absolute -z-10 select-none font-mono text-foreground"
                 style={{ left: `${left}%`, top: `${top}%`, fontSize: index % 3 === 0 ? '13px' : '9px' }}
                 aria-hidden="true"
               >{index % 3 === 0 ? '*' : '.'}</span>
@@ -1102,7 +1102,7 @@ export default function Home() {
             {[[49, 17], [18, 66], [86, 35]].map(([left, top]) => (
               <pre
                 key={`star-${left}`}
-                className="symbol-portrait absolute m-0 select-none font-mono text-[7px] leading-none text-foreground/70 sm:text-[8px]"
+                className="symbol-portrait absolute m-0 select-none font-mono text-[7px] leading-none text-foreground sm:text-[8px]"
                 style={{ left: `${left}%`, top: `${top}%` }}
                 role="img"
                 aria-label="a tiny ASCII star"
@@ -1111,7 +1111,7 @@ export default function Home() {
             {(['butterfly', 'heart'] as const).map((motif) => (
               <div key={motif} className={`portrait-surface absolute p-2 ${motif === 'heart' ? 'right-0 top-[47%] rotate-[9deg] sm:right-[2%]' : 'left-0 top-[14%] -rotate-[8deg] sm:left-[3%]'}`}>
                 <pre
-                  className="symbol-portrait m-0 select-none whitespace-pre font-mono text-[5px] leading-[1.15] text-foreground/85 sm:text-[7px]"
+                  className="symbol-portrait m-0 select-none whitespace-pre font-mono text-[5px] leading-[1.15] text-foreground sm:text-[7px]"
                   role="img"
                   aria-label={`${motif} drawn in keyboard symbols`}
                 >{MOTIF_PATTERNS[motif].join('\n')}</pre>
