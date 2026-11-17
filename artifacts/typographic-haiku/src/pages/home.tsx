@@ -1165,6 +1165,28 @@ export default function Home() {
           <p className="font-mono text-[10px] uppercase tracking-[0.19em] text-muted-foreground">your turn / transmission</p>
           <h2 className="mt-5 max-w-md font-serif text-xl leading-tight tracking-[-0.03em]">Make a mark that can be read twice.</h2>
           <p className="mt-7 max-w-sm font-serif leading-relaxed text-foreground/65">First as language. Then as a portrait made of keyboard marks. Use the line breaks you mean.</p>
+          <div className="portrait-surface mt-12 w-fit py-3">
+            <pre
+              className="symbol-portrait m-0 select-none whitespace-pre text-left font-mono text-[10px] leading-[1.2] text-foreground"
+              role="img"
+              aria-label="a little artist in a beret holding a palette and painting a flower at an easel, drawn in ASCII"
+            >{[
+              '        ___                 |',
+              '      _/___\\_       .-------------.',
+              '       (o >         |    .-.-.    |',
+              '        \\_/         |   (  @  )   |',
+              '       /   \\_____.--/    `-\'-\'    |',
+              '      /|   /        |      |      |',
+              '     / |  /         |    \\ | /    |',
+              '    (  | /          |     \\|/     |',
+              '     \\(o .)         \'-------------\'',
+              '       |__|           /     |     \\',
+              '       |  |          /      |      \\',
+              '       /  \\         /       |       \\',
+              '      /    \\       /        |        \\',
+              '    _/      \\_',
+            ].join('\n')}</pre>
+          </div>
         </div>
         <div>
           {submittedHaiku ? (
