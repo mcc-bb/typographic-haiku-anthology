@@ -1048,7 +1048,7 @@ export default function Home() {
         </nav>
       </header>
 
-      <section id="top" className="mx-auto max-w-[1400px] px-5 pb-32 pt-14 sm:px-8 sm:pb-44 sm:pt-20 lg:px-12 lg:pt-28">
+      <section id="top" className="mx-auto max-w-[1400px] px-5 pb-48 pt-14 sm:px-8 sm:pb-72 sm:pt-20 lg:px-12 lg:pb-80 lg:pt-28">
         <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <div className="reveal-up max-w-xl text-left">
             <p className="mb-8 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
