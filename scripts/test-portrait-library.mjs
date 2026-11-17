@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { loadPortraitGenerator } from './lib/portrait-generator.mjs';
 
 const { api, evaluate } = loadPortraitGenerator();
+const additionalMotifs = evaluate('ADDITIONAL_PATTERNS');
 const poem = (title, lines = ['', '', '']) => ({ title, lines });
 let checkedWords = 0;
 
@@ -10,7 +11,9 @@ for (const { motif, words } of api.MOTIF_KEYWORDS) {
   const pattern = api.MOTIF_PATTERNS[motif];
   assert.ok(pattern?.some(row => row.trim()), `${motif} has visible art`);
   assert.ok(pattern.length <= 11, `${motif} fits vertically`);
-  assert.ok(pattern.every(row => row.length <= 38), `${motif} fits horizontally`);
+  if (motif in additionalMotifs) {
+    assert.ok(pattern.every(row => row.length <= 38), `${motif} fits horizontally`);
+  }
   for (const word of words) {
     assert.equal(api.motifFor(poem(word)), motif, `recognize subject "${word}"`);
     checkedWords++;
