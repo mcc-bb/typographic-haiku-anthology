@@ -127,3 +127,31 @@ mtime_ms = 1794943129890
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c173c4ed-9897-4a46-b506-70cc36afa6bc/2accb5c6-d863-459c-ae8e-6157c44ee48f/c13fb50a-b75b-4261-a861-694998bb5bf7"
 storage_version_token = "1794943139377890"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "ugD5s8mhiRU8mrtUkwioK"
+uri = "file://generated-artifacts/poster/small-poems-poster-24x36-smaller-title.pdf"
+type = "pdf"
+title = "Revised poster — smaller title, 24 × 36-inch PDF"
+description = "A more compact title and introduction, smaller decorative artwork, and the archive moved higher. Exact 24 × 36-inch vector PDF with embedded fonts. Use File → Place in InDesign at 100%."
+logical_id = "6df73140-c800-4da0-9d48-4c41d9543e52"
+content_hash = "sha256:31b202814b20e6162d47a600fea7747e33d1f60caf0e51339c67e930d1899d48"
+size = 36438
+mtime_ms = 1794943299137
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c173c4ed-9897-4a46-b506-70cc36afa6bc/6df73140-c800-4da0-9d48-4c41d9543e52/46e7f341-e83e-49d7-8bc1-7c0615ae0a74"
+storage_version_token = "1794943316206299"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "S2TEjeEIULLIk11SViYsT"
+uri = "file://generated-artifacts/poster/small-poems-poster-24x36-smaller-title-300dpi.tif"
+type = "unspecified"
+title = "Revised poster — 24 × 36-inch, 300-dpi TIFF"
+description = "The updated smaller-title poster as a lossless 7200 × 10800-pixel print image with 300-ppi resolution metadata."
+logical_id = "97c2972e-bde7-4808-838c-f6d9ac678035"
+content_hash = "sha256:8af05d797770c507f6dcf56f22bb832ab4b75fc091b83af3ccfd0b539c1a4c5f"
+size = 4888364
+mtime_ms = 1794943302929
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c173c4ed-9897-4a46-b506-70cc36afa6bc/97c2972e-bde7-4808-838c-f6d9ac678035/1e6b0432-e16c-4582-9ae4-b33068a8d1cd"
+storage_version_token = "1794943316861547"
+content_type = "application/octet-stream"

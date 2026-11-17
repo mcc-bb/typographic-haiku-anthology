@@ -29,7 +29,7 @@ SOFT=HexColor("#77746e")
 RULE=HexColor("#cbc8c1")
 CARD=HexColor("#f8f7f3")
 ACCENT=HexColor("#b29a5f")
-c=canvas.Canvas(str(OUT/"small-poems-poster-24x36.pdf"),pagesize=(W,H),pageCompression=1)
+c=canvas.Canvas(str(OUT/"small-poems-poster-24x36-smaller-title.pdf"),pagesize=(W,H),pageCompression=1)
 c.setTitle("small poems. strange portraits. / 24 x 36")
 c.setAuthor("McCauley Bair")
 c.setSubject("The Typographic Haiku Anthology, adapted for print")
@@ -88,10 +88,10 @@ label("a public room / an open archive",1200,2490,10)
 
 # Restrained title and the same small envelope as the site.
 c.setFillColor(ACCENT)
-c.circle(M+3,2344,2.6,fill=1,stroke=0)
-label("public room / open archive",M+18,2340,11)
-text("small poems.",M,2275,41)
-text("strange portraits.",M,2226,41,SOFT,"DMMonoItalic")
+c.circle(M+3,2362,2.2,fill=1,stroke=0)
+label("public room / open archive",M+18,2358,10)
+text("small poems.",M,2312,32)
+text("strange portraits.",M,2278,32,SOFT,"DMMonoItalic")
 envelope=[
     ".-------------.",
     "|\\           /|",
@@ -100,17 +100,17 @@ envelope=[
     "|   /     \\   |",
     "|__/_______\\__|",
 ]
-ascii_art(envelope,612,2284,11,13)
-text("<3",653,2269,9)
+ascii_art(envelope,510,2320,9,10.5)
+text("<3",544,2308,7.5)
 paragraph("a living anthology of three-line signals. type a haiku; "
           "we translate its words into a portrait made of keyboard marks.",
-          M,2167,650,20,31)
-label("read / write / submit",M,2013,10)
-label("the room is yours",M,1992,10)
+          M,2237,600,17,25)
+label("read / write / submit",M,2129,9)
+label("the room is yours",M,2114,9)
 
 # Loose decorative cluster, kept separate from the archive.
-ascii_art(data["butterfly"],1020,2296,11.8,13.2,rotation=8,opacity=.91)
-ascii_art(data["heart"],1340,2136,9.6,10.7,rotation=-9,opacity=.91)
+ascii_art(data["butterfly"],1060,2327,9.7,10.8,rotation=8,opacity=.91)
+ascii_art(data["heart"],1390,2215,7.9,8.8,rotation=-9,opacity=.91)
 snow=[
     (931,2355,"*",12),(1084,2392,".",13),(1260,2348,".",10),
     (1454,2380,"*",11),(1562,2278,".",14),(982,2191,".",13),
@@ -119,19 +119,19 @@ snow=[
     (1566,2184,"*",9),(1160,1970,".",12),(1365,2282,".",11),
 ]
 for x,y,char,size in snow:
-    text(char,x,y,size,SOFT)
+    text(char,x,2400+(y-2400)*.7,size*.85,SOFT)
 for x,y in [(1271,2248),(969,2116),(1494,2304)]:
-    ascii_art(["  |  ","--+--","  |  "],x,y,6.3,7,opacity=.8)
+    ascii_art(["  |  ","--+--","  |  "],x,2400+(y-2400)*.7,5.4,6,opacity=.8)
 
 # One orderly grid: all ten poems, without duplicated screenshots.
-label("the anthology / all signals",M,1887,11)
-text("read the room.",M,1848,25)
+label("the anthology / all signals",M,2039,11)
+text("read the room.",M,2000,25)
 cw,ch,gap=756,190,24
-top=1798
+top=1950
 for i,poem in enumerate(data["poems"]):
     col,row=i%2,i//2
     x=M+col*(cw+gap)
-    y=top-row*(ch+16)
+    y=top-row*(ch+54)
     c.setFillColor(CARD)
     c.setStrokeColor(RULE)
     c.setLineWidth(.6)
@@ -190,4 +190,4 @@ text(URL.removeprefix("https://"),M,67,10,SOFT)
 label("open to all careful typists",1285,91,9)
 c.linkURL(URL,(M,62,M+560,82),relative=0,thickness=0)
 c.save()
-print("Created",OUT/"small-poems-poster-24x36.pdf")
+print("Created",OUT/"small-poems-poster-24x36-smaller-title.pdf")
