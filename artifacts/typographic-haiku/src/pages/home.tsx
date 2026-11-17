@@ -1049,7 +1049,7 @@ export default function Home() {
         </nav>
       </header>
 
-      <section id="top" className="mx-auto max-w-[1400px] px-5 pb-32 pt-14 sm:px-8 sm:pb-44 sm:pt-20 lg:px-12 lg:pt-28">
+      <section id="top" className="mx-auto max-w-[1400px] pl-8 pr-5 pb-32 pt-14 sm:pl-14 sm:pr-8 sm:pb-44 sm:pt-20 lg:pl-20 lg:pr-12 lg:pt-28">
         <div>
           <div className="reveal-up lg:self-start">
             <p className="mb-8 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
