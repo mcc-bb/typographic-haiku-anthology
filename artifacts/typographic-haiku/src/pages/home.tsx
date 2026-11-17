@@ -1067,12 +1067,10 @@ export default function Home() {
           </div>
           <div className="portrait-surface relative min-h-[280px] overflow-hidden border-y border-border py-7 reveal-up [animation-delay:120ms] sm:min-h-[330px] lg:mb-1">
             <div className="absolute inset-0 haiku-grid-bg opacity-60" />
-            <div className="animate-drift absolute left-[-4%] top-[12%] font-mono text-[11px] tracking-[.35em] text-muted-foreground/60">./ /:: +-- &lt;&gt; [] {`{}`} _ _</div>
-            <div className="animate-drift-delay absolute bottom-[9%] right-[-5%] font-mono text-[11px] tracking-[.35em] text-muted-foreground/50">::.. // &lt;&lt; =*= #-- \\\\</div>
             {featured ? (
               <div className="relative z-10 flex h-full flex-col justify-between px-2">
                 <div className="flex items-start justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                  <span>current signal</span>
+                  <span>00 / field note</span>
                   <span>{statsLoading ? '---' : `${stats?.count ?? orderedHaikus.length} poems`}</span>
                 </div>
                 <div className="flex flex-wrap items-end gap-4">
