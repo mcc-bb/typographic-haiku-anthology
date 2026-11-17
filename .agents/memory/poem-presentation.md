@@ -7,6 +7,12 @@ Keep all oversized headings small, without reducing regular poem text, buttons, 
 
 Keep portraits visible at rest and use only slight portrait movement on hover. Never replace poem letters with symbols on hover.
 
+Do not describe the anthology or its generated portraits as "weather."
+
+**Why:** The user clarified that the poems are not just about weather and requested removal of that wording everywhere.
+
+**How to apply:** Describe words, poems, or portraits instead when writing general page copy.
+
 Keep the introductory ASCII decorations organic: slightly tilted motifs, loosely scattered snow, and a few small stars, not a rigid grid or dense pattern.
 
 **Why:** The user explicitly preferred the tilted, scattered composition and asked for a cute result that is "not too crazy."

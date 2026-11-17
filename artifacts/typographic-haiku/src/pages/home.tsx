@@ -913,7 +913,7 @@ function SubmitForm({ onSuccess }: { onSuccess: (haiku: Haiku) => void }) {
             value={title}
             onChange={(event) => setTitle(event.target.value)}
             maxLength={120}
-            placeholder="A small name for the weather"
+            placeholder="A small name for your poem"
             className="border-b border-border bg-transparent px-0 py-3 font-serif text-lg outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-foreground"
             data-testid="input-haiku-title"
           />
@@ -1078,7 +1078,7 @@ export default function Home() {
               </div>
             </div>
             <div className="mt-10 grid max-w-md gap-6">
-              <p className="font-serif text-sm leading-relaxed text-foreground/75">A living anthology of three-line signals. Type a haiku; we translate its weather into a portrait made of keyboard marks.</p>
+              <p className="font-serif text-sm leading-relaxed text-foreground/75">A living anthology of three-line signals. Type a haiku; we translate its words into a portrait made of keyboard marks.</p>
               <span className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">read / hover / submit<br />the room is yours</span>
             </div>
           </div>
@@ -1166,13 +1166,11 @@ export default function Home() {
         </div>
       </section>
 
-      <SystemNotebook />
-
       <section id="submit" className="mx-auto grid max-w-[1400px] gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[.7fr_1.3fr] lg:gap-24 lg:px-12">
         <div className="lg:pt-8">
           <p className="font-mono text-[10px] uppercase tracking-[0.19em] text-muted-foreground">your turn / transmission</p>
           <h2 className="mt-5 max-w-md font-serif text-xl leading-tight tracking-[-0.03em]">Make a mark that can be read twice.</h2>
-          <p className="mt-7 max-w-sm font-serif leading-relaxed text-foreground/65">First as language. Then as a little machine-made weather system. Use the line breaks you mean.</p>
+          <p className="mt-7 max-w-sm font-serif leading-relaxed text-foreground/65">First as language. Then as a portrait made of keyboard marks. Use the line breaks you mean.</p>
           <div className="mt-12 hidden items-center gap-3 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground lg:flex">
             <Sparkles size={14} /> the portrait appears in the margin
           </div>
@@ -1189,6 +1187,8 @@ export default function Home() {
           ) : <SubmitForm onSuccess={handleSubmitSuccess} />}
         </div>
       </section>
+
+      <SystemNotebook />
 
       <footer className="mx-auto flex max-w-[1400px] flex-col gap-4 border-t border-border px-5 py-7 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12" data-testid="footer-site">
         <span>HC / 001 — creative cryptography</span>
