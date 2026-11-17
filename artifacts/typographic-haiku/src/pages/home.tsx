@@ -1032,7 +1032,7 @@ export default function Home() {
 
   return (
     <main className="paper-noise min-h-[100dvh] overflow-hidden lowercase">
-      <header className="mx-auto flex w-full max-w-[1400px] items-center justify-between px-5 py-5 sm:px-8 lg:px-12" data-testid="header-site">
+      <header className="mx-auto flex w-full max-w-[1400px] items-center justify-between px-5 pb-5 pt-12 sm:px-8 sm:pt-16 lg:px-12" data-testid="header-site">
         <a href="#top" className="group flex flex-col items-start gap-2" data-testid="link-home">
           <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground transition-colors group-hover:text-foreground">001 — creative cryptography</span>
           <span className="font-mono text-[10px] tracking-[0.08em] text-muted-foreground">mccauley bair — technology a</span>
