@@ -1039,9 +1039,6 @@ export default function Home() {
           <span className="font-mono text-[10px] tracking-[0.08em] text-muted-foreground">mccauley bair — technology a</span>
         </a>
         <nav className="flex items-center gap-5 sm:gap-7" aria-label="Page sections">
-          <a href="#system" className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground">
-            system notes
-          </a>
           <a href="#submit" className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-foreground" data-testid="link-submit-top">
             add yours <ArrowDown size={13} />
           </a>
@@ -1185,8 +1182,6 @@ export default function Home() {
           ) : <SubmitForm onSuccess={handleSubmitSuccess} />}
         </div>
       </section>
-
-      <SystemNotebook />
 
       <footer className="mx-auto flex max-w-[1400px] flex-col gap-4 border-t border-border px-5 py-7 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12" data-testid="footer-site">
         <span>HC / 001 — creative cryptography</span>

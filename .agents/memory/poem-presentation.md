@@ -31,4 +31,4 @@ Use lowercase for regular text throughout the page, preserving the existing smal
 
 **Why:** The user repeatedly requested smaller large text, not smaller text everywhere, wants poems presented without saying exactly what the system is doing, and dislikes the letter-to-symbol hover effect.
 
-**How to apply:** Keep assignment explanations in the separate System Notes section, not on each poem or example.
+**How to apply:** Keep assignment explanations in separate downloadable PDFs, not on the website or individual poems.

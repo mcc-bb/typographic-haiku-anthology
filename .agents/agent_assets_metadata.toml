@@ -4,7 +4,7 @@ generated = []
 [[outputs]]
 id = "o6RClFu8roG1D2CMmwwtP"
 uri = "file://.local/conversation-workspace/files/attached_assets/haiku-cipher-editorial-index.html"
-type = "text"
+type = "html"
 title = "Haiku Cipher — Minimal Typographic Edition"
 description = "Monochrome editorial index with Gloock typography, semantic character substitutions, and a staggered hover wave."
 logical_id = "b8444b6e-b756-489a-b338-5cf8c534db57"
@@ -15,3 +15,31 @@ storage_uri = "gcs://replit-rams-assets-reed/rams/assets/conversation:f492055b-f
 storage_version_token = "1789433967816308"
 content_type = "text/html"
 source_uri = "file://attached_assets/haiku-cipher-editorial-index.html"
+
+[[outputs]]
+id = "zBmigDqkNLIM1fRZZV7iO"
+uri = "file://generated-artifacts/anthology-notes/rules-behind-the-room.pdf"
+type = "pdf"
+title = "rules behind the room"
+description = "Two-page PDF preserving the five variables, vocabulary, rules, and transformations."
+logical_id = "99a41a51-a19d-4f7a-b0d1-6c4bedc84f23"
+content_hash = "sha256:d57145d99c28f7a9c0949d0287b7f481e6139efede7ad7679579dad25118bb18"
+size = 4440
+mtime_ms = 1794929127486
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c173c4ed-9897-4a46-b506-70cc36afa6bc/99a41a51-a19d-4f7a-b0d1-6c4bedc84f23/6a1a288f-d060-4df1-9b2d-d7746e75997b"
+storage_version_token = "1794929184077171"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "AL0HUqsj67b4ZcqsmF_NI"
+uri = "file://generated-artifacts/anthology-notes/different-messages-related-language.pdf"
+type = "pdf"
+title = "different messages, related language"
+description = "Printable PDF preserving all five poems and their ASCII portraits."
+logical_id = "c5d2d38c-1bb1-4272-a1e4-3f61b108db1d"
+content_hash = "sha256:b66deae4a6eae628306374b870980b43a9a9e386179b674c26653403b1cf26ac"
+size = 3321
+mtime_ms = 1794929127496
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c173c4ed-9897-4a46-b506-70cc36afa6bc/c5d2d38c-1bb1-4272-a1e4-3f61b108db1d/96b3bb05-446a-46b9-85d0-10fcb6a12d1c"
+storage_version_token = "1794929184574702"
+content_type = "application/pdf"
