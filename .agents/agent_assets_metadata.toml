@@ -57,3 +57,31 @@ mtime_ms = 1794941717502
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c173c4ed-9897-4a46-b506-70cc36afa6bc/9d8d53c6-b33c-4f74-ab8a-e7afaf2c354d/15076769-3dd1-4c32-986e-6bc45eaaee7f"
 storage_version_token = "1794941736665543"
 content_type = "application/pdf"
+
+[[outputs]]
+id = "bBDRKif9CqgjlSzDRNJt8"
+uri = "file://generated-artifacts/rulebook/word-image-key.pdf"
+type = "pdf"
+title = "word / image key"
+description = "All 43 ASCII drawings paired with their trigger words, an abstract fallback example, and a final grid of all ten anthology poems. Small monospace text in the website’s style."
+logical_id = "e1cf613a-c655-4d4d-a3e5-89f4cbe3a2c7"
+content_hash = "sha256:0ab5e2b3e95b124c2bd69a56e58acbf322b519bac51624994e39e2389cad1522"
+size = 498833
+mtime_ms = 1794942070802
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c173c4ed-9897-4a46-b506-70cc36afa6bc/e1cf613a-c655-4d4d-a3e5-89f4cbe3a2c7/e66b615b-e099-4d65-b96f-21877704d008"
+storage_version_token = "1794942078732372"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "pWIgIe0N7iufguXttfknu"
+uri = "file://generated-artifacts/rulebook/anthology-output-grid.pdf"
+type = "pdf"
+title = "anthology / loops + functions"
+description = "A standalone one-page grid of all ten actual poem screenshots, with their variable values and a plain-language explanation of the repeated functions."
+logical_id = "5306a4e0-91cc-434f-9aac-b930fe073430"
+content_hash = "sha256:8dd200cb356fab6a9015dd6761c5df01a76e42262363198d7d32431b9d9cef60"
+size = 483118
+mtime_ms = 1794942070986
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c173c4ed-9897-4a46-b506-70cc36afa6bc/5306a4e0-91cc-434f-9aac-b930fe073430/86adb9f5-0fff-43b2-b141-762e0a2c809a"
+storage_version_token = "1794942079285573"
+content_type = "application/pdf"
