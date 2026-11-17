@@ -2,3 +2,4 @@
 - [Assignment integration](assignment-integration.md) — Keep the anthology focused on poems; preserve assignment explanations and outcomes in downloadable PDFs, off the website.
 - [Abstract emotion variable](abstract-emotion-variable.md) — Treat emotion as an independent visual variable that modifies a motif; never replace motifs with literal faces.
 - [Guaranteed portrait output](guaranteed-portrait-output.md) — Every poem must produce a nonblank portrait; unmatched language becomes a seeded abstract signal.
+- [Live archive replacement](live-archive-replacement.md) — Verify production rows after archive changes; republishing did not replace the existing live poems.
