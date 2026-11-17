@@ -1065,25 +1065,17 @@ export default function Home() {
               <span className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">read / hover / submit<br />the room is yours</span>
             </div>
           </div>
-          <div className="portrait-surface relative min-h-[280px] overflow-hidden border-y border-border py-7 reveal-up [animation-delay:120ms] sm:min-h-[330px] lg:mb-1">
-            <div className="absolute inset-0 haiku-grid-bg opacity-60" />
+          <div className="reveal-up [animation-delay:120ms] lg:mb-1">
             {featured ? (
-              <div className="relative z-10 flex h-full flex-col justify-between px-2">
-                <div className="flex items-start justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                  <span>000 / field note</span>
-                  <span>{statsLoading ? '---' : `${stats?.count ?? orderedHaikus.length} poems`}</span>
-                </div>
-                <div className="flex flex-wrap items-end gap-4">
-                  <div className="min-w-0 flex-[1_1_180px]">
-                    <p className="mb-5 font-serif text-xl italic">{featured.title}</p>
-                    <div className="space-y-1 font-serif text-sm text-foreground/70">
-                      {featured.lines.slice(0, 3).map((line, lineIndex) => <p key={`${lineIndex}-${line}`}>{line}</p>)}
-                    </div>
-                    <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.13em] text-muted-foreground">— {featured.authorName || 'anonymous'}</p>
-                  </div>
-                  <div className="shrink-0"><SymbolPortrait haiku={featured} /></div>
-                </div>
-              </div>
+              <HaikuCard
+                haiku={featured}
+                index={-1}
+                canDelete={ownedHaikuIds.includes(featured.id)}
+                isDeleting={deletingId === featured.id}
+                deleteError={deleteErrorId === featured.id}
+                onDelete={handleDelete}
+                key={featured.id}
+              />
             ) : (
               <div className="relative z-10 flex h-full flex-col justify-end">
                 <p className="font-serif text-xl italic">The first signal is waiting.</p>
