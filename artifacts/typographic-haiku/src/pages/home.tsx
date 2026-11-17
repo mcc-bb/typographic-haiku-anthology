@@ -592,7 +592,7 @@ function SymbolPortrait({ haiku, lineFocus = -1, compact = false }: { haiku: Pic
   const variables = useMemo(() => systemVariablesFor(haiku, lineFocus), [haiku, lineFocus]);
   return (
     <div
-      className={`symbol-portrait normal-case font-mono leading-[1.1] text-foreground/45 ${compact ? 'text-[8px]' : 'text-[10px]'}`}
+      className={`symbol-portrait normal-case font-mono leading-[1.1] text-foreground/85 ${compact ? 'text-[8px]' : 'text-[10px]'}`}
       style={{ opacity: variables.opacity, letterSpacing: `${-0.14 * variables.rhythm}em` }}
       aria-label={`${variables.motif} portrait with a ${variables.emotion} emotional register, made from keyboard symbols`}
     >
