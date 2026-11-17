@@ -258,16 +258,16 @@ const MOTIF_PATTERNS: Record<Motif, string[]> = {
   ],
   bird: [
     '                                      ',
-    '          __             __           ',
-    '       __/  \\___________/  \\__        ',
-    '      /       _     _        \\        ',
-    '     /       (o)   (o)        \\       ',
-    '     \\           ^           /        ',
-    '      `-.___           ___.-\'         ',
-    '             \\_______/                ',
-    '                / \\                   ',
-    '          _____/   \\_____             ',
-    '______________________________________',
+    '                   .---.              ',
+    '                  /  o  \\             ',
+    '             ____|       >            ',
+    '         .--\'     \\    /              ',
+    '        /     .--. `--\'               ',
+    '       /     /   /    |               ',
+    '       `-.__/___/____.\'               ',
+    '              |  |                    ',
+    '          ____|__|________            ',
+    '                                      ',
   ],
   cat: [
     '                                      ',
@@ -296,30 +296,30 @@ const MOTIF_PATTERNS: Record<Motif, string[]> = {
     '           below / below               ',
   ],
   butterfly: [
-    '        .-.                 .-.        ',
-    '       /   \\               /   \\       ',
-    '      /     \\_____ _____ /     \\      ',
-    '     |            V            |      ',
-    '      \\          /|\\          /       ',
-    '       `-._     / | \\     _.-\'        ',
-    '           `---\'  |  `---\'            ',
-    '                 ||                   ',
-    '                 ||                   ',
-    '                /  \\                  ',
-    '______________________________________',
+    '               \\ /                    ',
+    '        .---.   o   .---.              ',
+    '       /     \\  |  /     \\             ',
+    '      /   .   \\ | /   .   \\            ',
+    '      \\        \\|/        /            ',
+    '       `-.___   |   ___.-\'             ',
+    '         .-\'   /|\\   `-.              ',
+    '        /  .  / | \\  .  \\             ',
+    '        \\    /  |  \\    /             ',
+    '         `--\'   |   `--\'              ',
+    '                                      ',
   ],
   heart: [
     '                                      ',
-    '         .----.         .----.         ',
-    '       .\'      `.     .\'      `.       ',
-    '      /          \\___/          \\      ',
-    '     |                         |       ',
-    '      \\                       /        ',
-    '       `.                   .\'         ',
-    '         `.               .\'           ',
-    '           `.           .\'             ',
-    '             `-._____.-\'               ',
-    '                 `-\'                  ',
+    '          .-""-.   .-""-.              ',
+    '         /      \\ /      \\             ',
+    '        |        v        |            ',
+    '        |                 |            ',
+    '         \\               /             ',
+    '          \\             /              ',
+    '           `.         .\'               ',
+    '             `.     .\'                 ',
+    '               `. .\'                   ',
+    '                 v                    ',
   ],
   eye: [
     '                                      ',
@@ -592,7 +592,7 @@ function SymbolPortrait({ haiku, lineFocus = -1, compact = false }: { haiku: Pic
   const variables = useMemo(() => systemVariablesFor(haiku, lineFocus), [haiku, lineFocus]);
   return (
     <div
-      className={`symbol-portrait font-mono leading-[1.1] text-foreground/45 ${compact ? 'text-[8px]' : 'text-[10px]'}`}
+      className={`symbol-portrait normal-case font-mono leading-[1.1] text-foreground/45 ${compact ? 'text-[8px]' : 'text-[10px]'}`}
       style={{ opacity: variables.opacity, letterSpacing: `${-0.14 * variables.rhythm}em` }}
       aria-label={`${variables.motif} portrait with a ${variables.emotion} emotional register, made from keyboard symbols`}
     >
@@ -1035,7 +1035,7 @@ export default function Home() {
   };
 
   return (
-    <main className="paper-noise min-h-[100dvh] overflow-hidden">
+    <main className="paper-noise min-h-[100dvh] overflow-hidden lowercase">
       <header className="mx-auto flex w-full max-w-[1400px] items-center justify-between px-5 py-5 sm:px-8 lg:px-12" data-testid="header-site">
         <a href="#top" className="group flex items-center gap-3" data-testid="link-home">
           <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground transition-colors group-hover:text-foreground">001 — creative cryptography</span>
