@@ -155,3 +155,17 @@ mtime_ms = 1794943302929
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c173c4ed-9897-4a46-b506-70cc36afa6bc/97c2972e-bde7-4808-838c-f6d9ac678035/1e6b0432-e16c-4582-9ae4-b33068a8d1cd"
 storage_version_token = "1794943316861547"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "8IM0Smtfy1Q57zJHKfmBD"
+uri = "file://generated-artifacts/rulebook/word-image-key-one-page.pdf"
+type = "pdf"
+title = "word / image key — one page"
+description = "The complete key: all 43 word–image mappings and the abstract fallback, on one sharp vector PDF page. 24 × 36 inches."
+logical_id = "ed6bc2a2-4f2d-4ab5-a775-80d7ef892b75"
+content_hash = "sha256:990003184c08b0f984537d47b797833f55808459409299923ed8e0cd60f2844a"
+size = 22925
+mtime_ms = 1794944958869
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c173c4ed-9897-4a46-b506-70cc36afa6bc/ed6bc2a2-4f2d-4ab5-a775-80d7ef892b75/25786f29-bfcb-4444-b691-491d76a81e89"
+storage_version_token = "1794944968392790"
+content_type = "application/pdf"
