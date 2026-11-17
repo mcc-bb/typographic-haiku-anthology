@@ -978,7 +978,7 @@ export default function Home() {
   const { data: haikus, isLoading, isError, refetch } = useListHaikus({ limit: 100 });
   const { data: stats, isLoading: statsLoading } = useGetHaikuStats();
   const orderedHaikus = useMemo(() => [...(haikus || [])].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()), [haikus]);
-  const featured = orderedHaikus.find((haiku) => haiku.title.toLowerCase() === 'small hello') || submittedHaiku || orderedHaikus[0];
+  const featured = orderedHaikus.find((haiku) => haiku.id === 19) || submittedHaiku || orderedHaikus[0];
 
   useEffect(() => {
     let active = true;
