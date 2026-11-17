@@ -1049,7 +1049,7 @@ export default function Home() {
         </nav>
       </header>
 
-      <section id="top" className="mx-auto max-w-[1400px] px-5 pb-20 pt-14 sm:px-8 sm:pb-28 sm:pt-20 lg:px-12 lg:pt-28">
+      <section id="top" className="mx-auto max-w-[1400px] px-5 pb-32 pt-14 sm:px-8 sm:pb-44 sm:pt-20 lg:px-12 lg:pt-28">
         <div>
           <div className="reveal-up lg:self-start">
             <p className="mb-8 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
@@ -1076,7 +1076,7 @@ export default function Home() {
                 <span className="absolute left-1/2 top-[10px] -translate-x-1/2 font-mono text-[8px] leading-none text-[#c53c43]" aria-hidden="true">{'<3'}</span>
               </div>
             </div>
-            <div className="mt-20 grid max-w-xl gap-6 sm:mt-24 sm:grid-cols-[1fr_auto] sm:items-end">
+            <div className="mt-10 grid max-w-xl gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
               <p className="font-serif text-sm leading-relaxed text-foreground/75">A living anthology of three-line signals. Type a haiku; we translate its weather into a portrait made of keyboard marks.</p>
               <span className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">read / hover / submit<br />the room is yours</span>
             </div>
