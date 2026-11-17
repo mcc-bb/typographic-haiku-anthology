@@ -1082,9 +1082,23 @@ export default function Home() {
               <span className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">read / hover / submit<br />the room is yours</span>
             </div>
           </div>
-          <div className="grid grid-cols-2 items-center justify-items-center gap-x-4 gap-y-8 py-4" aria-label="butterfly, heart, and snow in keyboard symbols">
-            {(['butterfly', 'heart', 'snow'] as const).map((motif) => (
-              <div key={motif} className={`portrait-surface p-2 ${motif === 'snow' ? 'col-span-2' : motif === 'heart' ? 'pt-12' : ''}`}>
+          <div className="relative isolate h-[300px] sm:h-[350px]" aria-label="a tilted butterfly and heart surrounded by scattered snow in keyboard symbols">
+            {[
+              [4, 13], [28, 4], [53, 15], [79, 7], [95, 28],
+              [14, 39], [46, 34], [68, 25], [88, 48], [3, 62],
+              [32, 57], [58, 51], [76, 69], [95, 78], [17, 81],
+              [41, 76], [62, 88], [85, 94], [7, 95], [49, 96],
+              [37, 22], [56, 67], [24, 94], [91, 15],
+            ].map(([left, top], index) => (
+              <span
+                key={`${left}-${top}`}
+                className="pointer-events-none absolute -z-10 select-none font-mono text-foreground/65"
+                style={{ left: `${left}%`, top: `${top}%`, fontSize: index % 3 === 0 ? '13px' : '9px' }}
+                aria-hidden="true"
+              >{index % 3 === 0 ? '*' : '.'}</span>
+            ))}
+            {(['butterfly', 'heart'] as const).map((motif) => (
+              <div key={motif} className={`portrait-surface absolute p-2 ${motif === 'heart' ? 'right-0 top-[47%] rotate-[9deg] sm:right-[2%]' : 'left-0 top-[14%] -rotate-[8deg] sm:left-[3%]'}`}>
                 <pre
                   className="symbol-portrait m-0 select-none whitespace-pre font-mono text-[6px] leading-[1.15] text-foreground/85 sm:text-[9px]"
                   role="img"
