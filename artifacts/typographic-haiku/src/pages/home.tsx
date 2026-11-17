@@ -1076,7 +1076,7 @@ export default function Home() {
                 <span className="absolute left-1/2 top-[10px] -translate-x-1/2 font-mono text-[8px] leading-none text-[#c53c43]" aria-hidden="true">{'<3'}</span>
               </div>
             </div>
-            <div className="mt-10 grid max-w-xl gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
+            <div className="mt-20 grid max-w-xl gap-6 sm:mt-24 sm:grid-cols-[1fr_auto] sm:items-end">
               <p className="font-serif text-sm leading-relaxed text-foreground/75">A living anthology of three-line signals. Type a haiku; we translate its weather into a portrait made of keyboard marks.</p>
               <span className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">read / hover / submit<br />the room is yours</span>
             </div>
