@@ -11,9 +11,9 @@ Keep the title's envelope small and simple, made from text characters with ordin
 
 **Why:** After trying a clean outline and stepped folds, the user explicitly requested a super simple small ASCII envelope or journal instead.
 
-Present the featured poem as an unboxed example centered well below the introduction, with the same typography as archive poems and a non-italic title.
+Do not show a featured or example poem in the introduction; poems belong in the archive.
 
-**Why:** The user rejected italicized featured titles and boxed styling, then explicitly requested the example centered well below the title.
+**Why:** After trying different featured-poem layouts, the user explicitly requested removal of the introductory example.
 
 Use lowercase for regular text throughout the page, preserving the existing small all-caps labels.
 

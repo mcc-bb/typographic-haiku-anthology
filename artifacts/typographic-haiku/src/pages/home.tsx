@@ -744,7 +744,6 @@ function HaikuCard({
   isDeleting,
   deleteError,
   onDelete,
-  example = false,
 }: {
   haiku: Haiku;
   index: number;
@@ -752,7 +751,6 @@ function HaikuCard({
   isDeleting: boolean;
   deleteError: boolean;
   onDelete: (id: number) => void;
-  example?: boolean;
 }) {
   const [copied, setCopied] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
@@ -769,7 +767,7 @@ function HaikuCard({
 
   return (
     <article
-      className={`group relative grid overflow-hidden ${example ? 'py-2' : 'min-h-[310px] border border-border/80 bg-card/55 p-5 transition-transform duration-500 hover:-translate-y-1 hover:border-foreground/45 hover:shadow-[0_18px_42px_rgba(38,38,33,.09)] sm:p-7'}`}
+      className="group relative grid min-h-[310px] overflow-hidden border border-border/80 bg-card/55 p-5 transition-transform duration-500 hover:-translate-y-1 hover:border-foreground/45 hover:shadow-[0_18px_42px_rgba(38,38,33,.09)] sm:p-7"
       data-testid={`card-haiku-${haiku.id}`}
     >
       <div className="relative z-10 flex flex-col">
@@ -777,7 +775,7 @@ function HaikuCard({
           <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
             {String(index + 1).padStart(3, '0')} / field note
           </span>
-          {!example && <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3">
             {canDelete && (
               confirmingDelete ? (
                 <div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.12em]" data-testid={`confirm-delete-haiku-${haiku.id}`}>
@@ -816,7 +814,7 @@ function HaikuCard({
               {copied ? <Check size={13} /> : <Share2 size={13} />}
               <span className="hidden sm:inline">{copied ? 'copied' : 'share'}</span>
             </button>
-          </div>}
+          </div>
         </div>
         {deleteError && <p className="-mt-6 mb-6 font-mono text-[10px] text-destructive" data-testid={`status-delete-error-${haiku.id}`}>This browser could not remove the poem.</p>}
         <div className="flex flex-wrap items-center gap-x-6 gap-y-7">
@@ -980,7 +978,6 @@ export default function Home() {
   const { data: haikus, isLoading, isError, refetch } = useListHaikus({ limit: 100 });
   const { data: stats, isLoading: statsLoading } = useGetHaikuStats();
   const orderedHaikus = useMemo(() => [...(haikus || [])].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()), [haikus]);
-  const featured = orderedHaikus.find((haiku) => haiku.id === 19) || submittedHaiku || orderedHaikus[0];
 
   useEffect(() => {
     let active = true;
@@ -1053,7 +1050,7 @@ export default function Home() {
       </header>
 
       <section id="top" className="mx-auto max-w-[1400px] px-5 pb-20 pt-14 sm:px-8 sm:pb-28 sm:pt-20 lg:px-12 lg:pt-28">
-        <div className="grid gap-28 sm:gap-40 lg:gap-48">
+        <div>
           <div className="reveal-up lg:self-start">
             <p className="mb-8 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent animate-blink" /> public room / open archive
@@ -1083,25 +1080,6 @@ export default function Home() {
               <p className="font-serif text-sm leading-relaxed text-foreground/75">A living anthology of three-line signals. Type a haiku; we translate its weather into a portrait made of keyboard marks.</p>
               <span className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">read / hover / submit<br />the room is yours</span>
             </div>
-          </div>
-          <div className="reveal-up mx-auto w-full max-w-[560px] [animation-delay:120ms]">
-            {featured ? (
-              <HaikuCard
-                haiku={featured}
-                index={-1}
-                example
-                canDelete={ownedHaikuIds.includes(featured.id)}
-                isDeleting={deletingId === featured.id}
-                deleteError={deleteErrorId === featured.id}
-                onDelete={handleDelete}
-                key={featured.id}
-              />
-            ) : (
-              <div className="relative z-10 flex h-full flex-col justify-end">
-                <p className="font-serif text-xl italic">The first signal is waiting.</p>
-                <p className="mt-4 max-w-xs font-mono text-[10px] leading-relaxed text-muted-foreground">Your words will be the first marks in this room.</p>
-              </div>
-            )}
           </div>
         </div>
       </section>
