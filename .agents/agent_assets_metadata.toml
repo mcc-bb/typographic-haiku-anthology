@@ -85,3 +85,31 @@ mtime_ms = 1794942070986
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c173c4ed-9897-4a46-b506-70cc36afa6bc/5306a4e0-91cc-434f-9aac-b930fe073430/86adb9f5-0fff-43b2-b141-762e0a2c809a"
 storage_version_token = "1794942079285573"
 content_type = "application/pdf"
+
+[[outputs]]
+id = "293NSnsquP-6WdFvrzKu_"
+uri = "file://generated-artifacts/poster/poster-preview.png"
+type = "image"
+title = "Anthology poster — preview"
+description = "A cleaner portrait layout with all ten poems, original ASCII drawings, and a submission area adapted for print."
+logical_id = "73566eb5-466f-4ae2-9f6b-bf8ef8296adb"
+content_hash = "sha256:83bff3694cf5ba94a52653d0db10df598ba06b6a7f093b1415fc13d545029670"
+size = 142358
+mtime_ms = 1794942873954
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c173c4ed-9897-4a46-b506-70cc36afa6bc/73566eb5-466f-4ae2-9f6b-bf8ef8296adb/e802c44d-7368-40f5-badc-42a7b074453e"
+storage_version_token = "1794942898603408"
+content_type = "image/png"
+
+[[outputs]]
+id = "eTXlQlv7BYhuL8ZOB7ymU"
+uri = "file://generated-artifacts/poster/small-poems-poster-24x36.pdf"
+type = "pdf"
+title = "Anthology poster — 24 × 36-inch print PDF"
+description = "Exact 24 × 36-inch portrait PDF with embedded fonts, vector text and ASCII artwork, all ten poems, and a QR code linking to the live submission area. Print at actual size / 100%."
+logical_id = "6ea58202-018b-41f3-b386-178dfe5e09c5"
+content_hash = "sha256:44739867c135cdf382ec36363cc8d11663ee281a0c945183a19bb073395b3e26"
+size = 36401
+mtime_ms = 1794942872882
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c173c4ed-9897-4a46-b506-70cc36afa6bc/6ea58202-018b-41f3-b386-178dfe5e09c5/99a4727b-cece-4767-aa58-09d2d5d7f374"
+storage_version_token = "1794942899175244"
+content_type = "application/pdf"
