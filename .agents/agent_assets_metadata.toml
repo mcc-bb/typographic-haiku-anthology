@@ -43,3 +43,17 @@ mtime_ms = 1794929127496
 storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c173c4ed-9897-4a46-b506-70cc36afa6bc/c5d2d38c-1bb1-4272-a1e4-3f61b108db1d/96b3bb05-446a-46b9-85d0-10fcb6a12d1c"
 storage_version_token = "1794929184574702"
 content_type = "application/pdf"
+
+[[outputs]]
+id = "bWFwGDweJ3zfJcdx6MHOE"
+uri = "file://generated-artifacts/rulebook/small-poems-rulebook.pdf"
+type = "pdf"
+title = "small poems. strange portraits. — rulebook"
+description = "A simple nine-page PDF in the site’s small monospace style: all 43 word-to-image mappings, emotional rules, controlled randomness, transformations, and five actual website screenshots."
+logical_id = "9d8d53c6-b33c-4f74-ab8a-e7afaf2c354d"
+content_hash = "sha256:c92ff5a7f227b94d25f517218dabf6c437b361f8468acd89d105a5e633eaa99e"
+size = 270829
+mtime_ms = 1794941717502
+storage_uri = "gcs://replit-rams-assets-reed/rams/assets/repl:c173c4ed-9897-4a46-b506-70cc36afa6bc/9d8d53c6-b33c-4f74-ab8a-e7afaf2c354d/15076769-3dd1-4c32-986e-6bc45eaaee7f"
+storage_version_token = "1794941736665543"
+content_type = "application/pdf"
