@@ -1064,24 +1064,19 @@ export default function Home() {
                 <span className="italic text-foreground/55">Strange portraits.</span>
               </h1>
               <div
-                className="symbol-portrait relative shrink-0 select-none text-foreground/85"
+                className="symbol-portrait relative h-[76px] w-[120px] shrink-0 select-none text-foreground/65"
                 role="img"
                 aria-label="a classic envelope with a little red ASCII heart at the top center of its flap"
               >
-                <pre className="m-0 font-mono text-[8px] leading-[1.15]" aria-hidden="true">{[
-                  '.-----------------------.',
-                  '|\\                     /|',
-                  '|   \\               /   |',
-                  '|      \\         /      |',
-                  '|       /`-. .-\'\\       |',
-                  '|    /      v      \\    |',
-                  '| /                   \\ |',
-                  '\'-----------------------\'',
-                ].join('\n')}</pre>
+                <svg className="h-full w-full" viewBox="0 0 120 76" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="116" height="72" rx="2" />
+                  <path d="M3 73 43 38 M117 73 77 38" />
+                  <path d="m3 3 54 46a4.6 4.6 0 0 0 6 0l54-46" />
+                </svg>
                 <pre
-                  className="absolute left-1/2 top-[15%] m-0 -translate-x-1/2 font-mono text-[6px] leading-none text-[#c53c43]"
+                  className="absolute left-1/2 top-[12px] m-0 -translate-x-1/2 font-mono text-[6px] font-semibold leading-[1] text-[#c53c43]"
                   aria-hidden="true"
-                >{[' _ _ ', '(   )', ' \\ / ', '  v  '].join('\n')}</pre>
+                >{['@@ @@', '@@@@@', ' @@@ ', '  @  '].join('\n')}</pre>
               </div>
             </div>
             <div className="mt-10 grid max-w-xl gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
