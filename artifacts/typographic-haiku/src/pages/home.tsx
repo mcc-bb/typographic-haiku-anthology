@@ -744,6 +744,7 @@ function HaikuCard({
   isDeleting,
   deleteError,
   onDelete,
+  example = false,
 }: {
   haiku: Haiku;
   index: number;
@@ -751,6 +752,7 @@ function HaikuCard({
   isDeleting: boolean;
   deleteError: boolean;
   onDelete: (id: number) => void;
+  example?: boolean;
 }) {
   const [copied, setCopied] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
@@ -767,7 +769,7 @@ function HaikuCard({
 
   return (
     <article
-      className="group relative grid min-h-[310px] overflow-hidden border border-border/80 bg-card/55 p-5 transition-transform duration-500 hover:-translate-y-1 hover:border-foreground/45 hover:shadow-[0_18px_42px_rgba(38,38,33,.09)] sm:p-7"
+      className={`group relative grid overflow-hidden ${example ? 'py-2' : 'min-h-[310px] border border-border/80 bg-card/55 p-5 transition-transform duration-500 hover:-translate-y-1 hover:border-foreground/45 hover:shadow-[0_18px_42px_rgba(38,38,33,.09)] sm:p-7'}`}
       data-testid={`card-haiku-${haiku.id}`}
     >
       <div className="relative z-10 flex flex-col">
@@ -775,7 +777,7 @@ function HaikuCard({
           <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
             {String(index + 1).padStart(3, '0')} / field note
           </span>
-          <div className="flex items-center gap-3">
+          {!example && <div className="flex items-center gap-3">
             {canDelete && (
               confirmingDelete ? (
                 <div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.12em]" data-testid={`confirm-delete-haiku-${haiku.id}`}>
@@ -814,7 +816,7 @@ function HaikuCard({
               {copied ? <Check size={13} /> : <Share2 size={13} />}
               <span className="hidden sm:inline">{copied ? 'copied' : 'share'}</span>
             </button>
-          </div>
+          </div>}
         </div>
         {deleteError && <p className="-mt-6 mb-6 font-mono text-[10px] text-destructive" data-testid={`status-delete-error-${haiku.id}`}>This browser could not remove the poem.</p>}
         <div className="flex flex-wrap items-center gap-x-6 gap-y-7">
@@ -1068,11 +1070,13 @@ export default function Home() {
               >{[
                 ' .-----------------------.',
                 ' |\\                     /|',
-                ' | \\      _   _        / |',
-                ' |  \\    ( \\ / )      /  |',
-                ' |   \\    \\   /      /   |',
-                ' |    \\    \\ /      /    |',
-                ' |     \'----v-----\'      |',
+                ' |   \\               /   |',
+                ' |      \\         /      |',
+                ' |         \\   /         |',
+                ' |          \\ /          |',
+                ' |          _ _          |',
+                ' |         ( v )         |',
+                ' |           v           |',
                 ' \'-----------------------\'',
               ].join('\n')}</pre>
             </div>
@@ -1081,11 +1085,12 @@ export default function Home() {
               <span className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">read / hover / submit<br />the room is yours</span>
             </div>
           </div>
-          <div className="reveal-up [animation-delay:120ms] lg:mb-1">
+          <div className="reveal-up [animation-delay:120ms] lg:self-start lg:pt-12">
             {featured ? (
               <HaikuCard
                 haiku={featured}
                 index={-1}
+                example
                 canDelete={ownedHaikuIds.includes(featured.id)}
                 isDeleting={deletingId === featured.id}
                 deleteError={deleteErrorId === featured.id}

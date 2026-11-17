@@ -7,9 +7,9 @@ Keep all oversized headings small, without reducing regular poem text, buttons, 
 
 Keep portraits visible at rest and use only slight portrait movement on hover. Never replace poem letters with symbols on hover.
 
-Present the featured poem in exactly the same card layout as the archive poems, including a non-italic title.
+Present the featured poem as an unboxed example beside the introduction, with the same typography as archive poems and a non-italic title.
 
-**Why:** The user explicitly rejected separate italicized styling for the featured poem.
+**Why:** The user rejected italicized featured titles, then clarified that the box and placement made it feel like an archive entry rather than an example.
 
 Use lowercase for regular text throughout the page, preserving the existing small all-caps labels.
 
