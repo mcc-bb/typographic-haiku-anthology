@@ -1051,7 +1051,7 @@ export default function Home() {
       </header>
 
       <section id="top" className="mx-auto max-w-[1400px] px-5 pb-32 pt-14 sm:px-8 sm:pb-44 sm:pt-20 lg:px-12 lg:pt-28">
-        <div>
+        <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <div className="reveal-up max-w-xl text-left">
             <p className="mb-8 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent animate-blink" /> public room / open archive
@@ -1081,6 +1081,17 @@ export default function Home() {
               <p className="font-serif text-sm leading-relaxed text-foreground/75">A living anthology of three-line signals. Type a haiku; we translate its weather into a portrait made of keyboard marks.</p>
               <span className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-muted-foreground">read / hover / submit<br />the room is yours</span>
             </div>
+          </div>
+          <div className="grid grid-cols-2 items-center justify-items-center gap-x-4 gap-y-8 py-4" aria-label="butterfly, heart, and snow in keyboard symbols">
+            {(['butterfly', 'heart', 'snow'] as const).map((motif) => (
+              <div key={motif} className={`portrait-surface p-2 ${motif === 'snow' ? 'col-span-2' : motif === 'heart' ? 'pt-12' : ''}`}>
+                <pre
+                  className="symbol-portrait m-0 select-none whitespace-pre font-mono text-[6px] leading-[1.15] text-foreground/85 sm:text-[9px]"
+                  role="img"
+                  aria-label={`${motif} drawn in keyboard symbols`}
+                >{MOTIF_PATTERNS[motif].join('\n')}</pre>
+              </div>
+            ))}
           </div>
         </div>
       </section>
