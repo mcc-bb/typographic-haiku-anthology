@@ -7,9 +7,9 @@ Keep all oversized headings small, without reducing regular poem text, buttons, 
 
 Keep portraits visible at rest and use only slight portrait movement on hover. Never replace poem letters with symbols on hover.
 
-The title's envelope decoration may use a clean grey line outline, with a small red ASCII heart at the top center of its triangular flap.
+Keep the title's envelope small and simple, made from text characters with ordinary diagonal folds and a little red heart. Avoid stepped right-angle folds.
 
-**Why:** After disliking fully ASCII envelope attempts, the user explicitly chose a clean outline with an ASCII heart. This exception does not apply to poem portraits.
+**Why:** After trying a clean outline and stepped folds, the user explicitly requested a super simple small ASCII envelope or journal instead.
 
 Present the featured poem as an unboxed example centered well below the introduction, with the same typography as archive poems and a non-italic title.
 

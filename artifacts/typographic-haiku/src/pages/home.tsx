@@ -1064,19 +1064,19 @@ export default function Home() {
                 <span className="italic text-foreground/55">Strange portraits.</span>
               </h1>
               <div
-                className="symbol-portrait relative h-[76px] w-[120px] shrink-0 select-none text-foreground/65"
+                className="symbol-portrait relative shrink-0 select-none text-foreground/85"
                 role="img"
                 aria-label="a classic envelope with a little red ASCII heart at the top center of its flap"
               >
-                <svg className="h-full w-full" viewBox="0 0 120 76" fill="none" stroke="currentColor" strokeWidth="0.65" strokeLinejoin="miter" aria-hidden="true">
-                  <rect x="2" y="2" width="116" height="72" />
-                  <path d="M2 74v-7h8v-7h8v-7h8v-7h8v-7h8 M118 74v-7h-8v-7h-8v-7h-8v-7h-8v-7h-8" />
-                  <path d="M2 2h8v8h10v8h10v8h10v8h10v8h20v-8h10v-8h10v-8h10v-8h10V2h8" />
-                </svg>
-                <pre
-                  className="absolute left-1/2 top-[12px] m-0 -translate-x-1/2 font-mono text-[6px] font-semibold leading-[1] text-[#c53c43]"
-                  aria-hidden="true"
-                >{['@@ @@', '@@@@@', ' @@@ ', '  @  '].join('\n')}</pre>
+                <pre className="m-0 font-mono text-[9px] leading-[1.1]" aria-hidden="true">{[
+                  '.-------------.',
+                  '|\\           /|',
+                  '|  \\       /  |',
+                  '|    \\___/    |',
+                  '|   /     \\   |',
+                  '|__/_______\\__|',
+                ].join('\n')}</pre>
+                <span className="absolute left-1/2 top-[10px] -translate-x-1/2 font-mono text-[8px] leading-none text-[#c53c43]" aria-hidden="true">{'<3'}</span>
               </div>
             </div>
             <div className="mt-10 grid max-w-xl gap-6 sm:grid-cols-[1fr_auto] sm:items-end">
