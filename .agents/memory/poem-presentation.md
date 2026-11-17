@@ -17,9 +17,9 @@ Keep the introductory ASCII decorations organic: slightly tilted motifs, loosely
 
 **Why:** The user explicitly preferred the tilted, scattered composition and asked for a cute result that is "not too crazy."
 
-Keep the title's envelope small and simple, made from text characters with ordinary diagonal folds and a little red heart. Avoid stepped right-angle folds.
+Keep the title's envelope small and simple, made from text characters with ordinary diagonal folds and a little grey heart matching the other art. Avoid stepped right-angle folds.
 
-**Why:** After trying a clean outline and stepped folds, the user explicitly requested a super simple small ASCII envelope or journal instead.
+**Why:** After trying a clean outline and stepped folds, the user explicitly requested a super simple small ASCII envelope or journal, then asked for its heart to be grey like everything else.
 
 Do not show a featured or example poem in the introduction; poems belong in the archive.
 

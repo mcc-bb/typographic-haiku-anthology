@@ -913,7 +913,6 @@ function SubmitForm({ onSuccess }: { onSuccess: (haiku: Haiku) => void }) {
             value={title}
             onChange={(event) => setTitle(event.target.value)}
             maxLength={120}
-            placeholder="A small name for your poem"
             className="border-b border-border bg-transparent px-0 py-3 font-serif text-lg outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-foreground"
             data-testid="input-haiku-title"
           />
@@ -927,7 +926,7 @@ function SubmitForm({ onSuccess }: { onSuccess: (haiku: Haiku) => void }) {
                 value={line}
                 onChange={(event) => setLines((current) => current.map((item, itemIndex) => itemIndex === index ? event.target.value : item))}
                 maxLength={200}
-                placeholder={['first line, unhurried', 'second line, noticing', 'third line, leave a door'][index]}
+                aria-label={`Poem line ${index + 1}`}
                 className="min-w-0 flex-1 bg-transparent py-3 font-serif text-base outline-none placeholder:text-muted-foreground/55"
                 data-testid={`input-haiku-line-${index}`}
               />
@@ -941,7 +940,6 @@ function SubmitForm({ onSuccess }: { onSuccess: (haiku: Haiku) => void }) {
             value={authorName}
             onChange={(event) => setAuthorName(event.target.value)}
             maxLength={80}
-            placeholder="leave blank for anonymous"
             className="border-b border-border bg-transparent px-0 py-3 font-mono text-sm outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-foreground"
             data-testid="input-haiku-author"
           />
@@ -1064,7 +1062,7 @@ export default function Home() {
               <div
                 className="symbol-portrait relative shrink-0 select-none text-foreground"
                 role="img"
-                aria-label="a classic envelope with a little red ASCII heart at the top center of its flap"
+                aria-label="a classic envelope with a little grey ASCII heart at the top center of its flap"
               >
                 <pre className="m-0 text-left font-mono text-[9px] leading-[1.1]" aria-hidden="true">{[
                   '.-------------.',
@@ -1074,7 +1072,7 @@ export default function Home() {
                   '|   /     \\   |',
                   '|__/_______\\__|',
                 ].join('\n')}</pre>
-                <span className="absolute left-1/2 top-[10px] -translate-x-1/2 font-mono text-[8px] leading-none text-[#c53c43]" aria-hidden="true">{'<3'}</span>
+                <span className="absolute left-1/2 top-[10px] -translate-x-1/2 font-mono text-[8px] leading-none text-foreground" aria-hidden="true">{'<3'}</span>
               </div>
             </div>
             <div className="mt-10 grid max-w-md gap-6">
