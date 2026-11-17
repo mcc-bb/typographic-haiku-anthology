@@ -1070,7 +1070,7 @@ export default function Home() {
             {featured ? (
               <div className="relative z-10 flex h-full flex-col justify-between px-2">
                 <div className="flex items-start justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                  <span>00 / field note</span>
+                  <span>000 / field note</span>
                   <span>{statsLoading ? '---' : `${stats?.count ?? orderedHaikus.length} poems`}</span>
                 </div>
                 <div className="flex flex-wrap items-end gap-4">
