@@ -28,6 +28,8 @@ jobs:
           PORT: "3000"
           BASE_PATH: /typographic-haiku-anthology/
           NODE_ENV: production
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_KEY }}
         run: pnpm --filter @workspace/typographic-haiku run build
       - name: Make unknown links fall back to the site
         run: cp artifacts/typographic-haiku/dist/public/index.html artifacts/typographic-haiku/dist/public/404.html
