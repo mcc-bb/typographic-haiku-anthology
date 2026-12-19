@@ -19,7 +19,7 @@ entries = data["key"] + [{
 pdfmetrics.registerFont(TTFont("SiteMono", str(OUT / "DMMono-Regular.ttf")))
 W, H, M = 1728, 2592, 72
 PAPER, INK, MUTED, LINE = [
-    HexColor(color) for color in ("#f3f1ec", "#25241f", "#77746e", "#d6d3cc")
+    HexColor(color) for color in ("#faf9f7", "#25241f", "#77746e", "#e2dfd9")
 ]
 path = OUT / "word-image-key-one-page.pdf"
 c = canvas.Canvas(str(path), pagesize=(W, H))
